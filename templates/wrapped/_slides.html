@@ -85,15 +85,22 @@ no gym slides for a year of only runs, no PR slide without PRs.
 
       {% if p.prs or p.heaviest_lift %}
         <section class="wrapped-slide" data-slide hidden>
-          <p class="wrapped-eyebrow">{% trans "Personal records" %}</p>
-          <p class="wrapped-huge">{{ p.prs|floatformat:"g" }}</p>
-          <p class="wrapped-lead">{% blocktrans count counter=p.pr_exercises %}in {{ counter }} exercise{% plural %}in {{ counter }} exercises{% endblocktrans %}</p>
-          {% if p.heaviest_lift %}
-            <dl class="wrapped-figures">
-              <div><dt>{% trans "Heaviest lift" %}</dt>
-                <dd>{{ p.heaviest_lift.figure.value|floatformat:"g" }} {{ p.heaviest_lift.figure.unit }} &times; {{ p.heaviest_lift.detail }}
-                  <span class="wrapped-dd-note">{{ p.heaviest_lift.name|translate_content }}</span></dd></div>
-            </dl>
+          {% if p.prs %}
+            <p class="wrapped-eyebrow">{% trans "Personal records" %}</p>
+            <p class="wrapped-huge">{{ p.prs|floatformat:"g" }}</p>
+            <p class="wrapped-lead">{% blocktrans count counter=p.pr_exercises %}in {{ counter }} exercise{% plural %}in {{ counter }} exercises{% endblocktrans %}</p>
+            {% if p.heaviest_lift %}
+              <dl class="wrapped-figures">
+                <div><dt>{% trans "Heaviest lift" %}</dt>
+                  <dd>{{ p.heaviest_lift.figure.value|floatformat:"g" }} {{ p.heaviest_lift.figure.unit }} &times; {{ p.heaviest_lift.detail }}
+                    <span class="wrapped-dd-note">{{ p.heaviest_lift.name|translate_content }}</span></dd></div>
+              </dl>
+            {% endif %}
+          {% else %}
+            {% comment %}No PRs this year: "0 in 0 exercises" says nothing, so the heaviest lift is the headline instead.{% endcomment %}
+            <p class="wrapped-eyebrow">{% trans "Heaviest lift" %}</p>
+            <p class="wrapped-huge">{{ p.heaviest_lift.figure.value|floatformat:"g" }}</p>
+            <p class="wrapped-lead">{{ p.heaviest_lift.figure.unit }} &times; {{ p.heaviest_lift.detail }} - {{ p.heaviest_lift.name|translate_content }}</p>
           {% endif %}
           {% if p.strength_gains %}
             <p class="wrapped-note">{% trans "Biggest strength gains (estimated 1RM):" %}</p>
@@ -157,4 +164,4 @@ no gym slides for a year of only runs, no PR slide without PRs.
             aria-label="{% trans "Next slide" %}">&rarr;</button>
   </div>
 </div>
-<noscript><style>.wrapped-slide[hidden] { display: flex; }</style></noscript>
+<noscript><style>.wrapped-slides { display: block; } .wrapped-slide[hidden] { visibility: visible; }</style></noscript>

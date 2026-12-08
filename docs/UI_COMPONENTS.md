@@ -227,7 +227,12 @@ light - see `exercises/_exercise_guide_modal.html`.
 `.wrapped-lead`, `.wrapped-figures` (a `<dl>` of tiles), `.wrapped-list`
 (numbered ranking) and `.wrapped-note`. The stage only uses the Wrapped's own
 `--wrapped-*` colors (set inline from `apps.wrapped.themes`), never the app's
-`--color-*` palette. Slides never advance by themselves. The theme picker is
+`--color-*` palette. Slides never advance by themselves. The stage has no
+fixed height: all slides share one grid cell (the hidden ones only
+`visibility: hidden`), so it is as tall as its tallest slide - nothing is
+cut off, and the height doesn't jump between slides. Its `min-height` keeps it
+story-shaped where the window has room; a low window gets tighter type
+(`@media (max-height: 50rem)`). The theme picker is
 a `fieldset.wrapped-theme-picker` of radio `label.wrapped-theme-option`s with
 a `.wrapped-swatch`.
 

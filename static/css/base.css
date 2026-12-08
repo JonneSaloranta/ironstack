@@ -3848,11 +3848,13 @@ button,
   flex-direction: column;
   width: 100%;
   max-width: 26rem;
-  aspect-ratio: 9 / 16;
-  /* Fits between the top bar and the bottom nav on a phone, so the
-     controls are never under the nav. */
-  max-height: calc(100dvh - 15rem);
-  min-height: 28rem;
+  /* Story-shaped where the screen has room (26rem wide x 46rem = 9:16),
+     otherwise the height left under the header and above the bottom nav
+     (phone) or the window's bottom edge (desktop's nav is at the top, but
+     its header is taller) - and never so short it looks squashed. Only a
+     minimum: a slide with more content than that makes the stage taller
+     instead of being clipped (.wrapped-slides below). */
+  min-height: clamp(24rem, calc(100dvh - 17rem), 46rem);
   margin: 0 auto var(--space-5);
   padding: var(--space-4) var(--space-5) var(--space-3);
   border-radius: var(--radius-lg);
@@ -3897,27 +3899,35 @@ button,
   background: var(--wrapped-text);
 }
 
+/* Every slide sits in the same grid cell, and the ones not showing are
+   only invisible, not removed - so the stage is always as tall as its
+   tallest slide: no slide is ever cut off, and the stage doesn't change
+   height from one slide to the next. visibility: hidden also takes them
+   out of the accessibility tree and the tab order. */
 .wrapped-slides {
-  position: relative;
   flex: 1;
-  display: flex;
+  display: grid;
   cursor: pointer;
-  min-height: 0;
 }
 
 .wrapped-slide {
+  grid-area: 1 / 1;
   display: flex;
-  flex: 1;
   flex-direction: column;
   justify-content: center;
   gap: var(--space-2);
   min-width: 0;
+  padding: var(--space-4) 0;
   overflow-wrap: anywhere;
+}
+
+.wrapped-slide:not([hidden]) {
   animation: wrapped-slide-in 0.35s ease-out;
 }
 
 .wrapped-slide[hidden] {
-  display: none;
+  display: flex;
+  visibility: hidden;
 }
 
 @keyframes wrapped-slide-in {
@@ -4050,6 +4060,40 @@ button,
   font-size: var(--text-sm);
   color: var(--wrapped-muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Low windows (a laptop, a phone in a browser with its toolbars): tighter
+   type and spacing, so the whole stage - controls included - fits on
+   screen more often. */
+@media (max-height: 50rem) {
+  .wrapped-stage {
+    padding-top: var(--space-3);
+  }
+
+  .wrapped-slide {
+    gap: var(--space-1);
+    padding: var(--space-2) 0;
+  }
+
+  .wrapped-huge {
+    font-size: clamp(2.5rem, 10vh, 4.5rem);
+  }
+
+  .wrapped-lead {
+    font-size: var(--text-lg);
+  }
+
+  .wrapped-figures {
+    margin-top: var(--space-2);
+  }
+
+  .wrapped-figures > div {
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .wrapped-list li {
+    padding: var(--space-1) 0;
+  }
 }
 
 .wrapped-public-title {

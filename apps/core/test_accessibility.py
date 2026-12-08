@@ -255,6 +255,35 @@ class AccessibilityTests(StaticLiveServerTestCase):
             with self.subTest(theme=key):
                 _assert_no_serious_violations(self, self.page, f"Wrapped ({key})")
 
+    def test_wrapped_slides_fit_their_stage(self):
+        """Regression: the stage had a fixed 9:16 height, so a slide with
+        a lot on it (PRs + strength gains) was cut off at its edge, and on
+        a desktop the stage ran past the window. Every slide's content must
+        stay inside the stage at desktop and small-phone sizes."""
+        year = self._wrapped_year()
+        self._log_in()
+        for width, height in ((1280, 720), (1920, 1080), (360, 640)):
+            self.page.set_viewport_size({"width": width, "height": height})
+            self.page.goto(f"{self.live_server_url}/wrapped/{year}/")
+            self.page.wait_for_selector(".wrapped-counter")
+            overflow = self.page.evaluate("""() => {
+                const stage = document.querySelector('.wrapped-stage').getBoundingClientRect();
+                return [...document.querySelectorAll('[data-slide]')].map(slide => {
+                    const wasHidden = slide.hidden;
+                    slide.hidden = false;
+                    const bottom = Math.max(...[...slide.querySelectorAll('*')]
+                        .map(el => el.getBoundingClientRect().bottom));
+                    const right = Math.max(...[...slide.querySelectorAll('*')]
+                        .map(el => el.getBoundingClientRect().right));
+                    slide.hidden = wasHidden;
+                    return [bottom - stage.bottom, right - stage.right];
+                });
+            }""")
+            with self.subTest(size=f"{width}x{height}"):
+                for index, (below, beside) in enumerate(overflow):
+                    self.assertLessEqual(below, 0, f"slide {index + 1} cut off at the bottom")
+                    self.assertLessEqual(beside, 0, f"slide {index + 1} cut off at the side")
+
     def test_public_wrapped(self):
         from apps.wrapped import services as wrapped_services
 
