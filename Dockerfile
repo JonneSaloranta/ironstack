@@ -5,8 +5,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
+# fonts-dejavu-core: the typeface apps.wrapped.image draws the Wrapped
+# share picture with (bold weight, Cyrillic for Russian) - Pillow's own
+# built-in font is the fallback, but has neither.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpq5 gettext \
+    && apt-get install -y --no-install-recommends libpq5 gettext fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

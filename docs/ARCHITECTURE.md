@@ -129,6 +129,14 @@ proposal, through `apps.nutrition.services.create_diet_plan` and
 it, except for one template tag (`assistant_ask_link`) on the diet plan
 and program lists.
 
+### wrapped
+A user's year in training as story slides, a share image and an optional
+public link - see `docs/WRAPPED.md`. Reads `workouts`, `records` and
+`activities` history; its one model, `WrappedYear`, freezes a finished
+year's figures so later edits never rewrite a Wrapped that may already be
+shared. The share PNG is drawn with Pillow (already a dependency).
+`core`'s dashboard reads one function from it (the December nudge).
+
 ## Historical data rule
 
 Completed workout data represents what actually happened.

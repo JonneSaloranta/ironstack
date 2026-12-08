@@ -204,6 +204,67 @@ class AccessibilityTests(StaticLiveServerTestCase):
         self.page.goto(f"{self.live_server_url}/accounts/profile/")
         _assert_no_serious_violations(self, self.page, "Profile page")
 
+    def _wrapped_year(self):
+        """Last year's Wrapped for alice - an activity, a PR-bearing
+        workout - so every kind of slide is in the page."""
+        from datetime import date, datetime, timedelta
+        from datetime import timezone as dt_timezone
+        from decimal import Decimal
+
+        from apps.activities.models import Activity, ActivityType
+        from apps.exercises.models import Exercise
+        from apps.workouts import services as workout_services
+
+        year = date.today().year - 1
+        # Live-server tests flush the seeded rows - make our own.
+        exercise = Exercise.objects.create(name="Back Squat", owner=None)
+        for day, weight in ((5, "80"), (12, "90")):
+            session = workout_services.start_session(
+                self.alice, started_at=datetime(year, 3, day, 17, tzinfo=dt_timezone.utc)
+            )
+            performed = workout_services.add_performed_exercise(session, exercise)
+            workout_services.log_set(performed, weight=Decimal(weight), reps=5)
+            workout_services.complete_session(
+                session, ended_at=datetime(year, 3, day, 18, tzinfo=dt_timezone.utc)
+            )
+        Activity.objects.create(
+            user=self.alice,
+            activity_type=ActivityType.objects.get_or_create(name="Running", owner=None)[0],
+            date=date(year, 6, 1), duration=timedelta(minutes=30), distance=Decimal("5000"),
+        )
+        return year
+
+    def test_wrapped_in_every_theme(self):
+        """Each theme's colors are the user's pick, not the app palette -
+        every one must still read at AA on every slide."""
+        from apps.wrapped import services as wrapped_services
+        from apps.wrapped.themes import THEMES
+
+        year = self._wrapped_year()
+        self._log_in()
+        row, _stats = wrapped_services.get_wrapped(self.alice, year)
+        for key in THEMES:
+            wrapped_services.set_theme(row, key)
+            self.page.goto(f"{self.live_server_url}/wrapped/{year}/")
+            self.page.wait_for_selector(".wrapped-counter")
+            # Every slide at once, so axe checks all of them in this theme.
+            self.page.evaluate(
+                "document.querySelectorAll('[data-slide]').forEach(s => s.hidden = false)"
+            )
+            self.page.wait_for_timeout(500)
+            with self.subTest(theme=key):
+                _assert_no_serious_violations(self, self.page, f"Wrapped ({key})")
+
+    def test_public_wrapped(self):
+        from apps.wrapped import services as wrapped_services
+
+        year = self._wrapped_year()
+        row, _stats = wrapped_services.get_wrapped(self.alice, year)
+        token = wrapped_services.enable_sharing(row)
+        self.page.goto(f"{self.live_server_url}/wrapped/s/{token}/")
+        self.page.wait_for_selector(".wrapped-counter")
+        _assert_no_serious_violations(self, self.page, "Public Wrapped")
+
     def test_exercise_list(self):
         self._log_in()
         self.page.goto(f"{self.live_server_url}/exercises/")

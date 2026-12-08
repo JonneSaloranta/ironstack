@@ -199,6 +199,7 @@ def export_account_data(user):
         StretchSession,
     )
     from apps.workouts.models import ExerciseSet, PerformedExercise, WorkoutSession
+    from apps.wrapped.models import WrappedYear
 
     return {
         # Hand-listed rather than run through Django's generic
@@ -252,6 +253,7 @@ def export_account_data(user):
         "custom_meal_slots": _dump(MealSlot.objects.filter(owner=user)),
         "custom_programs": _dump(Program.objects.filter(owner=user)),
         "feedback": _dump(Feedback.objects.filter(user=user)),
+        "wrapped_years": _dump(WrappedYear.objects.filter(user=user)),
         # apps.social - friend_requests/friendships/blocks are hand-
         # built rather than run through the generic serializer, since
         # every one of them is a two-user relationship and the

@@ -92,6 +92,7 @@ INSTALLED_APPS = [
     "apps.coaching",
     "apps.tutorials",
     "apps.assistant",
+    "apps.wrapped",
 ]
 
 MIDDLEWARE = [

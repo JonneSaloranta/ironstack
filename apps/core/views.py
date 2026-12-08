@@ -25,6 +25,7 @@ from apps.nutrition.models import NutritionTarget
 from apps.stretching import services as stretching_services
 from apps.workouts.models import WorkoutSessionStatus
 from apps.workouts.services import sessions_for, up_next
+from apps.wrapped import services as wrapped_services
 
 
 def _day_detail_lines(status, target_calories):
@@ -176,6 +177,7 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             user, dateranges.resolve("30d"), limit=3
         )
         context["weight_unit_label"] = core_units.weight_unit_label(user.unit_system)
+        context["wrapped_year"] = wrapped_services.fresh_wrapped_year(user)
 
         body_weight_type = MeasurementType.objects.filter(name="Body weight", owner=None).first()
         if body_weight_type:

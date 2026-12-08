@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IronStack\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:58+0000\n"
+"POT-Creation-Date: 2026-12-08 20:51+0000\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -115,7 +115,9 @@ msgstr "Keel"
 msgid "Food language"
 msgstr "Toidu keel"
 
-#: apps/accounts/forms.py:350
+#: apps/accounts/forms.py:350 apps/tutorials/tours.py:1231
+#: templates/wrapped/wrapped_detail.html:22
+#: templates/wrapped/wrapped_detail.html:25
 msgid "Theme"
 msgstr "Teema"
 
@@ -603,11 +605,12 @@ msgstr "Tegevus kustutatud."
 msgid "Activity type deactivated."
 msgstr "Tegevuse tüüp deaktiveeritud."
 
-#: apps/analytics/achievements.py:127
+#: apps/analytics/achievements.py:127 apps/wrapped/image.py:186
 msgid "Longest streak"
 msgstr "Pikim seeria"
 
 #: apps/analytics/achievements.py:128 templates/stretching/home.html:22
+#: templates/wrapped/_slides.html:80
 #, python-format
 msgid "%(counter)s day"
 msgid_plural "%(counter)s days"
@@ -628,8 +631,9 @@ msgid_plural "%(counter)s workouts"
 msgstr[0] "%(counter)s trenn"
 msgstr[1] "%(counter)s trenni"
 
-#: apps/analytics/achievements.py:150 apps/tutorials/tours.py:477
-#: apps/tutorials/tours.py:556
+#: apps/analytics/achievements.py:150 apps/tutorials/tours.py:486
+#: apps/tutorials/tours.py:565 apps/wrapped/image.py:183
+#: templates/wrapped/_slides.html:88
 msgid "Personal records"
 msgstr "Isiklikke rekordeid"
 
@@ -704,21 +708,22 @@ msgid "A label to tell your keys apart."
 msgstr "Silt, mille abil eristada oma võtmeid."
 
 #: apps/api/models.py:25 apps/tutorials/tours.py:32
-#: apps/tutorials/tours.py:1127 templates/accounts/profile.html:3
+#: apps/tutorials/tours.py:1136 templates/accounts/profile.html:3
 #: templates/accounts/profile.html:12 templates/api/key_list.html:85
 #: templates/base.html:207 templates/base.html:230
 #: templates/tutorials/tutorial_list.html:5
+#: templates/wrapped/wrapped_detail.html:5
 msgid "Profile"
 msgstr "Profiil"
 
-#: apps/api/models.py:26 apps/tutorials/tours.py:284
+#: apps/api/models.py:26 apps/tutorials/tours.py:293
 #: templates/api/key_list.html:89 templates/exercises/exercise_detail.html:5
 #: templates/exercises/exercise_list.html:3
 #: templates/exercises/exercise_list.html:6
 msgid "Exercises"
 msgstr "Harjutused"
 
-#: apps/api/models.py:27 apps/core/models.py:162 apps/tutorials/tours.py:348
+#: apps/api/models.py:27 apps/core/models.py:162 apps/tutorials/tours.py:357
 #: templates/api/key_list.html:93 templates/base.html:203
 #: templates/base.html:205 templates/programs/program_detail.html:5
 #: templates/programs/program_list.html:3
@@ -727,7 +732,7 @@ msgid "Programs"
 msgstr "Programmid"
 
 #: apps/api/models.py:28 apps/core/models.py:161 apps/tutorials/tours.py:25
-#: apps/tutorials/tours.py:396 templates/analytics/dashboard.html:13
+#: apps/tutorials/tours.py:405 templates/analytics/dashboard.html:13
 #: templates/api/key_list.html:97 templates/coaching/client_detail.html:26
 #: templates/workouts/session_detail.html:5
 #: templates/workouts/session_list.html:6
@@ -739,10 +744,11 @@ msgid "Measurements"
 msgstr "Mõõtmised"
 
 #: apps/api/models.py:30 apps/assistant/models.py:115 apps/core/models.py:165
-#: apps/tutorials/tours.py:621 templates/activities/activity_history.html:5
+#: apps/tutorials/tours.py:630 apps/wrapped/image.py:193
+#: templates/activities/activity_history.html:5
 #: templates/activities/activity_type_list.html:3
 #: templates/activities/activity_type_list.html:6
-#: templates/api/key_list.html:105 templates/core/dashboard.html:178
+#: templates/api/key_list.html:105 templates/core/dashboard.html:187
 msgid "Activities"
 msgstr "Tegevused"
 
@@ -767,9 +773,9 @@ msgstr "Toitumine"
 
 #: apps/api/models.py:34 apps/assistant/models.py:116 apps/core/models.py:167
 #: apps/stretching/models.py:209 apps/tutorials/tours.py:30
-#: apps/tutorials/tours.py:989 templates/api/key_list.html:113
+#: apps/tutorials/tours.py:998 templates/api/key_list.html:113
 #: templates/base.html:190 templates/base.html:192
-#: templates/core/dashboard.html:184 templates/stretching/_cooldown_card.html:7
+#: templates/core/dashboard.html:193 templates/stretching/_cooldown_card.html:7
 #: templates/stretching/home.html:3 templates/stretching/home.html:6
 #: templates/stretching/home.html:16 templates/stretching/home.html:48
 #: templates/stretching/session_detail.html:3
@@ -781,18 +787,18 @@ msgid "Stretching"
 msgstr "Venitamine"
 
 #: apps/api/models.py:35 apps/tutorials/tours.py:31
-#: apps/tutorials/tours.py:1137
+#: apps/tutorials/tours.py:1151
 msgid "Friends and groups"
 msgstr "Sõbrad ja grupid"
 
 #: apps/api/models.py:36 templates/accounts/profile.html:39
-#: templates/accounts/profile.html:108
+#: templates/accounts/profile.html:118
 msgid "Coaching"
 msgstr "Juhendamine"
 
-#: apps/api/models.py:37 apps/tutorials/tours.py:1155
-#: templates/accounts/profile.html:153 templates/accounts/profile.html:157
-#: templates/accounts/profile.html:234
+#: apps/api/models.py:37 apps/tutorials/tours.py:1169
+#: templates/accounts/profile.html:163 templates/accounts/profile.html:167
+#: templates/accounts/profile.html:244
 #: templates/assistant/admin_settings.html:3
 #: templates/assistant/admin_settings.html:6 templates/assistant/home.html:3
 #: templates/assistant/home.html:6 templates/assistant/settings.html:6
@@ -1003,7 +1009,7 @@ msgstr "Treeningute ajalugu, rekordid ja progressioon"
 msgid "Body measurements and weight trend"
 msgstr "Kehamõõdud ja kaalu trend"
 
-#: apps/assistant/models.py:114 apps/tutorials/tours.py:716
+#: apps/assistant/models.py:114 apps/tutorials/tours.py:725
 #: templates/nutrition/diary_day.html:3 templates/nutrition/diary_day.html:13
 msgid "Food diary"
 msgstr "Toidupäevik"
@@ -1463,7 +1469,7 @@ msgstr "Tundmatu toiming."
 msgid "Coaching relationship ended."
 msgstr "Juhendamissuhe lõppes."
 
-#: apps/core/admin.py:17 templates/accounts/profile.html:205
+#: apps/core/admin.py:17 templates/accounts/profile.html:215
 msgid "Administration"
 msgstr "Haldus"
 
@@ -1731,13 +1737,13 @@ msgstr ""
 "ühele leibkonnale, mitte avalik sait, mida keegi peaks otsima."
 
 #: apps/core/models.py:163 apps/tutorials/tours.py:27
-#: apps/tutorials/tours.py:482 apps/tutorials/tours.py:491
+#: apps/tutorials/tours.py:491 apps/tutorials/tours.py:500
 #: templates/analytics/dashboard.html:3 templates/analytics/dashboard.html:6
 #: templates/base.html:195 templates/base.html:197
 msgid "Progress"
 msgstr "Edenemine"
 
-#: apps/core/models.py:164 apps/tutorials/tours.py:506
+#: apps/core/models.py:164 apps/tutorials/tours.py:515
 #: templates/analytics/dashboard.html:19
 #: templates/coaching/client_detail.html:40
 msgid "Body measurements"
@@ -1747,38 +1753,38 @@ msgstr "Kehamõõdud"
 msgid "Account & profile"
 msgstr "Konto ja profiil"
 
-#: apps/core/views.py:36
+#: apps/core/views.py:37
 msgid "Training day - new personal record!"
 msgstr "Treeningpäev - uus isiklik rekord!"
 
-#: apps/core/views.py:38
+#: apps/core/views.py:39
 msgid "Training day - a session was abandoned."
 msgstr "Treeningpäev - treening katkestati."
 
-#: apps/core/views.py:40
+#: apps/core/views.py:41
 msgid "Training day."
 msgstr "Treeningpäev."
 
-#: apps/core/views.py:42
+#: apps/core/views.py:43
 msgid "Rest day."
 msgstr "Puhkepäev."
 
-#: apps/core/views.py:53
+#: apps/core/views.py:54
 #, python-format
 msgid "%(actual)s / %(target)s kcal logged."
 msgstr "%(actual)s / %(target)s kcal logitud."
 
-#: apps/core/views.py:58
+#: apps/core/views.py:59
 #, python-format
 msgid "%(actual)s kcal logged."
 msgstr "%(actual)s kcal logitud."
 
-#: apps/core/views.py:66
+#: apps/core/views.py:67
 #, python-format
 msgid "Stretched %(minutes)s min."
 msgstr "Venitamist %(minutes)s min."
 
-#: apps/core/views.py:311 apps/tutorials/tours.py:909
+#: apps/core/views.py:313 apps/tutorials/tours.py:918
 #: templates/nutrition/_subnav.html:47 templates/nutrition/dashboard.html:73
 #: templates/nutrition/diet_plan_detail.html:21
 #: templates/nutrition/diet_plan_shopping.html:3
@@ -3056,7 +3062,7 @@ msgid "Plan name"
 msgstr "Plaani nimi"
 
 #: apps/nutrition/forms.py:417 apps/nutrition/forms.py:589
-#: apps/tutorials/tours.py:976 templates/nutrition/stats.html:82
+#: apps/tutorials/tours.py:985 templates/nutrition/stats.html:82
 msgid "Daily calories"
 msgstr "Päevased kalorid"
 
@@ -3150,7 +3156,7 @@ msgstr ""
 "toitumiskava ja saavad sellest oma koopia importida. Jäta nimekiri tühjaks, "
 "et hoida see privaatsena."
 
-#: apps/nutrition/forms.py:809 apps/tutorials/tours.py:931
+#: apps/nutrition/forms.py:809 apps/tutorials/tours.py:940
 #: templates/nutrition/diet_plan_shopping.html:65
 msgid "Shopping days"
 msgstr "Poepäevad"
@@ -4557,7 +4563,7 @@ msgstr "Korduste rekord"
 msgid "Rep-specific PR"
 msgstr "Kordusepõhine rekord"
 
-#: apps/records/models.py:14 apps/tutorials/tours.py:544
+#: apps/records/models.py:14 apps/tutorials/tours.py:553
 #: templates/analytics/exercise_analytics.html:20
 msgid "Estimated 1RM"
 msgstr "Hinnanguline 1RM"
@@ -4583,7 +4589,7 @@ msgstr "Sõber"
 msgid "Owner"
 msgstr "Omanik"
 
-#: apps/social/models.py:142 templates/accounts/profile.html:208
+#: apps/social/models.py:142 templates/accounts/profile.html:218
 #: templates/social/group_detail.html:76
 msgid "Admin"
 msgstr "Haldus"
@@ -5577,16 +5583,16 @@ msgstr "Kavad ja harjutused"
 msgid "Body and activities"
 msgstr "Keha ja tegevused"
 
-#: apps/tutorials/tours.py:118 templates/base.html:179 templates/base.html:181
+#: apps/tutorials/tours.py:127 templates/base.html:179 templates/base.html:181
 msgid "Home"
 msgstr "Avaleht"
 
-#: apps/tutorials/tours.py:123 templates/accounts/_onboarding_modal.html:5
+#: apps/tutorials/tours.py:132 templates/accounts/_onboarding_modal.html:5
 #: templates/accounts/_onboarding_modal.html:7
 msgid "Welcome to IronStack"
 msgstr "Tere tulemast IronStacki"
 
-#: apps/tutorials/tours.py:125
+#: apps/tutorials/tours.py:134
 msgid ""
 "A quick look around. Every section has a short tour like this the first time "
 "you open it - skip any of them, or turn them all off."
@@ -5594,11 +5600,11 @@ msgstr ""
 "Kiire ringkäik. Igal jaotisel on samasugune lühike tutvustus, kui selle "
 "esimest korda avad - jäta ükskõik milline vahele või lülita kõik välja."
 
-#: apps/tutorials/tours.py:131
+#: apps/tutorials/tours.py:140
 msgid "Navigation"
 msgstr "Navigeerimine"
 
-#: apps/tutorials/tours.py:133
+#: apps/tutorials/tours.py:142
 msgid ""
 "Everything is one tap away from here: home, nutrition and stretching (if you "
 "use them), progress, workouts, programs and your profile."
@@ -5606,11 +5612,11 @@ msgstr ""
 "Kõik on siit ühe puudutuse kaugusel: avaleht, toitumine ja venitamine (kui "
 "neid kasutad), areng, treeningud, kavad ja sinu profiil."
 
-#: apps/tutorials/tours.py:139
+#: apps/tutorials/tours.py:148
 msgid "Your workout"
 msgstr "Sinu treening"
 
-#: apps/tutorials/tours.py:141
+#: apps/tutorials/tours.py:150
 msgid ""
 "Start a workout here, or jump back into the one you're in the middle of. "
 "Once you've trained from a program, its next workout is offered here."
@@ -5618,37 +5624,37 @@ msgstr ""
 "Alusta siit treeningut või jätka pooleliolevat. Kui oled mõne programmi "
 "järgi treeninud, pakutakse siin selle järgmist treeningut."
 
-#: apps/tutorials/tours.py:147 templates/core/dashboard.html:91
+#: apps/tutorials/tours.py:156 templates/core/dashboard.html:100
 msgid "Shopping day"
 msgstr "Poepäev"
 
-#: apps/tutorials/tours.py:148
+#: apps/tutorials/tours.py:157
 msgid "On your shopping days, your list for the trip is one tap away here."
 msgstr ""
 "Poepäevadel on selle poeskäigu ostunimekiri siin ühe puudutuse kaugusel."
 
-#: apps/tutorials/tours.py:153 templates/core/dashboard.html:111
+#: apps/tutorials/tours.py:162 templates/core/dashboard.html:120
 msgid "Achievements"
 msgstr "Saavutused"
 
-#: apps/tutorials/tours.py:154
+#: apps/tutorials/tours.py:163
 msgid "Streaks and milestones from everyone on this server who shares them."
 msgstr ""
 "Seeriad ja verstapostid kõigilt selle serveri kasutajatelt, kes neid jagavad."
 
-#: apps/tutorials/tours.py:159 templates/base.html:252
+#: apps/tutorials/tours.py:168 templates/base.html:252
 msgid "Shortcuts"
 msgstr "Otseteed"
 
-#: apps/tutorials/tours.py:160
+#: apps/tutorials/tours.py:169
 msgid "The exercise library, body tracking, activities and stretching."
 msgstr "Harjutuste kogu, keha jälgimine, tegevused ja venitamine."
 
-#: apps/tutorials/tours.py:164
+#: apps/tutorials/tours.py:173
 msgid "Calendar"
 msgstr "Kalender"
 
-#: apps/tutorials/tours.py:166
+#: apps/tutorials/tours.py:175
 msgid ""
 "Each day's training and nutrition at a glance. Tap a day for details; the "
 "“?” explains the colours."
@@ -5656,11 +5662,11 @@ msgstr ""
 "Iga päeva treening ja toitumine ühe pilguga. Puuduta päeva üksikasjade "
 "nägemiseks; „?” selgitab värve."
 
-#: apps/tutorials/tours.py:173
+#: apps/tutorials/tours.py:182
 msgid "Your profile"
 msgstr "Sinu profiil"
 
-#: apps/tutorials/tours.py:175
+#: apps/tutorials/tours.py:184
 msgid ""
 "Preferences, friends, your data - and Tutorials, where you can replay any of "
 "these tours."
@@ -5668,25 +5674,25 @@ msgstr ""
 "Eelistused, sõbrad, sinu andmed - ja Tutvustused, kust saad ükskõik millise "
 "neist ringkäikudest uuesti vaadata."
 
-#: apps/tutorials/tours.py:185 templates/workouts/session_list.html:3
+#: apps/tutorials/tours.py:194 templates/workouts/session_list.html:3
 msgid "Workout history"
 msgstr "Trennide ajalugu"
 
-#: apps/tutorials/tours.py:190
+#: apps/tutorials/tours.py:199
 msgid "Your workouts"
 msgstr "Sinu treeningud"
 
-#: apps/tutorials/tours.py:191
+#: apps/tutorials/tours.py:200
 msgid "Every workout you've done, newest first. Open one to see or correct it."
 msgstr ""
 "Kõik sinu treeningud, uusimad eespool. Ava treening, et seda vaadata või "
 "parandada."
 
-#: apps/tutorials/tours.py:196
+#: apps/tutorials/tours.py:205
 msgid "Start without a plan"
 msgstr "Alusta ilma kavata"
 
-#: apps/tutorials/tours.py:198
+#: apps/tutorials/tours.py:207
 msgid ""
 "A freeform workout lets you add any exercises as you go. Workouts from a "
 "program start from the program's page."
@@ -5694,46 +5700,46 @@ msgstr ""
 "Vabas treeningus lisad harjutusi jooksvalt. Kava treeningud alustatakse kava "
 "lehelt."
 
-#: apps/tutorials/tours.py:207
+#: apps/tutorials/tours.py:216
 msgid "Logging a workout"
 msgstr "Treeningu logimine"
 
-#: apps/tutorials/tours.py:213
+#: apps/tutorials/tours.py:222
 msgid "This workout"
 msgstr "See treening"
 
-#: apps/tutorials/tours.py:214
+#: apps/tutorials/tours.py:223
 msgid ""
 "When it started and ended, and how many sets and how much volume so far."
 msgstr "Millal see algas ja lõppes ning kui palju seeriaid ja mahtu seni."
 
-#: apps/tutorials/tours.py:218
+#: apps/tutorials/tours.py:227
 msgid "One card per exercise"
 msgstr "Üks kaart iga harjutuse kohta"
 
-#: apps/tutorials/tours.py:219
+#: apps/tutorials/tours.py:228
 msgid ""
 "The sets you've logged appear here, and you can edit or delete any of them."
 msgstr ""
 "Logitud seeriad on siin ja saad ükskõik millist neist muuta või kustutada."
 
-#: apps/tutorials/tours.py:224 apps/tutorials/tours.py:307
+#: apps/tutorials/tours.py:233 apps/tutorials/tours.py:316
 #: templates/stretching/stretch_detail.html:30
 msgid "How to do it"
 msgstr "Kuidas teha"
 
-#: apps/tutorials/tours.py:226 apps/tutorials/tours.py:309
+#: apps/tutorials/tours.py:235 apps/tutorials/tours.py:318
 msgid ""
 "Tap i to see the exercise's instructions and images without leaving your "
 "workout."
 msgstr ""
 "Puuduta i-nuppu, et näha harjutuse juhiseid ja pilte trennist lahkumata."
 
-#: apps/tutorials/tours.py:233 apps/tutorials/tours.py:316
+#: apps/tutorials/tours.py:242 apps/tutorials/tours.py:325
 msgid "Suggested weight"
 msgstr "Soovitatud raskus"
 
-#: apps/tutorials/tours.py:235
+#: apps/tutorials/tours.py:244
 msgid ""
 "Based on your last sessions, with the reason and how confident it is. It's "
 "only a starting point - you decide what goes on the bar."
@@ -5741,11 +5747,11 @@ msgstr ""
 "Põhineb sinu viimastel treeningutel, koos põhjenduse ja kindlusastmega. See "
 "on vaid lähtepunkt - sina otsustad, mis kangile läheb."
 
-#: apps/tutorials/tours.py:242
+#: apps/tutorials/tours.py:251
 msgid "Log a set"
 msgstr "Logi seeria"
 
-#: apps/tutorials/tours.py:244
+#: apps/tutorials/tours.py:253
 msgid ""
 "Enter weight and reps and tap Log set. RPE, RIR, warm-up and failure are "
 "optional. New personal records are detected automatically."
@@ -5754,19 +5760,19 @@ msgstr ""
 "läbikukkumine on valikulised. Uued isiklikud rekordid tuvastatakse "
 "automaatselt."
 
-#: apps/tutorials/tours.py:251
+#: apps/tutorials/tours.py:260
 msgid "Add an exercise"
 msgstr "Lisa harjutus"
 
-#: apps/tutorials/tours.py:252
+#: apps/tutorials/tours.py:261
 msgid "Add anything that isn't in the plan - it only changes this workout."
 msgstr "Lisa kõike, mida kavas pole - see muudab ainult seda treeningut."
 
-#: apps/tutorials/tours.py:257 apps/tutorials/tours.py:278
+#: apps/tutorials/tours.py:266 apps/tutorials/tours.py:287
 msgid "Training mode"
 msgstr "Treeningurežiim"
 
-#: apps/tutorials/tours.py:259
+#: apps/tutorials/tours.py:268
 msgid ""
 "One exercise at a time with big buttons and a rest timer - the easiest way "
 "to log at the gym. This button follows you on every page."
@@ -5774,11 +5780,11 @@ msgstr ""
 "Üks harjutus korraga, suured nupud ja puhkeaja taimer - lihtsaim viis "
 "jõusaalis logida. See nupp liigub sinuga igal lehel kaasas."
 
-#: apps/tutorials/tours.py:266 apps/tutorials/tours.py:1070
+#: apps/tutorials/tours.py:275 apps/tutorials/tours.py:1079
 msgid "Finish"
 msgstr "Lõpeta"
 
-#: apps/tutorials/tours.py:268
+#: apps/tutorials/tours.py:277
 msgid ""
 "Complete the workout when you're done. Abandon keeps it in your history as "
 "unfinished."
@@ -5786,7 +5792,7 @@ msgstr ""
 "Märgi treening lõpetatuks, kui oled valmis. Katkestatud treening jääb "
 "ajalukku lõpetamata kujul."
 
-#: apps/tutorials/tours.py:286
+#: apps/tutorials/tours.py:295
 msgid ""
 "The dots show your progress. The arrows move between exercises in any order "
 "- the next unfinished one opens by default."
@@ -5794,11 +5800,11 @@ msgstr ""
 "Täpid näitavad sinu edenemist. Nooltega liigud harjutuste vahel mis tahes "
 "järjekorras - vaikimisi avaneb järgmine lõpetamata harjutus."
 
-#: apps/tutorials/tours.py:292 templates/workouts/_train_panel.html:28
+#: apps/tutorials/tours.py:301 templates/workouts/_train_panel.html:28
 msgid "Time left"
 msgstr "Aega jäänud"
 
-#: apps/tutorials/tours.py:294
+#: apps/tutorials/tours.py:303
 msgid ""
 "Roughly how long the sets you haven't logged yet will take, from how long "
 "sets usually take here. The ± covers the typical spread."
@@ -5806,25 +5812,25 @@ msgstr ""
 "Umbes kui kaua sinu veel logimata seeriad aega võtavad, selle põhjal, kui "
 "kaua seeriad siin tavaliselt kestavad. ± näitab tavalist kõikumist."
 
-#: apps/tutorials/tours.py:301
+#: apps/tutorials/tours.py:310
 msgid "Current exercise"
 msgstr "Praegune harjutus"
 
-#: apps/tutorials/tours.py:302
+#: apps/tutorials/tours.py:311
 msgid "Its target and the sets you've already logged; tap a set to edit it."
 msgstr ""
 "Selle eesmärk ja juba logitud seeriad; puuduta seeriat selle muutmiseks."
 
-#: apps/tutorials/tours.py:317
+#: apps/tutorials/tours.py:326
 msgid ""
 "A starting point from your history. You can always enter something else."
 msgstr "Lähtepunkt sinu ajaloost. Saad alati sisestada midagi muud."
 
-#: apps/tutorials/tours.py:322
+#: apps/tutorials/tours.py:331
 msgid "Log the set"
 msgstr "Logi seeria"
 
-#: apps/tutorials/tours.py:324
+#: apps/tutorials/tours.py:333
 msgid ""
 "Weight and reps, then Log set. “More options” has RPE, RIR, warm-up, failure "
 "and notes."
@@ -5832,11 +5838,11 @@ msgstr ""
 "Raskus ja kordused, siis Logi seeria. „Rohkem valikuid” sisaldab RPE-d, RIR-"
 "i, soojendust, läbikukkumist ja märkmeid."
 
-#: apps/tutorials/tours.py:331 templates/workouts/session_train.html:26
+#: apps/tutorials/tours.py:340 templates/workouts/session_train.html:26
 msgid "Rest timer"
 msgstr "Puhkeajastin"
 
-#: apps/tutorials/tours.py:333
+#: apps/tutorials/tours.py:342
 msgid ""
 "Starts by itself after each set and chimes when rest is over. Adjust it by "
 "15 seconds, skip it, or mute the sound."
@@ -5844,36 +5850,36 @@ msgstr ""
 "Käivitub iga seeria järel ise ja helistab, kui puhkus on läbi. Muuda seda 15 "
 "sekundi kaupa, jäta vahele või lülita heli välja."
 
-#: apps/tutorials/tours.py:339 templates/workouts/session_train.html:9
+#: apps/tutorials/tours.py:348 templates/workouts/session_train.html:9
 msgid "Full view"
 msgstr "Täisvaade"
 
-#: apps/tutorials/tours.py:340
+#: apps/tutorials/tours.py:349
 msgid "Every exercise at once - for reviewing or correcting the whole workout."
 msgstr ""
 "Kõik harjutused korraga - kogu treeningu ülevaatamiseks või parandamiseks."
 
-#: apps/tutorials/tours.py:353
+#: apps/tutorials/tours.py:362
 msgid "Create or import"
 msgstr "Loo või impordi"
 
-#: apps/tutorials/tours.py:354
+#: apps/tutorials/tours.py:363
 msgid "Build your own program, or import one someone exported for you."
 msgstr "Koosta oma kava või impordi kava, mille keegi sulle eksportis."
 
-#: apps/tutorials/tours.py:358
+#: apps/tutorials/tours.py:367
 msgid "Your programs"
 msgstr "Sinu kavad"
 
-#: apps/tutorials/tours.py:359
+#: apps/tutorials/tours.py:368
 msgid "Open a program to see its workouts and start one."
 msgstr "Ava kava, et näha selle treeninguid ja alustada üht neist."
 
-#: apps/tutorials/tours.py:364
+#: apps/tutorials/tours.py:373
 msgid "Ready-made programs"
 msgstr "Valmiskavad"
 
-#: apps/tutorials/tours.py:366
+#: apps/tutorials/tours.py:375
 msgid ""
 "Copy a built-in program to make it yours. Changing your copy never changes "
 "workouts you've already logged."
@@ -5881,15 +5887,15 @@ msgstr ""
 "Kopeeri sisseehitatud kava endale. Koopia muutmine ei muuda kunagi juba "
 "logitud treeninguid."
 
-#: apps/tutorials/tours.py:376
+#: apps/tutorials/tours.py:385
 msgid "A program"
 msgstr "Kava"
 
-#: apps/tutorials/tours.py:382
+#: apps/tutorials/tours.py:391
 msgid "About the program"
 msgstr "Kavast"
 
-#: apps/tutorials/tours.py:384
+#: apps/tutorials/tours.py:393
 msgid ""
 "Its description and version. Editing a program never changes workouts you've "
 "already logged."
@@ -5897,17 +5903,17 @@ msgstr ""
 "Selle kirjeldus ja versioon. Kava muutmine ei muuda kunagi juba logitud "
 "treeninguid."
 
-#: apps/tutorials/tours.py:390 apps/tutorials/tours.py:1041
+#: apps/tutorials/tours.py:399 apps/tutorials/tours.py:1050
 msgid "Make it yours"
 msgstr "Tee see enda omaks"
 
-#: apps/tutorials/tours.py:391
+#: apps/tutorials/tours.py:400
 msgid ""
 "This is a template: copy it to a program of your own to edit and use it."
 msgstr ""
 "See on mall: kopeeri see oma kavaks, et saaksid seda muuta ja kasutada."
 
-#: apps/tutorials/tours.py:398
+#: apps/tutorials/tours.py:407
 msgid ""
 "A program is a set of workouts, each with its exercises, sets, reps and how "
 "the weight should progress."
@@ -5915,11 +5921,11 @@ msgstr ""
 "Kava koosneb treeningutest, millest igaühel on oma harjutused, seeriad, "
 "kordused ja raskuse tõstmise viis."
 
-#: apps/tutorials/tours.py:405
+#: apps/tutorials/tours.py:414
 msgid "How long it takes"
 msgstr "Kui kaua see kestab"
 
-#: apps/tutorials/tours.py:407
+#: apps/tutorials/tours.py:416
 msgid ""
 "Estimated from how long sets of these exercises have taken in logged "
 "workouts - the more you log, the closer it gets."
@@ -5927,12 +5933,12 @@ msgstr ""
 "Hinnatud selle põhjal, kui kaua nende harjutuste seeriad on logitud "
 "treeningutes kestnud - mida rohkem logid, seda täpsem see on."
 
-#: apps/tutorials/tours.py:414 templates/core/dashboard.html:36
+#: apps/tutorials/tours.py:423 templates/core/dashboard.html:36
 #: templates/programs/program_detail.html:50
 msgid "Up next"
 msgstr "Järgmisena"
 
-#: apps/tutorials/tours.py:416
+#: apps/tutorials/tours.py:425
 msgid ""
 "The workout that's next: today's or the next scheduled day's, or in a "
 "continuous program the one after the last you finished."
@@ -5940,59 +5946,59 @@ msgstr ""
 "Järgmine treening: tänane või järgmise planeeritud päeva oma, või "
 "järjestikuses programmis see, mis tuleb pärast viimati tehtut."
 
-#: apps/tutorials/tours.py:423
+#: apps/tutorials/tours.py:432
 msgid "Add exercises"
 msgstr "Lisa harjutusi"
 
-#: apps/tutorials/tours.py:424
+#: apps/tutorials/tours.py:433
 msgid "Add an exercise to a workout and set its target sets and reps."
 msgstr "Lisa treeningule harjutus ja määra selle eesmärkseeriad ja -kordused."
 
-#: apps/tutorials/tours.py:429
+#: apps/tutorials/tours.py:438
 msgid "Start it"
 msgstr "Alusta"
 
-#: apps/tutorials/tours.py:430
+#: apps/tutorials/tours.py:439
 msgid "Starts a workout with these exercises and targets filled in."
 msgstr "Alustab treeningut, kus need harjutused ja eesmärgid on juba täidetud."
 
-#: apps/tutorials/tours.py:435
+#: apps/tutorials/tours.py:444
 msgid "Add a workout"
 msgstr "Lisa treening"
 
-#: apps/tutorials/tours.py:436
+#: apps/tutorials/tours.py:445
 msgid "For example a second training day."
 msgstr "Näiteks teine treeningpäev."
 
-#: apps/tutorials/tours.py:444
+#: apps/tutorials/tours.py:453
 msgid "Exercise library"
 msgstr "Harjutuste kogu"
 
-#: apps/tutorials/tours.py:449
+#: apps/tutorials/tours.py:458
 msgid "Find an exercise"
 msgstr "Leia harjutus"
 
-#: apps/tutorials/tours.py:450
+#: apps/tutorials/tours.py:459
 msgid "Search by name, or filter by muscle group and equipment."
 msgstr "Otsi nime järgi või filtreeri lihasgrupi ja varustuse järgi."
 
-#: apps/tutorials/tours.py:454
+#: apps/tutorials/tours.py:463
 msgid "Your own exercises"
 msgstr "Sinu harjutused"
 
-#: apps/tutorials/tours.py:455
+#: apps/tutorials/tours.py:464
 msgid "Missing something? Add it - only you will see it."
 msgstr "Midagi puudu? Lisa see - ainult sina näed seda."
 
-#: apps/tutorials/tours.py:462
+#: apps/tutorials/tours.py:471
 msgid "An exercise"
 msgstr "Harjutus"
 
-#: apps/tutorials/tours.py:468 templates/workouts/_exercise_set_cycle.html:3
+#: apps/tutorials/tours.py:477 templates/workouts/_exercise_set_cycle.html:3
 msgid "Set cycle"
 msgstr "Seeriatsükkel"
 
-#: apps/tutorials/tours.py:470
+#: apps/tutorials/tours.py:479
 msgid ""
 "How long it usually takes from one set to the next, rest included - yours, "
 "and everyone's when others log it too."
@@ -6000,74 +6006,74 @@ msgstr ""
 "Kui kaua tavaliselt ühest seeriast järgmiseni kulub, puhkus kaasa arvatud - "
 "sinu oma ja kõigi oma, kui ka teised seda logivad."
 
-#: apps/tutorials/tours.py:478
+#: apps/tutorials/tours.py:487
 msgid "Your best lifts for this exercise, kept up to date automatically."
 msgstr "Sinu parimad tõsted selles harjutuses, uuenevad automaatselt."
 
-#: apps/tutorials/tours.py:483
+#: apps/tutorials/tours.py:492
 msgid "Your estimated one-rep max and volume for this exercise over time."
 msgstr ""
 "Sinu hinnanguline ühe korduse maksimum ja maht selles harjutuses aja jooksul."
 
-#: apps/tutorials/tours.py:496 apps/tutorials/tours.py:539
+#: apps/tutorials/tours.py:505 apps/tutorials/tours.py:548
 msgid "Time range"
 msgstr "Ajavahemik"
 
-#: apps/tutorials/tours.py:497
+#: apps/tutorials/tours.py:506
 msgid "Everything on this page follows the range you pick here."
 msgstr "Kõik sellel lehel järgib siin valitud ajavahemikku."
 
-#: apps/tutorials/tours.py:501
+#: apps/tutorials/tours.py:510
 msgid "Summary"
 msgstr "Kokkuvõte"
 
-#: apps/tutorials/tours.py:502
+#: apps/tutorials/tours.py:511
 msgid "Workouts, time spent training and total volume lifted in the range."
 msgstr ""
 "Treeningud, treeningule kulunud aeg ja kogu tõstetud maht valitud "
 "ajavahemikus."
 
-#: apps/tutorials/tours.py:507
+#: apps/tutorials/tours.py:516
 msgid "How your weight and other measurements changed in the range."
 msgstr "Kuidas sinu kaal ja muud mõõtmised perioodi jooksul muutusid."
 
-#: apps/tutorials/tours.py:512
+#: apps/tutorials/tours.py:521
 msgid "One exercise"
 msgstr "Üks harjutus"
 
-#: apps/tutorials/tours.py:513
+#: apps/tutorials/tours.py:522
 msgid "Pick an exercise to see how its strength has developed."
 msgstr "Vali harjutus, et näha, kuidas selle jõud on arenenud."
 
-#: apps/tutorials/tours.py:518
+#: apps/tutorials/tours.py:527
 msgid "Weekly volume"
 msgstr "Nädala maht"
 
-#: apps/tutorials/tours.py:519
+#: apps/tutorials/tours.py:528
 msgid ""
 "How much you lifted each week. The table under the chart has exact figures."
 msgstr ""
 "Kui palju sa igal nädalal tõstsid. Diagrammi all olevas tabelis on täpsed "
 "arvud."
 
-#: apps/tutorials/tours.py:524
+#: apps/tutorials/tours.py:533
 msgid "Muscle groups"
 msgstr "Lihasgrupid"
 
-#: apps/tutorials/tours.py:525
+#: apps/tutorials/tours.py:534
 msgid "Which muscles got the most work - handy for spotting imbalances."
 msgstr ""
 "Millised lihased said kõige rohkem tööd - kasulik tasakaalutuse märkamiseks."
 
-#: apps/tutorials/tours.py:533
+#: apps/tutorials/tours.py:542
 msgid "Progress for an exercise"
 msgstr "Harjutuse areng"
 
-#: apps/tutorials/tours.py:540
+#: apps/tutorials/tours.py:549
 msgid "Choose how far back to look."
 msgstr "Vali, kui kaugele tagasi vaadata."
 
-#: apps/tutorials/tours.py:546
+#: apps/tutorials/tours.py:555
 msgid ""
 "The heaviest single rep you could likely lift, estimated from your sets. A "
 "rising line means you're getting stronger."
@@ -6075,143 +6081,143 @@ msgstr ""
 "Raskeim üksikkordus, mida tõenäoliselt suudaksid, hinnatud sinu seeriate "
 "põhjal. Tõusev joon tähendab, et muutud tugevamaks."
 
-#: apps/tutorials/tours.py:562
+#: apps/tutorials/tours.py:571
 msgid "Current records"
 msgstr "Praegused rekordid"
 
-#: apps/tutorials/tours.py:563
+#: apps/tutorials/tours.py:572
 msgid "Heaviest weight, best estimated 1RM, most reps and more."
 msgstr "Raskeim raskus, parim hinnanguline 1RM, enim kordusi ja muud."
 
-#: apps/tutorials/tours.py:567 templates/records/exercise_records.html:28
+#: apps/tutorials/tours.py:576 templates/records/exercise_records.html:28
 msgid "Rep maxes"
 msgstr "Korduste maksimumid"
 
-#: apps/tutorials/tours.py:568
+#: apps/tutorials/tours.py:577
 msgid "The most weight you've lifted for each number of reps."
 msgstr "Suurim raskus, mida oled iga korduste arvuga tõstnud."
 
-#: apps/tutorials/tours.py:576 templates/core/dashboard.html:173
+#: apps/tutorials/tours.py:585 templates/core/dashboard.html:182
 #: templates/measurements/measurement_history.html:5
 #: templates/measurements/measurement_type_list.html:3
 #: templates/measurements/measurement_type_list.html:6
 msgid "Body tracking"
 msgstr "Keha jälgimine"
 
-#: apps/tutorials/tours.py:581
+#: apps/tutorials/tours.py:590
 msgid "What you track"
 msgstr "Mida jälgid"
 
-#: apps/tutorials/tours.py:582
+#: apps/tutorials/tours.py:591
 msgid "Body weight, waist, body fat and more. Open one to log a reading."
 msgstr "Kehakaal, vöökoht, keharasv ja muu. Ava üks näidu logimiseks."
 
-#: apps/tutorials/tours.py:587
+#: apps/tutorials/tours.py:596
 msgid "Your own measurements"
 msgstr "Sinu mõõdud"
 
-#: apps/tutorials/tours.py:588
+#: apps/tutorials/tours.py:597
 msgid "Add anything else you want to follow."
 msgstr "Lisa kõike muud, mida soovid jälgida."
 
-#: apps/tutorials/tours.py:595
+#: apps/tutorials/tours.py:604
 msgid "A measurement"
 msgstr "Mõõt"
 
-#: apps/tutorials/tours.py:601
+#: apps/tutorials/tours.py:610
 #: templates/measurements/measurement_history.html:21
 #: templates/nutrition/_subnav.html:52 templates/nutrition/stats.html:6
 msgid "Statistics"
 msgstr "Statistika"
 
-#: apps/tutorials/tours.py:602
+#: apps/tutorials/tours.py:611
 msgid "Your current value and how it has changed since you started."
 msgstr "Sinu praegune väärtus ja kuidas see on alustamisest muutunud."
 
-#: apps/tutorials/tours.py:607
+#: apps/tutorials/tours.py:616
 msgid "Log a reading"
 msgstr "Logi näit"
 
-#: apps/tutorials/tours.py:608
+#: apps/tutorials/tours.py:617
 msgid "Enter today's value - or an earlier date to catch up."
 msgstr "Sisesta tänane väärtus - või varasem kuupäev järele jõudmiseks."
 
-#: apps/tutorials/tours.py:612 apps/tutorials/tours.py:651
+#: apps/tutorials/tours.py:621 apps/tutorials/tours.py:660
 msgid "History"
 msgstr "Ajalugu"
 
-#: apps/tutorials/tours.py:613
+#: apps/tutorials/tours.py:622
 msgid "Every reading, newest first, with edit and delete."
 msgstr "Iga näit, uusimad eespool, muutmise ja kustutamisega."
 
-#: apps/tutorials/tours.py:626
+#: apps/tutorials/tours.py:635
 msgid "Activity types"
 msgstr "Tegevuste tüübid"
 
-#: apps/tutorials/tours.py:627
+#: apps/tutorials/tours.py:636
 msgid "Running, cycling, walking and more. Open one to log it."
 msgstr "Jooks, rattasõit, kõndimine ja muu. Ava üks selle logimiseks."
 
-#: apps/tutorials/tours.py:632
+#: apps/tutorials/tours.py:641
 msgid "Your own types"
 msgstr "Sinu tüübid"
 
-#: apps/tutorials/tours.py:633
+#: apps/tutorials/tours.py:642
 msgid "Add any other activity you want to track."
 msgstr "Lisa mis tahes muu tegevus, mida soovid jälgida."
 
-#: apps/tutorials/tours.py:640
+#: apps/tutorials/tours.py:649
 msgid "An activity"
 msgstr "Tegevus"
 
-#: apps/tutorials/tours.py:646 apps/tutorials/tours.py:858
+#: apps/tutorials/tours.py:655 apps/tutorials/tours.py:867
 msgid "Log it"
 msgstr "Logi"
 
-#: apps/tutorials/tours.py:647
+#: apps/tutorials/tours.py:656
 msgid "Date, duration and, if you like, distance and notes."
 msgstr "Kuupäev, kestus ja soovi korral vahemaa ja märkmed."
 
-#: apps/tutorials/tours.py:652
+#: apps/tutorials/tours.py:661
 msgid "Everything you've logged of this activity."
 msgstr "Kõik, mida oled sellest tegevusest logitud."
 
-#: apps/tutorials/tours.py:661
+#: apps/tutorials/tours.py:670
 msgid "Nutrition overview"
 msgstr "Toitumise ülevaade"
 
-#: apps/tutorials/tours.py:666 templates/nutrition/_subnav.html:43
+#: apps/tutorials/tours.py:675 templates/nutrition/_subnav.html:43
 msgid "Nutrition sections"
 msgstr "Toitumise jaotised"
 
-#: apps/tutorials/tours.py:668
+#: apps/tutorials/tours.py:677
 msgid ""
 "Diary, shopping list, foods, recipes, diet plans, calculators and statistics."
 msgstr ""
 "Päevik, ostunimekiri, toiduained, retseptid, toitumiskavad, kalkulaatorid ja "
 "statistika."
 
-#: apps/tutorials/tours.py:674
+#: apps/tutorials/tours.py:683
 msgid "Training or rest day"
 msgstr "Treening- või puhkepäev"
 
-#: apps/tutorials/tours.py:675
+#: apps/tutorials/tours.py:684
 msgid "Whether you've completed a workout today. It's shown for context only."
 msgstr "Kas oled täna treeningu lõpetanud. Seda näidatakse ainult teadmiseks."
 
-#: apps/tutorials/tours.py:679 templates/nutrition/dashboard.html:19
+#: apps/tutorials/tours.py:688 templates/nutrition/dashboard.html:19
 msgid "Today so far"
 msgstr "Tänaseni"
 
-#: apps/tutorials/tours.py:680
+#: apps/tutorials/tours.py:689
 msgid "What you've eaten today against your targets."
 msgstr "Mida oled täna söönud võrreldes oma eesmärkidega."
 
-#: apps/tutorials/tours.py:684
+#: apps/tutorials/tours.py:693
 msgid "Target check"
 msgstr "Eesmärgi kontroll"
 
-#: apps/tutorials/tours.py:686
+#: apps/tutorials/tours.py:695
 msgid ""
 "Compares your weight trend with your goal and may suggest a new target. "
 "Nothing changes unless you accept it."
@@ -6219,11 +6225,11 @@ msgstr ""
 "Võrdleb sinu kaalutrendi eesmärgiga ja võib soovitada uut eesmärki. Midagi "
 "ei muutu, kui sa seda ei kinnita."
 
-#: apps/tutorials/tours.py:693 templates/nutrition/dashboard.html:107
+#: apps/tutorials/tours.py:702 templates/nutrition/dashboard.html:107
 msgid "Observed maintenance"
 msgstr "Tegelik säilitustase"
 
-#: apps/tutorials/tours.py:695
+#: apps/tutorials/tours.py:704
 msgid ""
 "An estimate of what you really burn, from your food diary and weight. It's "
 "only information and never changes your target."
@@ -6231,43 +6237,43 @@ msgstr ""
 "Hinnang sellele, kui palju sa tegelikult kulutad, toidupäeviku ja kaalu "
 "põhjal. See on ainult teave ega muuda kunagi sinu eesmärki."
 
-#: apps/tutorials/tours.py:701 templates/nutrition/dashboard.html:133
+#: apps/tutorials/tours.py:710 templates/nutrition/dashboard.html:133
 msgid "Daily target"
 msgstr "Päevane eesmärk"
 
-#: apps/tutorials/tours.py:702
+#: apps/tutorials/tours.py:711
 msgid "Calories and macros, worked out from your profile and goal."
 msgstr "Kalorid ja makrod, arvutatud sinu profiili ja eesmärgi põhjal."
 
-#: apps/tutorials/tours.py:707
+#: apps/tutorials/tours.py:716
 msgid "Your goal"
 msgstr "Sinu eesmärk"
 
-#: apps/tutorials/tours.py:708
+#: apps/tutorials/tours.py:717
 msgid "Lose, keep or gain - and how fast. Change it at any time."
 msgstr "Kaota, hoia või kasvata - ja kui kiiresti. Muuda seda millal tahes."
 
-#: apps/tutorials/tours.py:721
+#: apps/tutorials/tours.py:730
 msgid "Pick a day"
 msgstr "Vali päev"
 
-#: apps/tutorials/tours.py:722
+#: apps/tutorials/tours.py:731
 msgid "Move a day at a time, or pick any date to fill in."
 msgstr "Liigu päev korraga või vali täitmiseks mis tahes kuupäev."
 
-#: apps/tutorials/tours.py:726
+#: apps/tutorials/tours.py:735
 msgid "Day total"
 msgstr "Päeva kokkuvõte"
 
-#: apps/tutorials/tours.py:727
+#: apps/tutorials/tours.py:736
 msgid "Calories and macros eaten on this day."
 msgstr "Sel päeval söödud kalorid ja makrod."
 
-#: apps/tutorials/tours.py:731 apps/tutorials/tours.py:894
+#: apps/tutorials/tours.py:740 apps/tutorials/tours.py:903
 msgid "Meals"
 msgstr "Toidukorrad"
 
-#: apps/tutorials/tours.py:733
+#: apps/tutorials/tours.py:742
 msgid ""
 "Each meal lists what you logged. “Save as recipe” turns a meal you eat often "
 "into a recipe you can log in one tap."
@@ -6275,41 +6281,41 @@ msgstr ""
 "Iga toidukord näitab, mida logisid. „Salvesta retseptina” teeb tihti söödud "
 "toidukorrast retsepti, mida saad ühe puudutusega logida."
 
-#: apps/tutorials/tours.py:739 templates/nutrition/diary_add_entry.html:3
+#: apps/tutorials/tours.py:748 templates/nutrition/diary_add_entry.html:3
 #: templates/nutrition/diary_add_entry.html:6
 #: templates/nutrition/diary_day.html:88
 msgid "Add food"
 msgstr "Lisa toit"
 
-#: apps/tutorials/tours.py:740
+#: apps/tutorials/tours.py:749
 msgid "Search, scan a barcode, or enter macros straight in."
 msgstr "Otsi, skanni vöötkood või sisesta makrod otse."
 
-#: apps/tutorials/tours.py:744
+#: apps/tutorials/tours.py:753
 msgid "Copy a day"
 msgstr "Kopeeri päev"
 
-#: apps/tutorials/tours.py:745
+#: apps/tutorials/tours.py:754
 msgid "Eating the same as yesterday? Copy the whole day in one go."
 msgstr "Sööd sama mis eile? Kopeeri kogu päev korraga."
 
-#: apps/tutorials/tours.py:752
+#: apps/tutorials/tours.py:761
 msgid "Adding food"
 msgstr "Toidu lisamine"
 
-#: apps/tutorials/tours.py:757
+#: apps/tutorials/tours.py:766
 msgid "Which meal"
 msgstr "Milline toidukord"
 
-#: apps/tutorials/tours.py:758
+#: apps/tutorials/tours.py:767
 msgid "Everything you add on this page goes to the meal chosen here."
 msgstr "Kõik, mida sellel lehel lisad, läheb siin valitud toidukorda."
 
-#: apps/tutorials/tours.py:762
+#: apps/tutorials/tours.py:771
 msgid "Search or scan"
 msgstr "Otsi või skanni"
 
-#: apps/tutorials/tours.py:764
+#: apps/tutorials/tours.py:773
 msgid ""
 "Type a name or scan a barcode. Your own foods show first; Open Food Facts "
 "can be searched too. The amount is prefilled with what you logged last time."
@@ -6317,11 +6323,11 @@ msgstr ""
 "Kirjuta nimi või skanni vöötkood. Sinu toiduained on eespool; otsida saab ka "
 "Open Food Factsist. Kogus on eeltäidetud sellega, mida viimati logisid."
 
-#: apps/tutorials/tours.py:771 templates/nutrition/diary_add_entry.html:79
+#: apps/tutorials/tours.py:780 templates/nutrition/diary_add_entry.html:79
 msgid "Enter macros manually"
 msgstr "Sisesta makrod käsitsi"
 
-#: apps/tutorials/tours.py:773
+#: apps/tutorials/tours.py:782
 msgid ""
 "Eating out? Type in the meal's calories and macros without creating a food "
 "for it."
@@ -6329,58 +6335,58 @@ msgstr ""
 "Sööd väljas? Sisesta toidukorra kalorid ja makrod ilma selle jaoks "
 "toiduainet loomata."
 
-#: apps/tutorials/tours.py:779 templates/nutrition/_most_used_foods.html:23
+#: apps/tutorials/tours.py:788 templates/nutrition/_most_used_foods.html:23
 msgid "Most used"
 msgstr "Enim kasutatud"
 
-#: apps/tutorials/tours.py:780
+#: apps/tutorials/tours.py:789
 msgid "The foods you add most often, one tap away."
 msgstr "Kõige sagedamini lisatud toiduained, ühe puudutuse kaugusel."
 
-#: apps/tutorials/tours.py:788 templates/nutrition/_subnav.html:48
+#: apps/tutorials/tours.py:797 templates/nutrition/_subnav.html:48
 #: templates/nutrition/food_detail.html:6 templates/nutrition/food_list.html:3
 #: templates/nutrition/food_list.html:6
 msgid "Foods"
 msgstr "Toidud"
 
-#: apps/tutorials/tours.py:793
+#: apps/tutorials/tours.py:802
 msgid "Add foods"
 msgstr "Lisa toiduaineid"
 
-#: apps/tutorials/tours.py:794
+#: apps/tutorials/tours.py:803
 msgid "Create your own, or browse Open Food Facts by category."
 msgstr "Loo oma või sirvi Open Food Factsi kategooriate kaupa."
 
-#: apps/tutorials/tours.py:798 templates/nutrition/food_list.html:22
+#: apps/tutorials/tours.py:807 templates/nutrition/food_list.html:22
 msgid "Find a new food"
 msgstr "Leia uus toit"
 
-#: apps/tutorials/tours.py:799
+#: apps/tutorials/tours.py:808
 msgid ""
 "Search Open Food Facts or scan a barcode to bring a product into your "
 "library."
 msgstr ""
 "Otsi Open Food Factsist või skanni vöötkood, et tuua toode oma kogusse."
 
-#: apps/tutorials/tours.py:803
+#: apps/tutorials/tours.py:812
 msgid "Your library"
 msgstr "Sinu kogu"
 
-#: apps/tutorials/tours.py:804
+#: apps/tutorials/tours.py:813
 msgid "Filter and sort every food you can log. Newest first by default."
 msgstr ""
 "Filtreeri ja sorteeri kõiki toiduaineid, mida saad logida. Vaikimisi uusimad "
 "eespool."
 
-#: apps/tutorials/tours.py:811
+#: apps/tutorials/tours.py:820
 msgid "A food"
 msgstr "Toiduaine"
 
-#: apps/tutorials/tours.py:817
+#: apps/tutorials/tours.py:826
 msgid "Nutrition facts"
 msgstr "Toitumisalane teave"
 
-#: apps/tutorials/tours.py:819
+#: apps/tutorials/tours.py:828
 msgid ""
 "Laid out like a package label: energy, fat, carbohydrate, fibre, protein and "
 "salt - then any vitamins and minerals that are known."
@@ -6388,50 +6394,50 @@ msgstr ""
 "Esitatud nagu pakendil: energia, rasvad, süsivesikud, kiudained, valgud ja "
 "sool - seejärel teadaolevad vitamiinid ja mineraalained."
 
-#: apps/tutorials/tours.py:828 templates/nutrition/_subnav.html:49
+#: apps/tutorials/tours.py:837 templates/nutrition/_subnav.html:49
 #: templates/nutrition/recipe_detail.html:6
 #: templates/nutrition/recipe_list.html:3
 #: templates/nutrition/recipe_list.html:6
 msgid "Recipes"
 msgstr "Retseptid"
 
-#: apps/tutorials/tours.py:833 templates/nutrition/recipe_list.html:24
+#: apps/tutorials/tours.py:842 templates/nutrition/recipe_list.html:24
 msgid "Your recipes"
 msgstr "Sinu retseptid"
 
-#: apps/tutorials/tours.py:834
+#: apps/tutorials/tours.py:843
 msgid "Combine foods into a recipe once, then log a serving in one tap."
 msgstr ""
 "Ühenda toiduained üks kord retseptiks ja logi siis portsjon ühe puudutusega."
 
-#: apps/tutorials/tours.py:838 templates/nutrition/recipe_list.html:48
+#: apps/tutorials/tours.py:847 templates/nutrition/recipe_list.html:48
 msgid "Template recipes"
 msgstr "Malliretseptid"
 
-#: apps/tutorials/tours.py:839
+#: apps/tutorials/tours.py:848
 msgid "Ready-made recipes everyone can use."
 msgstr "Valmisretseptid, mida kõik saavad kasutada."
 
-#: apps/tutorials/tours.py:847
+#: apps/tutorials/tours.py:856
 msgid "A recipe"
 msgstr "Retsept"
 
-#: apps/tutorials/tours.py:853 templates/nutrition/food_detail.html:73
+#: apps/tutorials/tours.py:862 templates/nutrition/food_detail.html:73
 #: templates/nutrition/recipe_detail.html:36
 msgid "Ingredients"
 msgstr "Koostisosad"
 
-#: apps/tutorials/tours.py:854
+#: apps/tutorials/tours.py:863
 msgid "The foods in it and their amounts. Nutrition is worked out from these."
 msgstr ""
 "Selles olevad toiduained ja nende kogused. Toiteväärtus arvutatakse nende "
 "põhjal."
 
-#: apps/tutorials/tours.py:859
+#: apps/tutorials/tours.py:868
 msgid "Add servings of this recipe to your diary."
 msgstr "Lisa selle retsepti portsjoneid oma päevikusse."
 
-#: apps/tutorials/tours.py:867 templates/coaching/shared_plan_list.html:29
+#: apps/tutorials/tours.py:876 templates/coaching/shared_plan_list.html:29
 #: templates/nutrition/_subnav.html:50
 #: templates/nutrition/diet_plan_detail.html:6
 #: templates/nutrition/diet_plan_list.html:3
@@ -6441,11 +6447,11 @@ msgstr "Lisa selle retsepti portsjoneid oma päevikusse."
 msgid "Diet plans"
 msgstr "Toitumisplaanid"
 
-#: apps/tutorials/tours.py:872
+#: apps/tutorials/tours.py:881
 msgid "Create a plan"
 msgstr "Loo kava"
 
-#: apps/tutorials/tours.py:874
+#: apps/tutorials/tours.py:883
 msgid ""
 "A plan is built for you from your foods and recipes to hit your targets. You "
 "can adjust every item afterwards."
@@ -6453,44 +6459,44 @@ msgstr ""
 "Kava koostatakse sulle sinu toiduainetest ja retseptidest, et jõuda "
 "eesmärkideni. Saad iga osa hiljem muuta."
 
-#: apps/tutorials/tours.py:883
+#: apps/tutorials/tours.py:892
 msgid "A diet plan"
 msgstr "Toitumiskava"
 
-#: apps/tutorials/tours.py:889
+#: apps/tutorials/tours.py:898
 msgid "Active plan"
 msgstr "Aktiivne kava"
 
-#: apps/tutorials/tours.py:890
+#: apps/tutorials/tours.py:899
 msgid "The active plan is shown on the nutrition overview each day."
 msgstr "Aktiivset kava näidatakse iga päev toitumise ülevaates."
 
-#: apps/tutorials/tours.py:895
+#: apps/tutorials/tours.py:904
 msgid "Each meal's items and how close they come to its calorie budget."
 msgstr ""
 "Iga toidukorra osad ja kui lähedale need jõuavad toidukorra kalorieelarvele."
 
-#: apps/tutorials/tours.py:900
+#: apps/tutorials/tours.py:909
 msgid "Log the plan"
 msgstr "Logi kava"
 
-#: apps/tutorials/tours.py:901
+#: apps/tutorials/tours.py:910
 msgid "Copy a day of the plan into your diary as if you'd eaten it."
 msgstr "Kopeeri kava päev oma päevikusse, nagu oleksid selle ära söönud."
 
-#: apps/tutorials/tours.py:915 templates/nutrition/diet_plan_shopping.html:21
+#: apps/tutorials/tours.py:924 templates/nutrition/diet_plan_shopping.html:21
 msgid "Shopping trips"
 msgstr "Poeskäigud"
 
-#: apps/tutorials/tours.py:916
+#: apps/tutorials/tours.py:925
 msgid "One list per shopping day, covering the days until the next one."
 msgstr "Üks nimekiri iga poepäeva kohta, kuni järgmise poepäevani."
 
-#: apps/tutorials/tours.py:921
+#: apps/tutorials/tours.py:930
 msgid "What to buy"
 msgstr "Mida osta"
 
-#: apps/tutorials/tours.py:923
+#: apps/tutorials/tours.py:932
 msgid ""
 "Everything the plan's meals need, recipes included. The same food on several "
 "days is added up, with each day's amount under it. Tick items off as you "
@@ -6500,7 +6506,7 @@ msgstr ""
 "päeval liidetakse kokku ja iga päeva kogus on selle all. Märgi poes ostetud "
 "asjad."
 
-#: apps/tutorials/tours.py:933
+#: apps/tutorials/tours.py:942
 msgid ""
 "Pick the days you go shopping, and whether a shopping day's own meals go on "
 "that day's list. Set separately for each plan."
@@ -6508,14 +6514,14 @@ msgstr ""
 "Vali päevad, mil käid poes, ja kas poepäeva enda toidukorrad lähevad selle "
 "päeva nimekirja. Määratakse iga kava jaoks eraldi."
 
-#: apps/tutorials/tours.py:942 apps/tutorials/tours.py:947
+#: apps/tutorials/tours.py:951 apps/tutorials/tours.py:956
 #: templates/nutrition/_subnav.html:51
 #: templates/nutrition/calculators_home.html:3
 #: templates/nutrition/calculators_home.html:6
 msgid "Calculators"
 msgstr "Kalkulaatorid"
 
-#: apps/tutorials/tours.py:949
+#: apps/tutorials/tours.py:958
 msgid ""
 "Energy use, macros, body fat, water, BMI and more. They only calculate - "
 "nothing is saved or changed."
@@ -6523,15 +6529,15 @@ msgstr ""
 "Energiakulu, makrod, keharasv, vesi, KMI ja muu. Need ainult arvutavad - "
 "midagi ei salvestata ega muudeta."
 
-#: apps/tutorials/tours.py:958 templates/nutrition/stats.html:3
+#: apps/tutorials/tours.py:967 templates/nutrition/stats.html:3
 msgid "Nutrition statistics"
 msgstr "Toitumise statistika"
 
-#: apps/tutorials/tours.py:963 templates/nutrition/stats.html:11
+#: apps/tutorials/tours.py:972 templates/nutrition/stats.html:11
 msgid "Last 30 days"
 msgstr "Viimased 30 päeva"
 
-#: apps/tutorials/tours.py:965
+#: apps/tutorials/tours.py:974
 msgid ""
 "Mean calories show your real total intake, the median a typical day. Today "
 "and days with nothing logged don't count."
@@ -6539,15 +6545,15 @@ msgstr ""
 "Kalorite keskmine näitab sinu tegelikku kogutarbimist, mediaan tüüpilist "
 "päeva. Tänast päeva ja logimata päevi ei arvestata."
 
-#: apps/tutorials/tours.py:971
+#: apps/tutorials/tours.py:980
 msgid "Longer and shorter periods"
 msgstr "Pikemad ja lühemad perioodid"
 
-#: apps/tutorials/tours.py:972
+#: apps/tutorials/tours.py:981
 msgid "The same figures for a week up to everything you've ever logged."
 msgstr "Samad näitajad nädalast kuni kõige selleni, mida oled kunagi loginud."
 
-#: apps/tutorials/tours.py:978
+#: apps/tutorials/tours.py:987
 msgid ""
 "Each of the last 30 days, today included, with the exact figures in a table "
 "below. A dashed line marks your current target."
@@ -6555,51 +6561,51 @@ msgstr ""
 "Iga viimane 30 päeva, kaasa arvatud täna, täpsed näitajad on allolevas "
 "tabelis. Katkendjoon näitab sinu praegust eesmärki."
 
-#: apps/tutorials/tours.py:994 templates/stretching/_subnav.html:9
+#: apps/tutorials/tours.py:1003 templates/stretching/_subnav.html:9
 msgid "Stretching sections"
 msgstr "Venitamise jaotised"
 
-#: apps/tutorials/tours.py:995
+#: apps/tutorials/tours.py:1004
 msgid "Overview, routines, the stretch library and your history."
 msgstr "Ülevaade, rutiinid, venituste kogu ja sinu ajalugu."
 
-#: apps/tutorials/tours.py:999
+#: apps/tutorials/tours.py:1008
 msgid "Your streak"
 msgstr "Sinu seeria"
 
-#: apps/tutorials/tours.py:1000
+#: apps/tutorials/tours.py:1009
 msgid "Days in a row with stretching, and your totals."
 msgstr "Järjestikused venitamispäevad ja sinu koguarvud."
 
-#: apps/tutorials/tours.py:1004 templates/stretching/home.html:28
+#: apps/tutorials/tours.py:1013 templates/stretching/home.html:28
 msgid "Start a routine"
 msgstr "Alusta rutiini"
 
-#: apps/tutorials/tours.py:1005
+#: apps/tutorials/tours.py:1014
 msgid "A guided session times every stretch for you."
 msgstr "Juhendatud sessioon ajastab sinu eest iga venituse."
 
-#: apps/tutorials/tours.py:1010
+#: apps/tutorials/tours.py:1019
 msgid "Log it afterwards"
 msgstr "Logi tagantjärele"
 
-#: apps/tutorials/tours.py:1011
+#: apps/tutorials/tours.py:1020
 msgid "Stretched without the timer? Log just how long you stretched."
 msgstr "Venitasid ilma taimerita? Logi lihtsalt, kui kaua venitasid."
 
-#: apps/tutorials/tours.py:1018
+#: apps/tutorials/tours.py:1027
 msgid "A routine"
 msgstr "Rutiin"
 
-#: apps/tutorials/tours.py:1024
+#: apps/tutorials/tours.py:1033
 msgid "About the routine"
 msgstr "Rutiinist"
 
-#: apps/tutorials/tours.py:1025
+#: apps/tutorials/tours.py:1034
 msgid "How many stretches it has and roughly how long it takes."
 msgstr "Kui palju venitusi sellel on ja umbes kui kaua see kestab."
 
-#: apps/tutorials/tours.py:1029 apps/tutorials/tours.py:1064
+#: apps/tutorials/tours.py:1038 apps/tutorials/tours.py:1073
 #: templates/stretching/_subnav.html:12
 #: templates/stretching/session_play.html:71
 #: templates/stretching/stretch_detail.html:5
@@ -6608,32 +6614,32 @@ msgstr "Kui palju venitusi sellel on ja umbes kui kaua see kestab."
 msgid "Stretches"
 msgstr "Venitused"
 
-#: apps/tutorials/tours.py:1030
+#: apps/tutorials/tours.py:1039
 msgid "Each stretch with its hold time, sets and sides."
 msgstr "Iga venitus koos hoidmisaja, seeriate ja külgedega."
 
-#: apps/tutorials/tours.py:1035 templates/stretching/_routine_card.html:12
+#: apps/tutorials/tours.py:1044 templates/stretching/_routine_card.html:12
 #: templates/tutorials/tutorial_list.html:38
 msgid "Start"
 msgstr "Alusta"
 
-#: apps/tutorials/tours.py:1036
+#: apps/tutorials/tours.py:1045
 msgid "Opens the guided player."
 msgstr "Avab juhendatud mängija."
 
-#: apps/tutorials/tours.py:1042
+#: apps/tutorials/tours.py:1051
 msgid "Add stretches and reorder them - in your own routines."
 msgstr "Lisa venitusi ja muuda nende järjekorda - oma rutiinides."
 
-#: apps/tutorials/tours.py:1050 templates/stretching/session_play.html:25
+#: apps/tutorials/tours.py:1059 templates/stretching/session_play.html:25
 msgid "Guided session"
 msgstr "Juhendatud sessioon"
 
-#: apps/tutorials/tours.py:1056
+#: apps/tutorials/tours.py:1065
 msgid "The timer"
 msgstr "Taimer"
 
-#: apps/tutorials/tours.py:1058
+#: apps/tutorials/tours.py:1067
 msgid ""
 "Counts down every hold and rest, with a chime between them. Pause, add or "
 "remove 10 seconds, or skip. Leaving the page keeps your place."
@@ -6642,26 +6648,26 @@ msgstr ""
 "lisa või lahuta 10 sekundit või jäta vahele. Sinu koht säilib ka lehelt "
 "lahkudes."
 
-#: apps/tutorials/tours.py:1065
+#: apps/tutorials/tours.py:1074
 msgid "Mark a stretch done or skipped yourself if you prefer."
 msgstr "Märgi venitus soovi korral ise tehtuks või vahele jäetuks."
 
-#: apps/tutorials/tours.py:1071
+#: apps/tutorials/tours.py:1080
 msgid "Saves the session to your history."
 msgstr "Salvestab sessiooni sinu ajalukku."
 
-#: apps/tutorials/tours.py:1079 templates/social/friend_list.html:3
+#: apps/tutorials/tours.py:1088 templates/social/friend_list.html:3
 #: templates/social/friend_list.html:6 templates/social/message_list.html:27
 msgid "Friends"
 msgstr "Sõbrad"
 
-#: apps/tutorials/tours.py:1084 templates/social/friend_list.html:9
+#: apps/tutorials/tours.py:1093 templates/social/friend_list.html:9
 #: templates/social/friend_list.html:68 templates/social/friend_search.html:3
 #: templates/social/friend_search.html:6
 msgid "Find friends"
 msgstr "Otsi sõpru"
 
-#: apps/tutorials/tours.py:1086
+#: apps/tutorials/tours.py:1095
 msgid ""
 "Search for people on this server. Friends can message you and see the "
 "progress you choose to share."
@@ -6669,81 +6675,92 @@ msgstr ""
 "Otsi selle serveri inimesi. Sõbrad saavad sulle sõnumeid saata ja näha "
 "arengut, mida otsustad jagada."
 
-#: apps/tutorials/tours.py:1095 templates/social/message_list.html:3
+#: apps/tutorials/tours.py:1104 templates/social/message_list.html:3
 msgid "Messages"
 msgstr "Sõnumid"
 
-#: apps/tutorials/tours.py:1100 templates/social/message_list.html:32
+#: apps/tutorials/tours.py:1109 templates/social/message_list.html:32
 msgid "Direct messages"
 msgstr "Otsesõnumid"
 
-#: apps/tutorials/tours.py:1101
+#: apps/tutorials/tours.py:1110
 msgid "One conversation per friend."
 msgstr "Üks vestlus sõbra kohta."
 
-#: apps/tutorials/tours.py:1105 templates/social/message_list.html:42
+#: apps/tutorials/tours.py:1114 templates/social/message_list.html:42
 msgid "Group chats"
 msgstr "Grupivestlused"
 
-#: apps/tutorials/tours.py:1106
+#: apps/tutorials/tours.py:1115
 msgid "Every group you're in has its own chat."
 msgstr "Igal sinu grupil on oma vestlus."
 
-#: apps/tutorials/tours.py:1113 templates/social/group_list.html:3
+#: apps/tutorials/tours.py:1122 templates/social/group_list.html:3
 #: templates/social/group_list.html:6 templates/social/message_list.html:28
 msgid "Groups"
 msgstr "Grupid"
 
-#: apps/tutorials/tours.py:1118
+#: apps/tutorials/tours.py:1127
 msgid "Create a group"
 msgstr "Loo grupp"
 
-#: apps/tutorials/tours.py:1119
+#: apps/tutorials/tours.py:1128
 msgid "Train together: invite friends or share an invite link."
 msgstr "Treenige koos: kutsu sõpru või jaga kutselinki."
 
-#: apps/tutorials/tours.py:1132 templates/accounts/profile.html:25
+#: apps/tutorials/tours.py:1141 templates/accounts/profile.html:25
 msgid "Preferences"
 msgstr "Eelistused"
 
-#: apps/tutorials/tours.py:1133 templates/accounts/profile.html:26
+#: apps/tutorials/tours.py:1142 templates/accounts/profile.html:26
 msgid "Units, language, timezone, theme, and which sections you use."
 msgstr "Ühikud, keel, ajavöönd, teema ja milliseid jaotisi kasutad."
 
-#: apps/tutorials/tours.py:1138
+#: apps/tutorials/tours.py:1146 apps/tutorials/tours.py:1204
+#: templates/accounts/profile.html:98 templates/accounts/profile.html:102
+#: templates/wrapped/wrapped_detail.html:5
+#: templates/wrapped/wrapped_list.html:3 templates/wrapped/wrapped_list.html:6
+msgid "Wrapped"
+msgstr "Wrapped"
+
+#: apps/tutorials/tours.py:1147
+msgid "Your year in training, every year - each one opens on 1 December."
+msgstr "Sinu treeningaasta, igal aastal - iga aasta avaneb 1. detsembril."
+
+#: apps/tutorials/tours.py:1152
 msgid "Messages, friends and groups."
 msgstr "Sõnumid, sõbrad ja grupid."
 
-#: apps/tutorials/tours.py:1142
+#: apps/tutorials/tours.py:1156
 #: templates/accounts/_data_export_standalone.html:23
 #: templates/accounts/_data_export_standalone.html:68
-#: templates/accounts/profile.html:163
+#: templates/accounts/profile.html:173
 msgid "Your data"
 msgstr "Sinu andmed"
 
-#: apps/tutorials/tours.py:1143
+#: apps/tutorials/tours.py:1157
 msgid "Everything you've logged is yours - browse it or download it."
 msgstr "Kõik, mida oled logitud, on sinu oma - sirvi seda või laadi see alla."
 
-#: apps/tutorials/tours.py:1147 templates/accounts/profile.html:185
+#: apps/tutorials/tours.py:1161 templates/accounts/profile.html:195
 #: templates/tutorials/tutorial_list.html:3
 #: templates/tutorials/tutorial_list.html:6
 #: templates/tutorials/tutorial_list.html:9
 msgid "Tutorials"
 msgstr "Tutvustused"
 
-#: apps/tutorials/tours.py:1148
+#: apps/tutorials/tours.py:1162
 msgid "Replay any tour, or turn tutorials on or off."
 msgstr ""
 "Vaata mis tahes tutvustust uuesti või lülita tutvustused sisse või välja."
 
-#: apps/tutorials/tours.py:1160 templates/assistant/home.html:9
+#: apps/tutorials/tours.py:1174 templates/assistant/home.html:9
 #: templates/assistant/settings.html:6 templates/core/backup_list.html:60
 #: templates/core/feedback_list.html:9
 msgid "Settings"
 msgstr "Seaded"
 
-#: apps/tutorials/tours.py:1162
+#: apps/tutorials/tours.py:1176
 msgid ""
 "Turn the assistant on or off, choose what it may read, tell it what it "
 "should always know about you (allergies, equipment, schedule), and add your "
@@ -6753,11 +6770,11 @@ msgstr ""
 "see peaks sinu kohta alati teadma (allergiad, varustus, ajakava), ja lisa "
 "oma API-võti."
 
-#: apps/tutorials/tours.py:1169
+#: apps/tutorials/tours.py:1183
 msgid "Ask anything"
 msgstr "Küsi ükskõik mida"
 
-#: apps/tutorials/tours.py:1171
+#: apps/tutorials/tours.py:1185
 msgid ""
 "Ask for a diet plan or a workout program, or about your progress. It looks "
 "at your own data before it answers."
@@ -6765,17 +6782,69 @@ msgstr ""
 "Küsi toitumiskava või treeningkava või oma edusammude kohta. Enne vastamist "
 "vaatab see sinu enda andmeid."
 
-#: apps/tutorials/tours.py:1178
+#: apps/tutorials/tours.py:1192
 msgid "Your conversations"
 msgstr "Sinu vestlused"
 
-#: apps/tutorials/tours.py:1180
+#: apps/tutorials/tours.py:1194
 msgid ""
 "Pick up where you left off. A plan it suggests is only created if you accept "
 "it."
 msgstr ""
 "Jätka sealt, kus pooleli jäid. Soovitatud kava luuakse ainult siis, kui sa "
 "selle heaks kiidad."
+
+#: apps/tutorials/tours.py:1209
+msgid "Your years"
+msgstr "Sinu aastad"
+
+#: apps/tutorials/tours.py:1211
+msgid ""
+"Every year you trained gets a Wrapped, ready on 1 December. Open one to "
+"watch it and share it."
+msgstr ""
+"Iga aasta, mil treenisid, saab oma Wrappedi, mis valmib 1. detsembril. Ava "
+"see, et seda vaadata ja jagada."
+
+#: apps/tutorials/tours.py:1220
+msgid "A year's Wrapped"
+msgstr "Aasta Wrapped"
+
+#: apps/tutorials/tours.py:1226
+msgid "Your year"
+msgstr "Sinu aasta"
+
+#: apps/tutorials/tours.py:1227
+msgid ""
+"Tap the right side or swipe for the next slide, the left side to go back."
+msgstr ""
+"Järgmise slaidi jaoks puuduta paremat serva või libista, tagasi minekuks "
+"vasakut serva."
+
+#: apps/tutorials/tours.py:1232
+msgid "Pick the look for both the slides and the image."
+msgstr "Vali välimus nii slaididele kui ka pildile."
+
+#: apps/tutorials/tours.py:1236 templates/wrapped/wrapped_detail.html:47
+msgid "Share image"
+msgstr "Jaga pilti"
+
+#: apps/tutorials/tours.py:1237
+msgid "Download a picture of your year, or share it straight from your phone."
+msgstr "Laadi alla pilt oma aastast või jaga seda otse telefonist."
+
+#: apps/tutorials/tours.py:1241 templates/wrapped/wrapped_detail.html:53
+#: templates/wrapped/wrapped_detail.html:56
+msgid "Public link"
+msgstr "Avalik link"
+
+#: apps/tutorials/tours.py:1243
+msgid ""
+"Only if you want one: anyone with the link sees this Wrapped and nothing "
+"else. You can turn it off at any time."
+msgstr ""
+"Ainult siis, kui soovid: lingi saaja näeb seda Wrappedi ja mitte midagi "
+"muud. Saad selle igal ajal välja lülitada."
 
 #: apps/tutorials/views.py:72
 msgid "Tutorial settings saved."
@@ -6792,6 +6861,7 @@ msgstr "Iga tutvustus käivitub uuesti, kui selle lehe järgmine kord avad."
 
 #: apps/workouts/forms.py:41
 #: templates/workouts/_performed_exercise_card.html:18
+#: templates/wrapped/_slides.html:50
 msgid "Reps"
 msgstr "Kordused"
 
@@ -6832,6 +6902,99 @@ msgstr "See trenn ei ole enam pooleli."
 #, python-format
 msgid "New PR - %(exercise)s: %(record_type)s %(value)s"
 msgstr "Uus rekord - %(exercise)s: %(record_type)s %(value)s"
+
+#: apps/wrapped/image.py:181 templates/wrapped/_slides.html:40
+msgid "Hours trained"
+msgstr "Treeningutunnid"
+
+#: apps/wrapped/image.py:182 templates/wrapped/_slides.html:139
+msgid "Weight lifted"
+msgstr "Tõstetud kaal"
+
+#: apps/wrapped/image.py:187
+#, python-format
+msgid "%(counter)s week"
+msgid_plural "%(counter)s weeks"
+msgstr[0] "%(counter)s nädal"
+msgstr[1] "%(counter)s nädalat"
+
+#: apps/wrapped/image.py:194
+msgid "Activity hours"
+msgstr "Tegevuste tunnid"
+
+#: apps/wrapped/image.py:198 templates/activities/activity_history.html:45
+#: templates/wrapped/_slides.html:118
+msgid "Distance"
+msgstr "Vahemaa"
+
+#: apps/wrapped/image.py:208 templates/wrapped/_slides.html:37
+msgid "workout"
+msgid_plural "workouts"
+msgstr[0] "trenn"
+msgstr[1] "trenni"
+
+#: apps/wrapped/image.py:209 templates/wrapped/_slides.html:115
+msgid "activity"
+msgid_plural "activities"
+msgstr[0] "tegevus"
+msgstr[1] "tegevust"
+
+#: apps/wrapped/image.py:218
+#, python-format
+msgid "%(change)s%% workouts vs %(year)s"
+msgstr "Trenne %(change)s %% võrreldes aastaga %(year)s"
+
+#: apps/wrapped/image.py:243
+msgid "Favorite exercise"
+msgstr "Lemmikharjutus"
+
+#: apps/wrapped/image.py:245
+msgid "Favorite activity"
+msgstr "Lemmiktegevus"
+
+#: apps/wrapped/themes.py:45
+msgid "Neon"
+msgstr "Neoon"
+
+#: apps/wrapped/themes.py:56
+msgid "Sunset"
+msgstr "Loojang"
+
+#: apps/wrapped/themes.py:67
+msgid "Ocean"
+msgstr "Ookean"
+
+#: apps/wrapped/themes.py:78
+msgid "Forest"
+msgstr "Mets"
+
+#: apps/wrapped/themes.py:89
+msgid "Gold"
+msgstr "Kuld"
+
+#: apps/wrapped/themes.py:100
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/wrapped/themes.py:111
+msgid "Paper"
+msgstr "Paber"
+
+#: apps/wrapped/views.py:96
+msgid "Choose one of the themes."
+msgstr "Vali üks teemadest."
+
+#: apps/wrapped/views.py:98
+msgid "Theme saved."
+msgstr "Teema salvestatud."
+
+#: apps/wrapped/views.py:109
+msgid "Public link turned off. The old link no longer works."
+msgstr "Avalik link on välja lülitatud. Vana link enam ei tööta."
+
+#: apps/wrapped/views.py:112
+msgid "Public link created."
+msgstr "Avalik link loodud."
 
 #: templates/403.html:3 templates/403.html:5
 msgid "Not allowed"
@@ -6933,7 +7096,7 @@ msgid "Privacy notice"
 msgstr "Privaatsusteatis"
 
 #: templates/accounts/_privacy_notice_modal.html:27
-#: templates/accounts/profile.html:298 templates/api/key_list.html:20
+#: templates/accounts/profile.html:308 templates/api/key_list.html:20
 #: templates/base.html:116 templates/base.html:172
 #: templates/exercises/_exercise_guide_modal.html:25
 #: templates/nutrition/_month_calendar.html:84
@@ -7046,7 +7209,7 @@ msgstr ""
 "vanad varukoodid enam ei kehti."
 
 #: templates/accounts/account_delete.html:3
-#: templates/accounts/account_delete.html:6 templates/accounts/profile.html:253
+#: templates/accounts/account_delete.html:6 templates/accounts/profile.html:263
 msgid "Delete account"
 msgstr "Kustuta konto"
 
@@ -7117,11 +7280,12 @@ msgstr "Konto andmed"
 #: templates/registration/password_change_done.html:13
 #: templates/registration/password_change_form.html:18
 #: templates/tutorials/tutorial_list.html:53
+#: templates/wrapped/wrapped_list.html:33
 msgid "Back to profile"
 msgstr "Tagasi profiili juurde"
 
 #: templates/accounts/data_export.html:3 templates/accounts/data_export.html:6
-#: templates/accounts/profile.html:175
+#: templates/accounts/profile.html:185
 msgid "Download your data"
 msgstr "Laadi oma andmed alla"
 
@@ -7152,7 +7316,7 @@ msgstr "Laadi alla HTML-vormingus"
 msgid "Features"
 msgstr "Funktsioonid"
 
-#: templates/accounts/profile.html:36 templates/accounts/profile.html:130
+#: templates/accounts/profile.html:36 templates/accounts/profile.html:140
 msgid "Notifications"
 msgstr "Teavitused"
 
@@ -7160,7 +7324,7 @@ msgstr "Teavitused"
 msgid "Privacy"
 msgstr "Privaatsus"
 
-#: templates/accounts/profile.html:38 templates/accounts/profile.html:98
+#: templates/accounts/profile.html:38 templates/accounts/profile.html:108
 msgid "Social"
 msgstr "Sotsiaalne"
 
@@ -7203,143 +7367,147 @@ msgstr "Sees - kaitseb sinu kontot sisselogimisel täiendava sammuga."
 msgid "Add a second step at login, using an authenticator app."
 msgstr "Lisa sisselogimisele täiendav samm autentimisrakenduse abil."
 
-#: templates/accounts/profile.html:102 templates/social/message_list.html:6
+#: templates/accounts/profile.html:103 templates/core/dashboard.html:83
+msgid "Your year in training - watch it and share it."
+msgstr "Sinu treeningaasta - vaata ja jaga seda."
+
+#: templates/accounts/profile.html:112 templates/social/message_list.html:6
 msgid "Friends & groups"
 msgstr "Sõbrad ja grupid"
 
-#: templates/accounts/profile.html:103
+#: templates/accounts/profile.html:113
 msgid "Friends, groups, and messages."
 msgstr "Sõbrad, grupid ja sõnumid."
 
-#: templates/accounts/profile.html:113 templates/coaching/client_list.html:3
+#: templates/accounts/profile.html:123 templates/coaching/client_list.html:3
 #: templates/coaching/client_list.html:6
 msgid "My clients"
 msgstr "Minu kliendid"
 
-#: templates/accounts/profile.html:114
+#: templates/accounts/profile.html:124
 msgid "People you coach, and coaching requests waiting for you."
 msgstr "Inimesed, keda juhendad, ja sind ootavad juhendamistaotlused."
 
-#: templates/accounts/profile.html:122 templates/coaching/my_coaches.html:3
+#: templates/accounts/profile.html:132 templates/coaching/my_coaches.html:3
 #: templates/coaching/my_coaches.html:6
 msgid "My coaches"
 msgstr "Minu treenerid"
 
-#: templates/accounts/profile.html:123
+#: templates/accounts/profile.html:133
 msgid "Personal trainers coaching you, and your own pending requests."
 msgstr "Personaaltreenerid, kes sind juhendavad, ja sinu ootel taotlused."
 
-#: templates/accounts/profile.html:131
+#: templates/accounts/profile.html:141
 msgid "Get notified on this device when you receive a message."
 msgstr "Saad selles seadmes teavituse, kui saad sõnumi."
 
-#: templates/accounts/profile.html:140
+#: templates/accounts/profile.html:150
 msgid "Push notifications aren't supported in this browser."
 msgstr "See brauser ei toeta push-teavitusi."
 
-#: templates/accounts/profile.html:144
+#: templates/accounts/profile.html:154
 msgid "Enable notifications on this device"
 msgstr "Luba teavitused selles seadmes"
 
-#: templates/accounts/profile.html:148
+#: templates/accounts/profile.html:158
 msgid "Disable notifications on this device"
 msgstr "Keela teavitused selles seadmes"
 
-#: templates/accounts/profile.html:158
+#: templates/accounts/profile.html:168
 msgid "Get help with diet plans, workout programs and your progress."
 msgstr "Abi toitumiskavade, treeningkavade ja oma edusammudega."
 
-#: templates/accounts/profile.html:167 templates/api/key_list.html:3
+#: templates/accounts/profile.html:177 templates/api/key_list.html:3
 #: templates/api/key_list.html:6
 msgid "API keys"
 msgstr "API-võtmed"
 
-#: templates/accounts/profile.html:168
+#: templates/accounts/profile.html:178
 msgid "Manage keys other apps can use to access your data."
 msgstr ""
 "Halda võtmeid, mida teised rakendused saavad kasutada sinu andmetele "
 "ligipääsuks."
 
-#: templates/accounts/profile.html:176
+#: templates/accounts/profile.html:186
 msgid "Browse everything you've logged, or download it as JSON, CSV, or HTML."
 msgstr ""
 "Sirvi kõike, mida oled logind, või laadi see alla JSON-, CSV- või HTML-"
 "vormingus."
 
-#: templates/accounts/profile.html:181
+#: templates/accounts/profile.html:191
 msgid "Help"
 msgstr "Abi"
 
-#: templates/accounts/profile.html:186
+#: templates/accounts/profile.html:196
 msgid "Replay the guided tour of any page, or turn tutorials on or off."
 msgstr ""
 "Vaata mis tahes lehe tutvustust uuesti või lülita tutvustused sisse või "
 "välja."
 
-#: templates/accounts/profile.html:192
+#: templates/accounts/profile.html:202
 msgid "Support"
 msgstr "Tugi"
 
-#: templates/accounts/profile.html:196 templates/accounts/profile.html:226
+#: templates/accounts/profile.html:206 templates/accounts/profile.html:236
 #: templates/core/feedback_form.html:3 templates/core/feedback_form.html:6
 #: templates/core/feedback_list.html:3 templates/core/feedback_list.html:6
 msgid "Feedback"
 msgstr "Tagasiside"
 
-#: templates/accounts/profile.html:197
+#: templates/accounts/profile.html:207
 msgid "Report a bug, request something, or tell us what's confusing."
 msgstr "Teata veast, tee ettepanek või anna teada, mis on segane."
 
-#: templates/accounts/profile.html:209
+#: templates/accounts/profile.html:219
 msgid "Manage tiers, keys, and reference data across the whole instance."
 msgstr "Halda tasemeid, võtmeid ja viiteandmeid kogu teenuse ulatuses."
 
-#: templates/accounts/profile.html:217 templates/core/backup_list.html:3
+#: templates/accounts/profile.html:227 templates/core/backup_list.html:3
 #: templates/core/backup_list.html:6
 msgid "Backups"
 msgstr "Varukoopiad"
 
-#: templates/accounts/profile.html:218
+#: templates/accounts/profile.html:228
 msgid "Create, download, and restore full backups of this instance."
 msgstr "Loo, laadi alla ja taasta selle teenuse täielikke varukoopiaid."
 
-#: templates/accounts/profile.html:227
+#: templates/accounts/profile.html:237
 msgid "Read what users have submitted, and turn submissions on or off."
 msgstr "Loe, mida kasutajad on saatnud, ning lülita saatmine sisse või välja."
 
-#: templates/accounts/profile.html:235
+#: templates/accounts/profile.html:245
 msgid "Choose who may use this instance's AI model, set limits, and see usage."
 msgstr ""
 "Vali, kes tohib selle serveri tehisintellekti mudelit kasutada, sea "
 "piirangud ja vaata kasutust."
 
-#: templates/accounts/profile.html:242 templates/core/seo_settings.html:3
+#: templates/accounts/profile.html:252 templates/core/seo_settings.html:3
 #: templates/core/seo_settings.html:6
 msgid "Site & SEO"
 msgstr "Sait ja SEO"
 
-#: templates/accounts/profile.html:243
+#: templates/accounts/profile.html:253
 msgid "Control whether search engines are allowed to index this instance."
 msgstr "Määra, kas otsingumootoritel on lubatud seda paigaldust indekseerida."
 
-#: templates/accounts/profile.html:254
+#: templates/accounts/profile.html:264
 msgid "Permanently delete your account and everything tied to it."
 msgstr "Kustuta oma konto ja kõik sellega seotu jäädavalt."
 
-#: templates/accounts/profile.html:262
+#: templates/accounts/profile.html:272
 msgid "Log out"
 msgstr "Logi välja"
 
-#: templates/accounts/profile.html:284
+#: templates/accounts/profile.html:294
 msgid "Source on GitHub"
 msgstr "Lähtekood GitHubis"
 
-#: templates/accounts/profile.html:289
+#: templates/accounts/profile.html:299
 #, python-format
 msgid "IronStack version %(version)s"
 msgstr "IronStack versioon %(version)s"
 
-#: templates/accounts/profile.html:294 templates/accounts/profile.html:297
+#: templates/accounts/profile.html:304 templates/accounts/profile.html:307
 msgid "Changelog"
 msgstr "Muudatuste logi"
 
@@ -7509,10 +7677,6 @@ msgstr "Logi tegevus"
 #: templates/stretching/session_detail.html:19
 msgid "Date"
 msgstr "Kuupäev"
-
-#: templates/activities/activity_history.html:45
-msgid "Distance"
-msgstr "Vahemaa"
 
 #: templates/activities/activity_history.html:45
 #: templates/measurements/measurement_history.html:54
@@ -7719,7 +7883,7 @@ msgstr "Sellel ajavahemikul andmed puuduvad."
 
 #: templates/analytics/dashboard.html:78
 #: templates/analytics/member_profile.html:42
-#: templates/coaching/client_detail.html:33 templates/core/dashboard.html:104
+#: templates/coaching/client_detail.html:33 templates/core/dashboard.html:113
 msgid "Recent"
 msgstr "Viimased"
 
@@ -7728,7 +7892,7 @@ msgstr "Viimased"
 #: templates/analytics/member_profile.html:42
 #: templates/analytics/member_profile.html:46
 #: templates/coaching/client_detail.html:33
-#: templates/coaching/client_detail.html:37 templates/core/dashboard.html:104
+#: templates/coaching/client_detail.html:37 templates/core/dashboard.html:113
 #: templates/exercises/exercise_detail.html:90
 #: templates/records/exercise_records.html:11
 msgid "Personal Records"
@@ -9017,22 +9181,27 @@ msgstr "Selle nädala trennid"
 msgid "This week's volume"
 msgstr "Selle nädala maht"
 
-#: templates/core/dashboard.html:81
+#: templates/core/dashboard.html:82
+#, python-format
+msgid "Your %(year)s Wrapped is here"
+msgstr "Sinu %(year)s. aasta Wrapped on siin"
+
+#: templates/core/dashboard.html:90
 msgid "Log body weight"
 msgstr "Logi kehakaal"
 
-#: templates/core/dashboard.html:92
+#: templates/core/dashboard.html:101
 #, python-format
 msgid "%(counter)s item on your shopping list for %(plan)s."
 msgid_plural "%(counter)s items on your shopping list for %(plan)s."
 msgstr[0] "%(counter)s toode kava %(plan)s ostunimekirjas."
 msgstr[1] "%(counter)s toodet kava %(plan)s ostunimekirjas."
 
-#: templates/core/dashboard.html:98
+#: templates/core/dashboard.html:107
 msgid "Time to log your body measurements?"
 msgstr "Kas on aeg kehamõõdud sisestada?"
 
-#: templates/core/dashboard.html:99
+#: templates/core/dashboard.html:108
 msgid ""
 "It's been a while since you tracked your weight or measurements - tap here "
 "to add a new reading."
@@ -9040,49 +9209,49 @@ msgstr ""
 "Sellest, kui sa oma kaalu või mõõtu viimati sisestasid, on juba veidi aega "
 "möödas - puuduta siin, et lisada uus näit."
 
-#: templates/core/dashboard.html:141
+#: templates/core/dashboard.html:150
 #, python-format
 msgid "Show achievement %(position)s"
 msgstr "Näita saavutust %(position)s"
 
-#: templates/core/dashboard.html:144 templates/stretching/session_play.html:51
+#: templates/core/dashboard.html:153 templates/stretching/session_play.html:51
 msgid "Resume"
 msgstr "Jätka"
 
-#: templates/core/dashboard.html:144 templates/stretching/session_play.html:50
+#: templates/core/dashboard.html:153 templates/stretching/session_play.html:50
 msgid "Pause"
 msgstr "Paus"
 
-#: templates/core/dashboard.html:152
+#: templates/core/dashboard.html:161
 msgid "Recently active"
 msgstr "Viimati aktiivsed"
 
-#: templates/core/dashboard.html:159
+#: templates/core/dashboard.html:168
 msgid "Training now"
 msgstr "Trenniks praegu"
 
-#: templates/core/dashboard.html:159
+#: templates/core/dashboard.html:168
 #, python-format
 msgid "%(time)s ago"
 msgstr "%(time)s tagasi"
 
-#: templates/core/dashboard.html:168
+#: templates/core/dashboard.html:177
 msgid "Browse exercises"
 msgstr "Sirvi harjutusi"
 
-#: templates/core/dashboard.html:169
+#: templates/core/dashboard.html:178
 msgid "Explore the exercise library or add your own."
 msgstr "Sirvi harjutuste kogu või lisa oma harjutus."
 
-#: templates/core/dashboard.html:174
+#: templates/core/dashboard.html:183
 msgid "Log body weight, measurements, and trends."
 msgstr "Logi kehakaal, mõõdud ja trendid."
 
-#: templates/core/dashboard.html:179
+#: templates/core/dashboard.html:188
 msgid "Log a run, ride, or any other non-gym activity."
 msgstr "Logi jooks, rattasõit või mis tahes muu tegevus väljaspool jõusaali."
 
-#: templates/core/dashboard.html:185
+#: templates/core/dashboard.html:194
 msgid "Follow a guided stretching routine or log one."
 msgstr "Tee juhendatud venitusrutiin või pane venitamine kirja."
 
@@ -10049,6 +10218,7 @@ msgstr "Jagamisel"
 #: templates/nutrition/diet_plan_detail.html:25
 #: templates/nutrition/diet_plan_share_form.html:3
 #: templates/nutrition/diet_plan_share_form.html:6
+#: templates/wrapped/wrapped_detail.html:18
 msgid "Share"
 msgstr "Jaga"
 
@@ -11748,6 +11918,7 @@ msgstr ""
 "vahetamine. Mediaan, ± hõlmab keskmist poolt seeriatest."
 
 #: templates/workouts/_exercise_set_cycle.html:11
+#: templates/wrapped/_slides.html:63
 #, python-format
 msgid "%(counter)s set"
 msgid_plural "%(counter)s sets"
@@ -11934,6 +12105,245 @@ msgstr "Muuda seeriat"
 #, python-format
 msgid "Edit set %(number)s"
 msgstr "Muuda seeriat %(number)s"
+
+#: templates/wrapped/_slides.html:15
+msgid "slideshow"
+msgstr "slaidiesitlus"
+
+#: templates/wrapped/_slides.html:16 templates/wrapped/wrapped_detail.html:3
+#: templates/wrapped/wrapped_detail.html:8
+#: templates/wrapped/wrapped_list.html:21
+#, python-format
+msgid "Wrapped %(year)s"
+msgstr "Wrapped %(year)s"
+
+#: templates/wrapped/_slides.html:30
+msgid "Your year in training. Tap or swipe to continue."
+msgstr "Sinu treeningaasta. Jätkamiseks puuduta või libista."
+
+#: templates/wrapped/_slides.html:35
+msgid "You showed up"
+msgstr "Sa tulid kohale"
+
+#: templates/wrapped/_slides.html:39
+msgid "Training days"
+msgstr "Treeningupäevad"
+
+#: templates/wrapped/_slides.html:45
+msgid "You lifted"
+msgstr "Sa tõstsid"
+
+#: templates/wrapped/_slides.html:49
+msgid "Sets"
+msgstr "Seeriad"
+
+#: templates/wrapped/_slides.html:53
+#, python-format
+msgid "That's about as heavy as %(count)s elephants."
+msgstr "See kaalub umbes sama palju kui %(count)s elevanti."
+
+#: templates/wrapped/_slides.html:59
+msgid "Your top exercises"
+msgstr "Sinu populaarseimad harjutused"
+
+#: templates/wrapped/_slides.html:68
+msgid "Most trained:"
+msgstr "Enim treenitud:"
+
+#: templates/wrapped/_slides.html:76
+msgid "Consistency"
+msgstr "Järjepidevus"
+
+#: templates/wrapped/_slides.html:78
+msgid "week in a row"
+msgid_plural "weeks in a row"
+msgstr[0] "nädal järjest"
+msgstr[1] "nädalat järjest"
+
+#: templates/wrapped/_slides.html:80
+msgid "Longest daily streak"
+msgstr "Pikim päevade seeria"
+
+#: templates/wrapped/_slides.html:81
+msgid "Favorite day"
+msgstr "Lemmikpäev"
+
+#: templates/wrapped/_slides.html:82
+msgid "Busiest month"
+msgstr "Aktiivseim kuu"
+
+#: templates/wrapped/_slides.html:90
+#, python-format
+msgid "in %(counter)s exercise"
+msgid_plural "in %(counter)s exercises"
+msgstr[0] "%(counter)s harjutuses"
+msgstr[1] "%(counter)s harjutuses"
+
+#: templates/wrapped/_slides.html:93
+msgid "Heaviest lift"
+msgstr "Raskeim tõste"
+
+#: templates/wrapped/_slides.html:99
+msgid "Biggest strength gains (estimated 1RM):"
+msgstr "Suurimad jõu kasvud (hinnanguline 1RM):"
+
+#: templates/wrapped/_slides.html:113
+msgid "Beyond the gym"
+msgstr "Väljaspool jõusaali"
+
+#: templates/wrapped/_slides.html:117
+msgid "Hours"
+msgstr "Tunnid"
+
+#: templates/wrapped/_slides.html:124
+#, python-format
+msgid "%(counter)s time"
+msgid_plural "%(counter)s times"
+msgstr[0] "%(counter)s kord"
+msgstr[1] "%(counter)s korda"
+
+#: templates/wrapped/_slides.html:133
+#, python-format
+msgid "Compared to %(year)s"
+msgstr "Võrreldes aastaga %(year)s"
+
+#: templates/wrapped/_slides.html:135
+msgid "workouts"
+msgstr "trenne"
+
+#: templates/wrapped/_slides.html:145
+#, python-format
+msgid "That was %(year)s"
+msgstr "Selline oli %(year)s"
+
+#: templates/wrapped/_slides.html:146
+msgid "Thank you"
+msgstr "Aitäh"
+
+#: templates/wrapped/_slides.html:147
+msgid "Every set counted. See you next year."
+msgstr "Iga seeria loeb. Kohtumiseni järgmisel aastal."
+
+#: templates/wrapped/_slides.html:153
+msgid "Previous slide"
+msgstr "Eelmine slaid"
+
+#: templates/wrapped/_slides.html:157
+msgid "Next slide"
+msgstr "Järgmine slaid"
+
+#: templates/wrapped/wrapped_detail.html:12
+msgid "Updates until the year ends"
+msgstr "Uueneb aasta lõpuni"
+
+#: templates/wrapped/wrapped_detail.html:23
+msgid "Changes the slides and the share image."
+msgstr "Muudab slaidid ja jagamiseks mõeldud pildi."
+
+#: templates/wrapped/wrapped_detail.html:34
+msgid "Save theme"
+msgstr "Salvesta teema"
+
+#: templates/wrapped/wrapped_detail.html:38
+msgid "Sharing didn't work. Download the image and share it yourself."
+msgstr "Jagamine ei õnnestunud. Laadi pilt alla ja jaga seda ise."
+
+#: templates/wrapped/wrapped_detail.html:40
+msgid "Image"
+msgstr "Pilt"
+
+#: templates/wrapped/wrapped_detail.html:41
+msgid "A picture of your year, sized for stories. Post it anywhere."
+msgstr "Pilt sinu aastast, mõõdus lugude jaoks. Postita see kuhu tahad."
+
+#: templates/wrapped/wrapped_detail.html:43
+#, python-format
+msgid "Wrapped %(year)s share image"
+msgstr "Wrapped %(year)s jagamispilt"
+
+#: templates/wrapped/wrapped_detail.html:48
+msgid "Download image"
+msgstr "Laadi pilt alla"
+
+#: templates/wrapped/wrapped_detail.html:55
+msgid ""
+"Anyone with this link can watch this Wrapped - only these figures, nothing "
+"else of yours."
+msgstr ""
+"Igaüks, kellel on see link, saab seda Wrappedi vaadata - ainult neid "
+"numbreid, mitte midagi muud sinust."
+
+#: templates/wrapped/wrapped_detail.html:58
+msgid "Link copied."
+msgstr "Link kopeeritud."
+
+#: templates/wrapped/wrapped_detail.html:60
+msgid "Copy link"
+msgstr "Kopeeri link"
+
+#: templates/wrapped/wrapped_detail.html:62
+msgid "Turn off the public link? Anyone who has it can no longer open it."
+msgstr ""
+"Kas lülitada avalik link välja? Keegi, kellel see on, ei saa seda enam avada."
+
+#: templates/wrapped/wrapped_detail.html:65
+msgid "Turn off link"
+msgstr "Lülita link välja"
+
+#: templates/wrapped/wrapped_detail.html:69
+msgid ""
+"Create a link anyone can open without an account. It shows only this "
+"Wrapped, and you can turn it off at any time."
+msgstr ""
+"Loo link, mida igaüks saab avada ilma kontota. See näitab ainult seda "
+"Wrappedi ja saad selle igal ajal välja lülitada."
+
+#: templates/wrapped/wrapped_detail.html:73
+msgid "Create public link"
+msgstr "Loo avalik link"
+
+#: templates/wrapped/wrapped_detail.html:78
+msgid "Back to Wrapped"
+msgstr "Tagasi Wrappedi juurde"
+
+#: templates/wrapped/wrapped_list.html:9
+msgid ""
+"Your year in training, every year. Each year's Wrapped opens on 1 December."
+msgstr ""
+"Sinu treeningaasta, igal aastal. Iga aasta Wrapped avaneb 1. detsembril."
+
+#: templates/wrapped/wrapped_list.html:14
+#, python-format
+msgid "Your %(year)s Wrapped opens on %(date)s."
+msgstr "Sinu %(year)s. aasta Wrapped avaneb %(date)s."
+
+#: templates/wrapped/wrapped_list.html:22
+msgid "Watch it, pick a theme, and share it."
+msgstr "Vaata, vali teema ja jaga."
+
+#: templates/wrapped/wrapped_list.html:28
+msgid "No Wrapped yet."
+msgstr "Wrappedit veel pole."
+
+#: templates/wrapped/wrapped_list.html:28
+msgid "Log workouts or activities - your first Wrapped opens on 1 December."
+msgstr "Logi trenne või tegevusi - sinu esimene Wrapped avaneb 1. detsembril."
+
+#: templates/wrapped/wrapped_public.html:9
+#: templates/wrapped/wrapped_public.html:10
+#: templates/wrapped/wrapped_public.html:15
+#, python-format
+msgid "%(name)s's Wrapped %(year)s"
+msgstr "%(name)s: Wrapped %(year)s"
+
+#: templates/wrapped/wrapped_public.html:11
+#, python-format
+msgid "A year in training, %(year)s."
+msgstr "Treeningaasta %(year)s."
+
+#: templates/wrapped/wrapped_public.html:19
+msgid "Made with IronStack, a self-hosted training log."
+msgstr "Tehtud IronStackiga - isehostitud treeningupäevikuga."
 
 #~ msgid ""
 #~ "Median daily calories and macros. Days with nothing logged don't count, "

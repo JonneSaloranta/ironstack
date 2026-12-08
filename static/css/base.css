@@ -3836,3 +3836,280 @@ button,
   display: flex;
   align-items: center;
 }
+
+/* Wrapped (apps.wrapped, docs/WRAPPED.md) - a year's story slides. The
+   colors are the Wrapped's own theme (apps.wrapped.themes), set as
+   --wrapped-* custom properties inline on .wrapped-stage, so these rules
+   never reach for the app's --color-* palette: the slides are meant to
+   look like the share image, not like the rest of the app. */
+.wrapped-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 9 / 16;
+  /* Fits between the top bar and the bottom nav on a phone, so the
+     controls are never under the nav. */
+  max-height: calc(100dvh - 15rem);
+  min-height: 28rem;
+  margin: 0 auto var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  color: var(--wrapped-text);
+  background: linear-gradient(170deg, var(--wrapped-bg-top), var(--wrapped-bg-bottom));
+  box-shadow: var(--shadow-md);
+  user-select: none;
+}
+
+.wrapped-stage::before {
+  content: "";
+  position: absolute;
+  inset: -30% -40% auto auto;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--wrapped-accent);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.wrapped-stage:focus-visible {
+  outline: 3px solid var(--wrapped-accent-2);
+  outline-offset: 3px;
+}
+
+.wrapped-progress {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.wrapped-progress span {
+  flex: 1;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wrapped-text) 25%, transparent);
+  transition: background-color 0.2s;
+}
+
+.wrapped-progress span.is-done {
+  background: var(--wrapped-text);
+}
+
+.wrapped-slides {
+  position: relative;
+  flex: 1;
+  display: flex;
+  cursor: pointer;
+  min-height: 0;
+}
+
+.wrapped-slide {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  animation: wrapped-slide-in 0.35s ease-out;
+}
+
+.wrapped-slide[hidden] {
+  display: none;
+}
+
+@keyframes wrapped-slide-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+
+.wrapped-eyebrow {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wrapped-accent-2);
+}
+
+.wrapped-huge {
+  margin: 0;
+  font-size: clamp(3rem, 18vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--wrapped-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrapped-lead {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.wrapped-note {
+  margin: var(--space-2) 0 0;
+  color: var(--wrapped-muted);
+}
+
+.wrapped-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+
+.wrapped-figures > div {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--wrapped-tile) 11%, transparent);
+}
+
+.wrapped-figures dt {
+  font-size: var(--text-xs);
+  color: var(--wrapped-muted);
+}
+
+.wrapped-figures dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.wrapped-dd-note {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--wrapped-muted);
+}
+
+.wrapped-list {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: wrapped;
+}
+
+.wrapped-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--wrapped-text) 18%, transparent);
+  counter-increment: wrapped;
+}
+
+.wrapped-list li::before {
+  content: counter(wrapped);
+  min-width: 1.25rem;
+  font-weight: 800;
+  color: var(--wrapped-accent);
+}
+
+.wrapped-list-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: var(--text-lg);
+}
+
+.wrapped-list-compact .wrapped-list-name {
+  font-size: var(--text-base);
+}
+
+.wrapped-list-figure {
+  color: var(--wrapped-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.wrapped-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wrapped-nav {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--wrapped-text);
+  background: color-mix(in srgb, var(--wrapped-tile) 14%, transparent);
+  font-size: var(--text-lg);
+}
+
+.wrapped-nav:disabled {
+  visibility: hidden;
+}
+
+.wrapped-counter {
+  font-size: var(--text-sm);
+  color: var(--wrapped-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrapped-public-title {
+  text-align: center;
+  font-size: var(--text-xl);
+}
+
+.wrapped-theme-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: 0;
+}
+
+.wrapped-theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  text-align: center;
+  overflow-wrap: normal;
+}
+
+.wrapped-theme-option:has(input:checked) {
+  border-color: var(--color-accent);
+}
+
+.wrapped-theme-option:has(input:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.wrapped-theme-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wrapped-swatch {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: var(--text-lg);
+}
+
+.wrapped-image-preview {
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  height: auto;
+  margin: 0 auto var(--space-3);
+  border-radius: var(--radius);
+}

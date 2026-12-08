@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% comment %}
+The public link (apps.wrapped.views.PublicWrappedView): no app shell for
+a signed-out visitor, so no .top-bar - like the other signed-out pages
+(docs/UI_COMPONENTS.md "Accepted exceptions"). The Open Graph tags make a
+pasted link unfurl as the Wrapped's own preview image.
+{% endcomment %}
+{% block title %}{% blocktrans with year=wrapped.year name=display_name %}{{ name }}'s Wrapped {{ year }}{% endblocktrans %} - IronStack{% endblock %}
+{% block og_title %}{% blocktrans with year=wrapped.year name=display_name %}{{ name }}'s Wrapped {{ year }}{% endblocktrans %}{% endblock %}
+{% block og_description %}{% blocktrans with year=wrapped.year %}A year in training, {{ year }}.{% endblocktrans %}{% endblock %}
+{% block og_image %}{{ image_url }}{% endblock %}
+{% block twitter_card %}summary_large_image{% endblock %}
+{% block content %}
+<h1 class="wrapped-public-title">{% blocktrans with year=wrapped.year name=display_name %}{{ name }}'s Wrapped {{ year }}{% endblocktrans %}</h1>
+
+{% include "wrapped/_slides.html" %}
+
+<p class="text-muted text-center mt-4">{% trans "Made with IronStack, a self-hosted training log." %}</p>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{% static 'js/wrapped-slides.js' %}" defer></script>
+{% endblock %}

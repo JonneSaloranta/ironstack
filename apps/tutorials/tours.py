@@ -58,6 +58,15 @@ def _exercises(user):
     )
 
 
+def _latest_wrapped_url(user):
+    from django.urls import reverse
+
+    from apps.wrapped.services import available_years
+
+    years = available_years(user)
+    return reverse("wrapped:detail", kwargs={"year": years[0]}) if years else None
+
+
 def _measurement_types(user):
     from apps.measurements.models import MeasurementType
 
@@ -1133,6 +1142,11 @@ TOURS = (
                 _("Units, language, timezone, theme, and which sections you use."),
             ),
             Step(
+                "profile-wrapped",
+                _("Wrapped"),
+                _("Your year in training, every year - each one opens on 1 December."),
+            ),
+            Step(
                 "profile-social",
                 _("Friends and groups"),
                 _("Messages, friends and groups."),
@@ -1181,6 +1195,54 @@ TOURS = (
                     "accept it."
                 ),
                 optional=True,
+            ),
+        ),
+    ),
+    Tour(
+        key="wrapped",
+        section=PROFILE,
+        title=_("Wrapped"),
+        view_names=("wrapped:list",),
+        steps=(
+            Step(
+                "wrapped-years",
+                _("Your years"),
+                _(
+                    "Every year you trained gets a Wrapped, ready on 1 December. Open one to "
+                    "watch it and share it."
+                ),
+            ),
+        ),
+    ),
+    Tour(
+        key="wrapped-year",
+        section=PROFILE,
+        title=_("A year's Wrapped"),
+        view_names=("wrapped:detail",),
+        start_url=_latest_wrapped_url,
+        steps=(
+            Step(
+                "wrapped-slides",
+                _("Your year"),
+                _("Tap the right side or swipe for the next slide, the left side to go back."),
+            ),
+            Step(
+                "wrapped-theme",
+                _("Theme"),
+                _("Pick the look for both the slides and the image."),
+            ),
+            Step(
+                "wrapped-image",
+                _("Share image"),
+                _("Download a picture of your year, or share it straight from your phone."),
+            ),
+            Step(
+                "wrapped-link",
+                _("Public link"),
+                _(
+                    "Only if you want one: anyone with the link sees this Wrapped and nothing "
+                    "else. You can turn it off at any time."
+                ),
             ),
         ),
     ),

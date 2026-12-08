@@ -1,0 +1,160 @@
+{% load i18n core_extras %}
+{% comment %}
+The Wrapped slides - docs/WRAPPED.md. Shared by the owner's page and the
+public link. Needs `p` (apps.wrapped.services.Presentation), `theme_style`
+(the chosen theme as CSS custom properties - an inline style because the
+colors are the user's choice) and `display_name`.
+
+Every slide is in the HTML; static/js/wrapped-slides.js shows one at a
+time (tap the right side or swipe for the next, the left side for the
+previous, arrow keys too). Slides only appear when they'd say something:
+no gym slides for a year of only runs, no PR slide without PRs.
+{% endcomment %}
+<div class="wrapped-stage" style="{{ theme_style }}" data-tour="wrapped-slides"
+     x-data="ironstackWrappedSlides()" tabindex="0" role="region"
+     aria-roledescription="{% trans "slideshow" %}"
+     aria-label="{% blocktrans with year=p.year %}Wrapped {{ year }}{% endblocktrans %}"
+     @keydown.right.prevent="next()" @keydown.left.prevent="prev()"
+     @touchstart.passive="touchStart($event)" @touchend.passive="touchEnd($event)">
+  <div class="wrapped-progress" aria-hidden="true">
+    <template x-for="n in total" :key="n">
+      <span :class="{ 'is-done': n - 1 <= index }"></span>
+    </template>
+  </div>
+
+  <div class="wrapped-slides" @click="tap($event)">
+    <section class="wrapped-slide" data-slide>
+      <p class="wrapped-eyebrow">IronStack Wrapped</p>
+      <p class="wrapped-huge">{{ p.year }}</p>
+      <p class="wrapped-lead">{{ display_name }}</p>
+      <p class="wrapped-note">{% trans "Your year in training. Tap or swipe to continue." %}</p>
+    </section>
+
+    {% if p.has_gym %}
+      <section class="wrapped-slide" data-slide hidden>
+        <p class="wrapped-eyebrow">{% trans "You showed up" %}</p>
+        <p class="wrapped-huge">{{ p.workouts|floatformat:"g" }}</p>
+        <p class="wrapped-lead">{% blocktrans count counter=p.workouts %}workout{% plural %}workouts{% endblocktrans %}</p>
+        <dl class="wrapped-figures">
+          <div><dt>{% trans "Training days" %}</dt><dd>{{ p.training_days|floatformat:"g" }}</dd></div>
+          <div><dt>{% trans "Hours trained" %}</dt><dd>{{ p.hours|floatformat:"-1g" }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="wrapped-slide" data-slide hidden>
+        <p class="wrapped-eyebrow">{% trans "You lifted" %}</p>
+        <p class="wrapped-huge">{{ p.volume.value|floatformat:"g" }}</p>
+        <p class="wrapped-lead">{{ p.volume.unit }}</p>
+        <dl class="wrapped-figures">
+          <div><dt>{% trans "Sets" %}</dt><dd>{{ p.sets|floatformat:"g" }}</dd></div>
+          <div><dt>{% trans "Reps" %}</dt><dd>{{ p.reps|floatformat:"g" }}</dd></div>
+        </dl>
+        {% if p.elephants >= 1 %}
+          <p class="wrapped-note">{% blocktrans with count=p.elephants|floatformat:"-1g" %}That's about as heavy as {{ count }} elephants.{% endblocktrans %}</p>
+        {% endif %}
+      </section>
+
+      {% if p.top_exercises %}
+        <section class="wrapped-slide" data-slide hidden>
+          <p class="wrapped-eyebrow">{% trans "Your top exercises" %}</p>
+          <ol class="wrapped-list">
+            {% for item in p.top_exercises %}
+              <li><span class="wrapped-list-name">{{ item.name|translate_content }}</span>
+                <span class="wrapped-list-figure">{% blocktrans count counter=item.figure.value %}{{ counter }} set{% plural %}{{ counter }} sets{% endblocktrans %}</span></li>
+            {% endfor %}
+          </ol>
+          {% if p.top_muscle_groups %}
+            <p class="wrapped-note">
+              {% trans "Most trained:" %}
+              {% for item in p.top_muscle_groups %}{{ item.name|translate_content }}{% if not forloop.last %}, {% endif %}{% endfor %}
+            </p>
+          {% endif %}
+        </section>
+      {% endif %}
+
+      <section class="wrapped-slide" data-slide hidden>
+        <p class="wrapped-eyebrow">{% trans "Consistency" %}</p>
+        <p class="wrapped-huge">{{ p.longest_streak_weeks }}</p>
+        <p class="wrapped-lead">{% blocktrans count counter=p.longest_streak_weeks %}week in a row{% plural %}weeks in a row{% endblocktrans %}</p>
+        <dl class="wrapped-figures">
+          <div><dt>{% trans "Longest daily streak" %}</dt><dd>{% blocktrans count counter=p.longest_streak_days %}{{ counter }} day{% plural %}{{ counter }} days{% endblocktrans %}</dd></div>
+          {% if p.favorite_weekday %}<div><dt>{% trans "Favorite day" %}</dt><dd>{{ p.favorite_weekday|capfirst }}</dd></div>{% endif %}
+          {% if p.busiest_month %}<div><dt>{% trans "Busiest month" %}</dt><dd>{{ p.busiest_month|capfirst }}</dd></div>{% endif %}
+        </dl>
+      </section>
+
+      {% if p.prs or p.heaviest_lift %}
+        <section class="wrapped-slide" data-slide hidden>
+          <p class="wrapped-eyebrow">{% trans "Personal records" %}</p>
+          <p class="wrapped-huge">{{ p.prs|floatformat:"g" }}</p>
+          <p class="wrapped-lead">{% blocktrans count counter=p.pr_exercises %}in {{ counter }} exercise{% plural %}in {{ counter }} exercises{% endblocktrans %}</p>
+          {% if p.heaviest_lift %}
+            <dl class="wrapped-figures">
+              <div><dt>{% trans "Heaviest lift" %}</dt>
+                <dd>{{ p.heaviest_lift.figure.value|floatformat:"g" }} {{ p.heaviest_lift.figure.unit }} &times; {{ p.heaviest_lift.detail }}
+                  <span class="wrapped-dd-note">{{ p.heaviest_lift.name|translate_content }}</span></dd></div>
+            </dl>
+          {% endif %}
+          {% if p.strength_gains %}
+            <p class="wrapped-note">{% trans "Biggest strength gains (estimated 1RM):" %}</p>
+            <ol class="wrapped-list wrapped-list-compact">
+              {% for item in p.strength_gains %}
+                <li><span class="wrapped-list-name">{{ item.name|translate_content }}</span>
+                  <span class="wrapped-list-figure">{{ item.detail }} &rarr; {{ item.figure.value|floatformat:"g" }} {{ item.figure.unit }}</span></li>
+              {% endfor %}
+            </ol>
+          {% endif %}
+        </section>
+      {% endif %}
+    {% endif %}
+
+    {% if p.has_activities %}
+      <section class="wrapped-slide" data-slide hidden>
+        <p class="wrapped-eyebrow">{% trans "Beyond the gym" %}</p>
+        <p class="wrapped-huge">{{ p.activity_count|floatformat:"g" }}</p>
+        <p class="wrapped-lead">{% blocktrans count counter=p.activity_count %}activity{% plural %}activities{% endblocktrans %}</p>
+        <dl class="wrapped-figures">
+          <div><dt>{% trans "Hours" %}</dt><dd>{{ p.activity_hours|floatformat:"-1g" }}</dd></div>
+          {% if p.activity_distance %}<div><dt>{% trans "Distance" %}</dt><dd>{{ p.activity_distance.value|floatformat:"-1g" }} {{ p.activity_distance.unit }}</dd></div>{% endif %}
+        </dl>
+        {% if p.top_activity_types %}
+          <ol class="wrapped-list wrapped-list-compact">
+            {% for item in p.top_activity_types %}
+              <li><span class="wrapped-list-name">{{ item.name|translate_content }}</span>
+                <span class="wrapped-list-figure">{% blocktrans count counter=item.figure.value %}{{ counter }} time{% plural %}{{ counter }} times{% endblocktrans %}</span></li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {% if p.previous_year and p.workouts_change_percent is not None %}
+      <section class="wrapped-slide" data-slide hidden>
+        <p class="wrapped-eyebrow">{% blocktrans with year=p.previous_year %}Compared to {{ year }}{% endblocktrans %}</p>
+        <p class="wrapped-huge">{% if p.workouts_change_percent > 0 %}+{% endif %}{{ p.workouts_change_percent }}&nbsp;%</p>
+        <p class="wrapped-lead">{% trans "workouts" %}</p>
+        <dl class="wrapped-figures">
+          <div><dt>{{ p.previous_year }}</dt><dd>{{ p.previous_workouts|floatformat:"g" }}</dd></div>
+          <div><dt>{{ p.year }}</dt><dd>{{ p.workouts|floatformat:"g" }}</dd></div>
+          {% if p.volume_change_percent is not None %}<div><dt>{% trans "Weight lifted" %}</dt><dd>{% if p.volume_change_percent > 0 %}+{% endif %}{{ p.volume_change_percent }}&nbsp;%</dd></div>{% endif %}
+        </dl>
+      </section>
+    {% endif %}
+
+    <section class="wrapped-slide" data-slide hidden>
+      <p class="wrapped-eyebrow">{% blocktrans with year=p.year %}That was {{ year }}{% endblocktrans %}</p>
+      <p class="wrapped-huge">{% trans "Thank you" %}</p>
+      <p class="wrapped-lead">{% trans "Every set counted. See you next year." %}</p>
+    </section>
+  </div>
+
+  <div class="wrapped-controls">
+    <button type="button" class="wrapped-nav" @click="prev()" :disabled="index === 0"
+            aria-label="{% trans "Previous slide" %}">&larr;</button>
+    <span class="wrapped-counter" aria-live="polite"
+          x-text="`${index + 1} / ${total}`"></span>
+    <button type="button" class="wrapped-nav" @click="next()" :disabled="index === total - 1"
+            aria-label="{% trans "Next slide" %}">&rarr;</button>
+  </div>
+</div>
+<noscript><style>.wrapped-slide[hidden] { display: flex; }</style></noscript>

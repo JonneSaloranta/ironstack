@@ -6287,3 +6287,25 @@ before existing sets - a later record would survive next to an older,
 heavier set. `record_prs_for_logged_set` takes the `rebuild_records` replay
 for such a set instead. `NotInFutureDateTimeField` allows a minute of phone
 clock drift and stores it as now.
+
+## Wrapped
+
+A yearly summary (`apps/wrapped`, docs/WRAPPED.md). Decisions made with the
+owner: share both as an image and as a revocable public link; cover the
+whole calendar year, live during December and frozen once it ends; slides
+rather than one page; backfill every past year with data; selectable themes
+for the slides and the image.
+
+The figures are recomputed from history rather than reusing
+`apps.analytics.services`, whose functions are date-range based in the
+*request's* timezone - a Wrapped needs the owner's timezone, because the
+public link is opened by anyone. The snapshot is taken lazily on the first
+view after New Year (no scheduler needed) and stores canonical units, so a
+later unit-system change still renders correctly. The share PNG is drawn
+with Pillow: a headless browser would have been a large new dependency for
+one picture. `fonts-dejavu-core` went into the image for proper bold text
+and Cyrillic; tiles share one font size per grid and wrap long labels so
+Russian and Finnish don't shrink or overflow. Slides only advance on tap,
+swipe or arrow keys (no timer, WCAG 2.2.2); each theme is one table read by
+both the CSS (custom properties on the stage) and the image renderer.
+

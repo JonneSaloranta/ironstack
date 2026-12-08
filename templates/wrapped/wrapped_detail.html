@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% blocktrans with year=wrapped.year %}Wrapped {{ year }}{% endblocktrans %} - IronStack{% endblock %}
+{% block content %}
+{% url 'profile' as c1u %}{% trans "Profile" as c1l %}{% url 'wrapped:list' as c2u %}{% trans "Wrapped" as c2l %}
+{% include "core/_breadcrumbs.html" with c1_url=c1u c1_label=c1l c2_url=c2u c2_label=c2l current=wrapped.year|stringformat:"s" %}
+<div class="top-bar">
+  <h1 class="no-margin">{% blocktrans with year=wrapped.year %}Wrapped {{ year }}{% endblocktrans %}</h1>
+</div>
+{% if is_live %}
+  <div class="top-bar-actions">
+    <span class="tag tag-outline">{% trans "Updates until the year ends" %}</span>
+  </div>
+{% endif %}
+
+{% include "wrapped/_slides.html" with display_name=wrapped.user.public_display_name %}
+
+<h2 id="wrapped-share">{% trans "Share" %}</h2>
+
+<form class="card" method="post" action="{% url 'wrapped:theme' wrapped.year %}" data-tour="wrapped-theme">
+  {% csrf_token %}
+  <h2 class="card-title">{% trans "Theme" %}</h2>
+  <p class="text-muted">{% trans "Changes the slides and the share image." %}</p>
+  <fieldset class="wrapped-theme-picker">
+    <legend class="visually-hidden">{% trans "Theme" %}</legend>
+    {% for option in themes %}
+      <label class="wrapped-theme-option">
+        <input type="radio" name="theme" value="{{ option.key }}"{% if option.key == wrapped.theme %} checked{% endif %}>
+        <span class="wrapped-swatch" style="background: linear-gradient(160deg, {{ option.bg_top }}, {{ option.bg_bottom }}); color: {{ option.accent }};" aria-hidden="true">Aa</span>
+        <span>{{ option.label }}</span>
+      </label>
+    {% endfor %}
+  </fieldset>
+  <button type="submit">{% trans "Save theme" %}</button>
+</form>
+
+<div class="card" data-tour="wrapped-image"
+     data-share-error="{% trans "Sharing didn't work. Download the image and share it yourself." %}"
+     x-data="ironstackWrappedShare('{% url 'wrapped:image' wrapped.year %}', 'ironstack-wrapped-{{ wrapped.year }}.png')">
+  <h2 class="card-title">{% trans "Image" %}</h2>
+  <p class="text-muted">{% trans "A picture of your year, sized for stories. Post it anywhere." %}</p>
+  <img class="wrapped-image-preview" src="{% url 'wrapped:image' wrapped.year %}?v={{ wrapped.theme }}"
+       alt="{% blocktrans with year=wrapped.year %}Wrapped {{ year }} share image{% endblocktrans %}"
+       width="1080" height="1920" loading="lazy">
+  <p class="field-error" x-show="error" x-text="error" x-cloak></p>
+  <div class="row">
+    <button type="button" x-show="canShare" x-cloak :disabled="busy" @click="shareImage()">{% trans "Share image" %}</button>
+    <a class="button-secondary" href="{% url 'wrapped:image' wrapped.year %}?download=1" download>{% trans "Download image" %}</a>
+  </div>
+</div>
+
+<div class="card" data-tour="wrapped-link" x-data="ironstackWrappedShare('', '')">
+  <h2 class="card-title">{% trans "Public link" %}</h2>
+  {% if public_url %}
+    <p class="text-muted">{% trans "Anyone with this link can watch this Wrapped - only these figures, nothing else of yours." %}</p>
+    <label for="wrapped-public-url" class="visually-hidden">{% trans "Public link" %}</label>
+    <input id="wrapped-public-url" type="url" readonly value="{{ public_url }}" @focus="$el.select()">
+    <p class="text-muted" x-show="copied" x-cloak role="status">{% trans "Link copied." %}</p>
+    <div class="row mt-2">
+      <button type="button" class="button-secondary" @click="copyLink('{{ public_url|escapejs }}')">{% trans "Copy link" %}</button>
+      <form method="post" action="{% url 'wrapped:share' wrapped.year %}"
+            data-confirm="{% filter force_escape %}{% trans "Turn off the public link? Anyone who has it can no longer open it." %}{% endfilter %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="disable">
+        <button type="submit" class="button-danger">{% trans "Turn off link" %}</button>
+      </form>
+    </div>
+  {% else %}
+    <p class="text-muted">{% trans "Create a link anyone can open without an account. It shows only this Wrapped, and you can turn it off at any time." %}</p>
+    <form method="post" action="{% url 'wrapped:share' wrapped.year %}">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="enable">
+      <button type="submit" class="button-secondary">{% trans "Create public link" %}</button>
+    </form>
+  {% endif %}
+</div>
+
+<p><a class="button-link" href="{% url 'wrapped:list' %}">&larr; {% trans "Back to Wrapped" %}</a></p>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{% static 'js/wrapped-slides.js' %}" defer></script>
+{% endblock %}

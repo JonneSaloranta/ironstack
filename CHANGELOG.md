@@ -18,6 +18,17 @@ narrated summary of the same version.
 
 ## [Unreleased]
 
+### Added
+- Wrapped: your year in training as story slides, opening on 1 December -
+  workouts, hours, weight lifted, top exercises and muscle groups, streaks,
+  PRs and strength gains, other activities, and how the year compares to the
+  one before. Every past year with data has one too (Profile -> Wrapped), and
+  the dashboard points to the new one in December. Pick one of seven themes;
+  download the year as a story-sized image or share it from your phone, or
+  turn on a public link (off by default, can be turned off again, which
+  kills the old link). A finished year's figures are frozen on first view,
+  so editing old workouts never rewrites a Wrapped you've shared.
+
 ## [1.33.0] - 2026-11-25
 
 ### Added

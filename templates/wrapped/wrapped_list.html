@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Wrapped" %} - IronStack{% endblock %}
+{% block content %}
+<div class="top-bar">
+  <h1 class="no-margin">{% trans "Wrapped" %}</h1>
+</div>
+
+<p class="text-muted">{% trans "Your year in training, every year. Each year's Wrapped opens on 1 December." %}</p>
+
+<div data-tour="wrapped-years">
+  {% if upcoming_year %}
+    <div class="alert alert-info">
+      {% blocktrans with year=upcoming_year date=upcoming_date|date:"j F" %}Your {{ year }} Wrapped opens on {{ date }}.{% endblocktrans %}
+    </div>
+  {% endif %}
+
+  {% for year in years %}
+    <a class="card card-link settings-row" href="{% url 'wrapped:detail' year %}">
+      <div>
+        <strong>{% blocktrans %}Wrapped {{ year }}{% endblocktrans %}</strong>
+        <p class="text-muted">{% trans "Watch it, pick a theme, and share it." %}</p>
+      </div>
+      {% include "core/_chevron.html" %}
+    </a>
+  {% empty %}
+    {% if not upcoming_year %}
+      {% include "core/_empty_state.html" with message=_("No Wrapped yet.") hint=_("Log workouts or activities - your first Wrapped opens on 1 December.") %}
+    {% endif %}
+  {% endfor %}
+</div>
+
+<p><a class="button-link" href="{% url 'profile' %}">&larr; {% trans "Back to profile" %}</a></p>
+{% endblock %}
