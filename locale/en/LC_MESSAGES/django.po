@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IronStack\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:58+0000\n"
+"POT-Creation-Date: 2026-12-08 20:51+0000\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -112,7 +112,9 @@ msgstr "Language"
 msgid "Food language"
 msgstr "Language"
 
-#: apps/accounts/forms.py:350
+#: apps/accounts/forms.py:350 apps/tutorials/tours.py:1231
+#: templates/wrapped/wrapped_detail.html:22
+#: templates/wrapped/wrapped_detail.html:25
 msgid "Theme"
 msgstr "Theme"
 
@@ -597,11 +599,12 @@ msgstr "Activity deleted."
 msgid "Activity type deactivated."
 msgstr "Activity type deactivated."
 
-#: apps/analytics/achievements.py:127
+#: apps/analytics/achievements.py:127 apps/wrapped/image.py:186
 msgid "Longest streak"
 msgstr "Longest streak"
 
 #: apps/analytics/achievements.py:128 templates/stretching/home.html:22
+#: templates/wrapped/_slides.html:80
 #, python-format
 msgid "%(counter)s day"
 msgid_plural "%(counter)s days"
@@ -622,8 +625,9 @@ msgid_plural "%(counter)s workouts"
 msgstr[0] "%(counter)s workout"
 msgstr[1] "%(counter)s workouts"
 
-#: apps/analytics/achievements.py:150 apps/tutorials/tours.py:477
-#: apps/tutorials/tours.py:556
+#: apps/analytics/achievements.py:150 apps/tutorials/tours.py:486
+#: apps/tutorials/tours.py:565 apps/wrapped/image.py:183
+#: templates/wrapped/_slides.html:88
 msgid "Personal records"
 msgstr "Personal records"
 
@@ -698,21 +702,22 @@ msgid "A label to tell your keys apart."
 msgstr "A label to tell your keys apart."
 
 #: apps/api/models.py:25 apps/tutorials/tours.py:32
-#: apps/tutorials/tours.py:1127 templates/accounts/profile.html:3
+#: apps/tutorials/tours.py:1136 templates/accounts/profile.html:3
 #: templates/accounts/profile.html:12 templates/api/key_list.html:85
 #: templates/base.html:207 templates/base.html:230
 #: templates/tutorials/tutorial_list.html:5
+#: templates/wrapped/wrapped_detail.html:5
 msgid "Profile"
 msgstr "Profile"
 
-#: apps/api/models.py:26 apps/tutorials/tours.py:284
+#: apps/api/models.py:26 apps/tutorials/tours.py:293
 #: templates/api/key_list.html:89 templates/exercises/exercise_detail.html:5
 #: templates/exercises/exercise_list.html:3
 #: templates/exercises/exercise_list.html:6
 msgid "Exercises"
 msgstr "Exercises"
 
-#: apps/api/models.py:27 apps/core/models.py:162 apps/tutorials/tours.py:348
+#: apps/api/models.py:27 apps/core/models.py:162 apps/tutorials/tours.py:357
 #: templates/api/key_list.html:93 templates/base.html:203
 #: templates/base.html:205 templates/programs/program_detail.html:5
 #: templates/programs/program_list.html:3
@@ -721,7 +726,7 @@ msgid "Programs"
 msgstr "Programs"
 
 #: apps/api/models.py:28 apps/core/models.py:161 apps/tutorials/tours.py:25
-#: apps/tutorials/tours.py:396 templates/analytics/dashboard.html:13
+#: apps/tutorials/tours.py:405 templates/analytics/dashboard.html:13
 #: templates/api/key_list.html:97 templates/coaching/client_detail.html:26
 #: templates/workouts/session_detail.html:5
 #: templates/workouts/session_list.html:6
@@ -733,10 +738,11 @@ msgid "Measurements"
 msgstr "Measurements"
 
 #: apps/api/models.py:30 apps/assistant/models.py:115 apps/core/models.py:165
-#: apps/tutorials/tours.py:621 templates/activities/activity_history.html:5
+#: apps/tutorials/tours.py:630 apps/wrapped/image.py:193
+#: templates/activities/activity_history.html:5
 #: templates/activities/activity_type_list.html:3
 #: templates/activities/activity_type_list.html:6
-#: templates/api/key_list.html:105 templates/core/dashboard.html:178
+#: templates/api/key_list.html:105 templates/core/dashboard.html:187
 msgid "Activities"
 msgstr "Activities"
 
@@ -761,9 +767,9 @@ msgstr "Nutrition"
 
 #: apps/api/models.py:34 apps/assistant/models.py:116 apps/core/models.py:167
 #: apps/stretching/models.py:209 apps/tutorials/tours.py:30
-#: apps/tutorials/tours.py:989 templates/api/key_list.html:113
+#: apps/tutorials/tours.py:998 templates/api/key_list.html:113
 #: templates/base.html:190 templates/base.html:192
-#: templates/core/dashboard.html:184 templates/stretching/_cooldown_card.html:7
+#: templates/core/dashboard.html:193 templates/stretching/_cooldown_card.html:7
 #: templates/stretching/home.html:3 templates/stretching/home.html:6
 #: templates/stretching/home.html:16 templates/stretching/home.html:48
 #: templates/stretching/session_detail.html:3
@@ -775,18 +781,18 @@ msgid "Stretching"
 msgstr "Stretching"
 
 #: apps/api/models.py:35 apps/tutorials/tours.py:31
-#: apps/tutorials/tours.py:1137
+#: apps/tutorials/tours.py:1151
 msgid "Friends and groups"
 msgstr ""
 
 #: apps/api/models.py:36 templates/accounts/profile.html:39
-#: templates/accounts/profile.html:108
+#: templates/accounts/profile.html:118
 msgid "Coaching"
 msgstr "Coaching"
 
-#: apps/api/models.py:37 apps/tutorials/tours.py:1155
-#: templates/accounts/profile.html:153 templates/accounts/profile.html:157
-#: templates/accounts/profile.html:234
+#: apps/api/models.py:37 apps/tutorials/tours.py:1169
+#: templates/accounts/profile.html:163 templates/accounts/profile.html:167
+#: templates/accounts/profile.html:244
 #: templates/assistant/admin_settings.html:3
 #: templates/assistant/admin_settings.html:6 templates/assistant/home.html:3
 #: templates/assistant/home.html:6 templates/assistant/settings.html:6
@@ -979,7 +985,7 @@ msgstr ""
 msgid "Body measurements and weight trend"
 msgstr ""
 
-#: apps/assistant/models.py:114 apps/tutorials/tours.py:716
+#: apps/assistant/models.py:114 apps/tutorials/tours.py:725
 #: templates/nutrition/diary_day.html:3 templates/nutrition/diary_day.html:13
 msgid "Food diary"
 msgstr "Food diary"
@@ -1433,7 +1439,7 @@ msgstr "Unknown action."
 msgid "Coaching relationship ended."
 msgstr "Coaching relationship ended."
 
-#: apps/core/admin.py:17 templates/accounts/profile.html:205
+#: apps/core/admin.py:17 templates/accounts/profile.html:215
 msgid "Administration"
 msgstr "Administration"
 
@@ -1700,13 +1706,13 @@ msgstr ""
 "anyone should be searching for."
 
 #: apps/core/models.py:163 apps/tutorials/tours.py:27
-#: apps/tutorials/tours.py:482 apps/tutorials/tours.py:491
+#: apps/tutorials/tours.py:491 apps/tutorials/tours.py:500
 #: templates/analytics/dashboard.html:3 templates/analytics/dashboard.html:6
 #: templates/base.html:195 templates/base.html:197
 msgid "Progress"
 msgstr "Progress"
 
-#: apps/core/models.py:164 apps/tutorials/tours.py:506
+#: apps/core/models.py:164 apps/tutorials/tours.py:515
 #: templates/analytics/dashboard.html:19
 #: templates/coaching/client_detail.html:40
 msgid "Body measurements"
@@ -1716,38 +1722,38 @@ msgstr "Body measurements"
 msgid "Account & profile"
 msgstr "Account & profile"
 
-#: apps/core/views.py:36
+#: apps/core/views.py:37
 msgid "Training day - new personal record!"
 msgstr "Training day - new personal record!"
 
-#: apps/core/views.py:38
+#: apps/core/views.py:39
 msgid "Training day - a session was abandoned."
 msgstr "Training day - a session was abandoned."
 
-#: apps/core/views.py:40
+#: apps/core/views.py:41
 msgid "Training day."
 msgstr "Training day."
 
-#: apps/core/views.py:42
+#: apps/core/views.py:43
 msgid "Rest day."
 msgstr "Rest day."
 
-#: apps/core/views.py:53
+#: apps/core/views.py:54
 #, python-format
 msgid "%(actual)s / %(target)s kcal logged."
 msgstr "%(actual)s / %(target)s kcal logged."
 
-#: apps/core/views.py:58
+#: apps/core/views.py:59
 #, python-format
 msgid "%(actual)s kcal logged."
 msgstr "%(actual)s kcal logged."
 
-#: apps/core/views.py:66
+#: apps/core/views.py:67
 #, python-format
 msgid "Stretched %(minutes)s min."
 msgstr "Stretched %(minutes)s min."
 
-#: apps/core/views.py:311 apps/tutorials/tours.py:909
+#: apps/core/views.py:313 apps/tutorials/tours.py:918
 #: templates/nutrition/_subnav.html:47 templates/nutrition/dashboard.html:73
 #: templates/nutrition/diet_plan_detail.html:21
 #: templates/nutrition/diet_plan_shopping.html:3
@@ -3031,7 +3037,7 @@ msgid "Plan name"
 msgstr "Plan name"
 
 #: apps/nutrition/forms.py:417 apps/nutrition/forms.py:589
-#: apps/tutorials/tours.py:976 templates/nutrition/stats.html:82
+#: apps/tutorials/tours.py:985 templates/nutrition/stats.html:82
 msgid "Daily calories"
 msgstr "Daily calories"
 
@@ -3117,7 +3123,7 @@ msgid ""
 "private."
 msgstr ""
 
-#: apps/nutrition/forms.py:809 apps/tutorials/tours.py:931
+#: apps/nutrition/forms.py:809 apps/tutorials/tours.py:940
 #: templates/nutrition/diet_plan_shopping.html:65
 msgid "Shopping days"
 msgstr ""
@@ -4497,7 +4503,7 @@ msgstr "Rep PR"
 msgid "Rep-specific PR"
 msgstr "Rep-specific PR"
 
-#: apps/records/models.py:14 apps/tutorials/tours.py:544
+#: apps/records/models.py:14 apps/tutorials/tours.py:553
 #: templates/analytics/exercise_analytics.html:20
 msgid "Estimated 1RM"
 msgstr "Estimated 1RM"
@@ -4523,7 +4529,7 @@ msgstr "Friend"
 msgid "Owner"
 msgstr "Owner"
 
-#: apps/social/models.py:142 templates/accounts/profile.html:208
+#: apps/social/models.py:142 templates/accounts/profile.html:218
 #: templates/social/group_detail.html:76
 msgid "Admin"
 msgstr "Admin"
@@ -5517,783 +5523,783 @@ msgstr ""
 msgid "Body and activities"
 msgstr ""
 
-#: apps/tutorials/tours.py:118 templates/base.html:179 templates/base.html:181
+#: apps/tutorials/tours.py:127 templates/base.html:179 templates/base.html:181
 msgid "Home"
 msgstr "Home"
 
-#: apps/tutorials/tours.py:123 templates/accounts/_onboarding_modal.html:5
+#: apps/tutorials/tours.py:132 templates/accounts/_onboarding_modal.html:5
 #: templates/accounts/_onboarding_modal.html:7
 msgid "Welcome to IronStack"
 msgstr "Welcome to IronStack"
 
-#: apps/tutorials/tours.py:125
+#: apps/tutorials/tours.py:134
 msgid ""
 "A quick look around. Every section has a short tour like this the first time "
 "you open it - skip any of them, or turn them all off."
 msgstr ""
 
-#: apps/tutorials/tours.py:131
+#: apps/tutorials/tours.py:140
 msgid "Navigation"
 msgstr ""
 
-#: apps/tutorials/tours.py:133
+#: apps/tutorials/tours.py:142
 msgid ""
 "Everything is one tap away from here: home, nutrition and stretching (if you "
 "use them), progress, workouts, programs and your profile."
 msgstr ""
 
-#: apps/tutorials/tours.py:139
+#: apps/tutorials/tours.py:148
 msgid "Your workout"
 msgstr ""
 
-#: apps/tutorials/tours.py:141
+#: apps/tutorials/tours.py:150
 msgid ""
 "Start a workout here, or jump back into the one you're in the middle of. "
 "Once you've trained from a program, its next workout is offered here."
 msgstr ""
 
-#: apps/tutorials/tours.py:147 templates/core/dashboard.html:91
+#: apps/tutorials/tours.py:156 templates/core/dashboard.html:100
 msgid "Shopping day"
 msgstr ""
 
-#: apps/tutorials/tours.py:148
+#: apps/tutorials/tours.py:157
 msgid "On your shopping days, your list for the trip is one tap away here."
 msgstr ""
 
-#: apps/tutorials/tours.py:153 templates/core/dashboard.html:111
+#: apps/tutorials/tours.py:162 templates/core/dashboard.html:120
 msgid "Achievements"
 msgstr "Achievements"
 
-#: apps/tutorials/tours.py:154
+#: apps/tutorials/tours.py:163
 msgid "Streaks and milestones from everyone on this server who shares them."
 msgstr ""
 
-#: apps/tutorials/tours.py:159 templates/base.html:252
+#: apps/tutorials/tours.py:168 templates/base.html:252
 msgid "Shortcuts"
 msgstr ""
 
-#: apps/tutorials/tours.py:160
+#: apps/tutorials/tours.py:169
 msgid "The exercise library, body tracking, activities and stretching."
 msgstr ""
 
-#: apps/tutorials/tours.py:164
+#: apps/tutorials/tours.py:173
 msgid "Calendar"
 msgstr ""
 
-#: apps/tutorials/tours.py:166
+#: apps/tutorials/tours.py:175
 msgid ""
 "Each day's training and nutrition at a glance. Tap a day for details; the "
 "“?” explains the colours."
 msgstr ""
 
-#: apps/tutorials/tours.py:173
+#: apps/tutorials/tours.py:182
 msgid "Your profile"
 msgstr ""
 
-#: apps/tutorials/tours.py:175
+#: apps/tutorials/tours.py:184
 msgid ""
 "Preferences, friends, your data - and Tutorials, where you can replay any of "
 "these tours."
 msgstr ""
 
-#: apps/tutorials/tours.py:185 templates/workouts/session_list.html:3
+#: apps/tutorials/tours.py:194 templates/workouts/session_list.html:3
 msgid "Workout history"
 msgstr "Workout history"
 
-#: apps/tutorials/tours.py:190
+#: apps/tutorials/tours.py:199
 msgid "Your workouts"
 msgstr ""
 
-#: apps/tutorials/tours.py:191
+#: apps/tutorials/tours.py:200
 msgid "Every workout you've done, newest first. Open one to see or correct it."
 msgstr ""
 
-#: apps/tutorials/tours.py:196
+#: apps/tutorials/tours.py:205
 msgid "Start without a plan"
 msgstr ""
 
-#: apps/tutorials/tours.py:198
+#: apps/tutorials/tours.py:207
 msgid ""
 "A freeform workout lets you add any exercises as you go. Workouts from a "
 "program start from the program's page."
 msgstr ""
 
-#: apps/tutorials/tours.py:207
+#: apps/tutorials/tours.py:216
 msgid "Logging a workout"
 msgstr ""
 
-#: apps/tutorials/tours.py:213
+#: apps/tutorials/tours.py:222
 msgid "This workout"
 msgstr ""
 
-#: apps/tutorials/tours.py:214
+#: apps/tutorials/tours.py:223
 msgid ""
 "When it started and ended, and how many sets and how much volume so far."
 msgstr ""
 
-#: apps/tutorials/tours.py:218
+#: apps/tutorials/tours.py:227
 msgid "One card per exercise"
 msgstr ""
 
-#: apps/tutorials/tours.py:219
+#: apps/tutorials/tours.py:228
 msgid ""
 "The sets you've logged appear here, and you can edit or delete any of them."
 msgstr ""
 
-#: apps/tutorials/tours.py:224 apps/tutorials/tours.py:307
+#: apps/tutorials/tours.py:233 apps/tutorials/tours.py:316
 #: templates/stretching/stretch_detail.html:30
 msgid "How to do it"
 msgstr "How to do it"
 
-#: apps/tutorials/tours.py:226 apps/tutorials/tours.py:309
+#: apps/tutorials/tours.py:235 apps/tutorials/tours.py:318
 msgid ""
 "Tap i to see the exercise's instructions and images without leaving your "
 "workout."
 msgstr ""
 
-#: apps/tutorials/tours.py:233 apps/tutorials/tours.py:316
+#: apps/tutorials/tours.py:242 apps/tutorials/tours.py:325
 msgid "Suggested weight"
 msgstr ""
 
-#: apps/tutorials/tours.py:235
+#: apps/tutorials/tours.py:244
 msgid ""
 "Based on your last sessions, with the reason and how confident it is. It's "
 "only a starting point - you decide what goes on the bar."
 msgstr ""
 
-#: apps/tutorials/tours.py:242
+#: apps/tutorials/tours.py:251
 msgid "Log a set"
 msgstr ""
 
-#: apps/tutorials/tours.py:244
+#: apps/tutorials/tours.py:253
 msgid ""
 "Enter weight and reps and tap Log set. RPE, RIR, warm-up and failure are "
 "optional. New personal records are detected automatically."
 msgstr ""
 
-#: apps/tutorials/tours.py:251
+#: apps/tutorials/tours.py:260
 msgid "Add an exercise"
 msgstr ""
 
-#: apps/tutorials/tours.py:252
+#: apps/tutorials/tours.py:261
 msgid "Add anything that isn't in the plan - it only changes this workout."
 msgstr ""
 
-#: apps/tutorials/tours.py:257 apps/tutorials/tours.py:278
+#: apps/tutorials/tours.py:266 apps/tutorials/tours.py:287
 msgid "Training mode"
 msgstr ""
 
-#: apps/tutorials/tours.py:259
+#: apps/tutorials/tours.py:268
 msgid ""
 "One exercise at a time with big buttons and a rest timer - the easiest way "
 "to log at the gym. This button follows you on every page."
 msgstr ""
 
-#: apps/tutorials/tours.py:266 apps/tutorials/tours.py:1070
+#: apps/tutorials/tours.py:275 apps/tutorials/tours.py:1079
 msgid "Finish"
 msgstr ""
 
-#: apps/tutorials/tours.py:268
+#: apps/tutorials/tours.py:277
 msgid ""
 "Complete the workout when you're done. Abandon keeps it in your history as "
 "unfinished."
 msgstr ""
 
-#: apps/tutorials/tours.py:286
+#: apps/tutorials/tours.py:295
 msgid ""
 "The dots show your progress. The arrows move between exercises in any order "
 "- the next unfinished one opens by default."
 msgstr ""
 
-#: apps/tutorials/tours.py:292 templates/workouts/_train_panel.html:28
+#: apps/tutorials/tours.py:301 templates/workouts/_train_panel.html:28
 msgid "Time left"
 msgstr ""
 
-#: apps/tutorials/tours.py:294
+#: apps/tutorials/tours.py:303
 msgid ""
 "Roughly how long the sets you haven't logged yet will take, from how long "
 "sets usually take here. The ± covers the typical spread."
 msgstr ""
 
-#: apps/tutorials/tours.py:301
+#: apps/tutorials/tours.py:310
 msgid "Current exercise"
 msgstr ""
 
-#: apps/tutorials/tours.py:302
+#: apps/tutorials/tours.py:311
 msgid "Its target and the sets you've already logged; tap a set to edit it."
 msgstr ""
 
-#: apps/tutorials/tours.py:317
+#: apps/tutorials/tours.py:326
 msgid ""
 "A starting point from your history. You can always enter something else."
 msgstr ""
 
-#: apps/tutorials/tours.py:322
+#: apps/tutorials/tours.py:331
 msgid "Log the set"
 msgstr ""
 
-#: apps/tutorials/tours.py:324
+#: apps/tutorials/tours.py:333
 msgid ""
 "Weight and reps, then Log set. “More options” has RPE, RIR, warm-up, failure "
 "and notes."
 msgstr ""
 
-#: apps/tutorials/tours.py:331 templates/workouts/session_train.html:26
+#: apps/tutorials/tours.py:340 templates/workouts/session_train.html:26
 msgid "Rest timer"
 msgstr "Rest timer"
 
-#: apps/tutorials/tours.py:333
+#: apps/tutorials/tours.py:342
 msgid ""
 "Starts by itself after each set and chimes when rest is over. Adjust it by "
 "15 seconds, skip it, or mute the sound."
 msgstr ""
 
-#: apps/tutorials/tours.py:339 templates/workouts/session_train.html:9
+#: apps/tutorials/tours.py:348 templates/workouts/session_train.html:9
 msgid "Full view"
 msgstr "Full view"
 
-#: apps/tutorials/tours.py:340
+#: apps/tutorials/tours.py:349
 msgid "Every exercise at once - for reviewing or correcting the whole workout."
 msgstr ""
 
-#: apps/tutorials/tours.py:353
+#: apps/tutorials/tours.py:362
 msgid "Create or import"
 msgstr ""
 
-#: apps/tutorials/tours.py:354
+#: apps/tutorials/tours.py:363
 msgid "Build your own program, or import one someone exported for you."
 msgstr ""
 
-#: apps/tutorials/tours.py:358
+#: apps/tutorials/tours.py:367
 msgid "Your programs"
 msgstr ""
 
-#: apps/tutorials/tours.py:359
+#: apps/tutorials/tours.py:368
 msgid "Open a program to see its workouts and start one."
 msgstr ""
 
-#: apps/tutorials/tours.py:364
+#: apps/tutorials/tours.py:373
 msgid "Ready-made programs"
 msgstr ""
 
-#: apps/tutorials/tours.py:366
+#: apps/tutorials/tours.py:375
 msgid ""
 "Copy a built-in program to make it yours. Changing your copy never changes "
 "workouts you've already logged."
 msgstr ""
 
-#: apps/tutorials/tours.py:376
+#: apps/tutorials/tours.py:385
 msgid "A program"
 msgstr ""
 
-#: apps/tutorials/tours.py:382
+#: apps/tutorials/tours.py:391
 msgid "About the program"
 msgstr ""
 
-#: apps/tutorials/tours.py:384
+#: apps/tutorials/tours.py:393
 msgid ""
 "Its description and version. Editing a program never changes workouts you've "
 "already logged."
 msgstr ""
 
-#: apps/tutorials/tours.py:390 apps/tutorials/tours.py:1041
+#: apps/tutorials/tours.py:399 apps/tutorials/tours.py:1050
 msgid "Make it yours"
 msgstr ""
 
-#: apps/tutorials/tours.py:391
+#: apps/tutorials/tours.py:400
 msgid ""
 "This is a template: copy it to a program of your own to edit and use it."
 msgstr ""
 
-#: apps/tutorials/tours.py:398
+#: apps/tutorials/tours.py:407
 msgid ""
 "A program is a set of workouts, each with its exercises, sets, reps and how "
 "the weight should progress."
 msgstr ""
 
-#: apps/tutorials/tours.py:405
+#: apps/tutorials/tours.py:414
 msgid "How long it takes"
 msgstr ""
 
-#: apps/tutorials/tours.py:407
+#: apps/tutorials/tours.py:416
 msgid ""
 "Estimated from how long sets of these exercises have taken in logged "
 "workouts - the more you log, the closer it gets."
 msgstr ""
 
-#: apps/tutorials/tours.py:414 templates/core/dashboard.html:36
+#: apps/tutorials/tours.py:423 templates/core/dashboard.html:36
 #: templates/programs/program_detail.html:50
 msgid "Up next"
 msgstr ""
 
-#: apps/tutorials/tours.py:416
+#: apps/tutorials/tours.py:425
 msgid ""
 "The workout that's next: today's or the next scheduled day's, or in a "
 "continuous program the one after the last you finished."
 msgstr ""
 
-#: apps/tutorials/tours.py:423
+#: apps/tutorials/tours.py:432
 msgid "Add exercises"
 msgstr ""
 
-#: apps/tutorials/tours.py:424
+#: apps/tutorials/tours.py:433
 msgid "Add an exercise to a workout and set its target sets and reps."
 msgstr ""
 
-#: apps/tutorials/tours.py:429
+#: apps/tutorials/tours.py:438
 msgid "Start it"
 msgstr ""
 
-#: apps/tutorials/tours.py:430
+#: apps/tutorials/tours.py:439
 msgid "Starts a workout with these exercises and targets filled in."
 msgstr ""
 
-#: apps/tutorials/tours.py:435
+#: apps/tutorials/tours.py:444
 msgid "Add a workout"
 msgstr ""
 
-#: apps/tutorials/tours.py:436
+#: apps/tutorials/tours.py:445
 msgid "For example a second training day."
 msgstr ""
 
-#: apps/tutorials/tours.py:444
+#: apps/tutorials/tours.py:453
 msgid "Exercise library"
 msgstr ""
 
-#: apps/tutorials/tours.py:449
+#: apps/tutorials/tours.py:458
 msgid "Find an exercise"
 msgstr ""
 
-#: apps/tutorials/tours.py:450
+#: apps/tutorials/tours.py:459
 msgid "Search by name, or filter by muscle group and equipment."
 msgstr ""
 
-#: apps/tutorials/tours.py:454
+#: apps/tutorials/tours.py:463
 msgid "Your own exercises"
 msgstr ""
 
-#: apps/tutorials/tours.py:455
+#: apps/tutorials/tours.py:464
 msgid "Missing something? Add it - only you will see it."
 msgstr ""
 
-#: apps/tutorials/tours.py:462
+#: apps/tutorials/tours.py:471
 msgid "An exercise"
 msgstr ""
 
-#: apps/tutorials/tours.py:468 templates/workouts/_exercise_set_cycle.html:3
+#: apps/tutorials/tours.py:477 templates/workouts/_exercise_set_cycle.html:3
 msgid "Set cycle"
 msgstr ""
 
-#: apps/tutorials/tours.py:470
+#: apps/tutorials/tours.py:479
 msgid ""
 "How long it usually takes from one set to the next, rest included - yours, "
 "and everyone's when others log it too."
 msgstr ""
 
-#: apps/tutorials/tours.py:478
+#: apps/tutorials/tours.py:487
 msgid "Your best lifts for this exercise, kept up to date automatically."
 msgstr ""
 
-#: apps/tutorials/tours.py:483
+#: apps/tutorials/tours.py:492
 msgid "Your estimated one-rep max and volume for this exercise over time."
 msgstr ""
 
-#: apps/tutorials/tours.py:496 apps/tutorials/tours.py:539
+#: apps/tutorials/tours.py:505 apps/tutorials/tours.py:548
 msgid "Time range"
 msgstr ""
 
-#: apps/tutorials/tours.py:497
+#: apps/tutorials/tours.py:506
 msgid "Everything on this page follows the range you pick here."
 msgstr ""
 
-#: apps/tutorials/tours.py:501
+#: apps/tutorials/tours.py:510
 msgid "Summary"
 msgstr ""
 
-#: apps/tutorials/tours.py:502
+#: apps/tutorials/tours.py:511
 msgid "Workouts, time spent training and total volume lifted in the range."
 msgstr ""
 
-#: apps/tutorials/tours.py:507
+#: apps/tutorials/tours.py:516
 msgid "How your weight and other measurements changed in the range."
 msgstr ""
 
-#: apps/tutorials/tours.py:512
+#: apps/tutorials/tours.py:521
 msgid "One exercise"
 msgstr ""
 
-#: apps/tutorials/tours.py:513
+#: apps/tutorials/tours.py:522
 msgid "Pick an exercise to see how its strength has developed."
 msgstr ""
 
-#: apps/tutorials/tours.py:518
+#: apps/tutorials/tours.py:527
 msgid "Weekly volume"
 msgstr ""
 
-#: apps/tutorials/tours.py:519
+#: apps/tutorials/tours.py:528
 msgid ""
 "How much you lifted each week. The table under the chart has exact figures."
 msgstr ""
 
-#: apps/tutorials/tours.py:524
+#: apps/tutorials/tours.py:533
 msgid "Muscle groups"
 msgstr ""
 
-#: apps/tutorials/tours.py:525
+#: apps/tutorials/tours.py:534
 msgid "Which muscles got the most work - handy for spotting imbalances."
 msgstr ""
 
-#: apps/tutorials/tours.py:533
+#: apps/tutorials/tours.py:542
 msgid "Progress for an exercise"
 msgstr ""
 
-#: apps/tutorials/tours.py:540
+#: apps/tutorials/tours.py:549
 msgid "Choose how far back to look."
 msgstr ""
 
-#: apps/tutorials/tours.py:546
+#: apps/tutorials/tours.py:555
 msgid ""
 "The heaviest single rep you could likely lift, estimated from your sets. A "
 "rising line means you're getting stronger."
 msgstr ""
 
-#: apps/tutorials/tours.py:562
+#: apps/tutorials/tours.py:571
 msgid "Current records"
 msgstr ""
 
-#: apps/tutorials/tours.py:563
+#: apps/tutorials/tours.py:572
 msgid "Heaviest weight, best estimated 1RM, most reps and more."
 msgstr ""
 
-#: apps/tutorials/tours.py:567 templates/records/exercise_records.html:28
+#: apps/tutorials/tours.py:576 templates/records/exercise_records.html:28
 msgid "Rep maxes"
 msgstr "Rep maxes"
 
-#: apps/tutorials/tours.py:568
+#: apps/tutorials/tours.py:577
 msgid "The most weight you've lifted for each number of reps."
 msgstr ""
 
-#: apps/tutorials/tours.py:576 templates/core/dashboard.html:173
+#: apps/tutorials/tours.py:585 templates/core/dashboard.html:182
 #: templates/measurements/measurement_history.html:5
 #: templates/measurements/measurement_type_list.html:3
 #: templates/measurements/measurement_type_list.html:6
 msgid "Body tracking"
 msgstr "Body tracking"
 
-#: apps/tutorials/tours.py:581
+#: apps/tutorials/tours.py:590
 msgid "What you track"
 msgstr ""
 
-#: apps/tutorials/tours.py:582
+#: apps/tutorials/tours.py:591
 msgid "Body weight, waist, body fat and more. Open one to log a reading."
 msgstr ""
 
-#: apps/tutorials/tours.py:587
+#: apps/tutorials/tours.py:596
 msgid "Your own measurements"
 msgstr ""
 
-#: apps/tutorials/tours.py:588
+#: apps/tutorials/tours.py:597
 msgid "Add anything else you want to follow."
 msgstr ""
 
-#: apps/tutorials/tours.py:595
+#: apps/tutorials/tours.py:604
 msgid "A measurement"
 msgstr ""
 
-#: apps/tutorials/tours.py:601
+#: apps/tutorials/tours.py:610
 #: templates/measurements/measurement_history.html:21
 #: templates/nutrition/_subnav.html:52 templates/nutrition/stats.html:6
 msgid "Statistics"
 msgstr "Statistics"
 
-#: apps/tutorials/tours.py:602
+#: apps/tutorials/tours.py:611
 msgid "Your current value and how it has changed since you started."
 msgstr ""
 
-#: apps/tutorials/tours.py:607
+#: apps/tutorials/tours.py:616
 msgid "Log a reading"
 msgstr ""
 
-#: apps/tutorials/tours.py:608
+#: apps/tutorials/tours.py:617
 msgid "Enter today's value - or an earlier date to catch up."
 msgstr ""
 
-#: apps/tutorials/tours.py:612 apps/tutorials/tours.py:651
+#: apps/tutorials/tours.py:621 apps/tutorials/tours.py:660
 msgid "History"
 msgstr ""
 
-#: apps/tutorials/tours.py:613
+#: apps/tutorials/tours.py:622
 msgid "Every reading, newest first, with edit and delete."
 msgstr ""
 
-#: apps/tutorials/tours.py:626
+#: apps/tutorials/tours.py:635
 msgid "Activity types"
 msgstr ""
 
-#: apps/tutorials/tours.py:627
+#: apps/tutorials/tours.py:636
 msgid "Running, cycling, walking and more. Open one to log it."
 msgstr ""
 
-#: apps/tutorials/tours.py:632
+#: apps/tutorials/tours.py:641
 msgid "Your own types"
 msgstr ""
 
-#: apps/tutorials/tours.py:633
+#: apps/tutorials/tours.py:642
 msgid "Add any other activity you want to track."
 msgstr ""
 
-#: apps/tutorials/tours.py:640
+#: apps/tutorials/tours.py:649
 msgid "An activity"
 msgstr ""
 
-#: apps/tutorials/tours.py:646 apps/tutorials/tours.py:858
+#: apps/tutorials/tours.py:655 apps/tutorials/tours.py:867
 msgid "Log it"
 msgstr ""
 
-#: apps/tutorials/tours.py:647
+#: apps/tutorials/tours.py:656
 msgid "Date, duration and, if you like, distance and notes."
 msgstr ""
 
-#: apps/tutorials/tours.py:652
+#: apps/tutorials/tours.py:661
 msgid "Everything you've logged of this activity."
 msgstr ""
 
-#: apps/tutorials/tours.py:661
+#: apps/tutorials/tours.py:670
 msgid "Nutrition overview"
 msgstr ""
 
-#: apps/tutorials/tours.py:666 templates/nutrition/_subnav.html:43
+#: apps/tutorials/tours.py:675 templates/nutrition/_subnav.html:43
 msgid "Nutrition sections"
 msgstr "Nutrition sections"
 
-#: apps/tutorials/tours.py:668
+#: apps/tutorials/tours.py:677
 msgid ""
 "Diary, shopping list, foods, recipes, diet plans, calculators and statistics."
 msgstr ""
 
-#: apps/tutorials/tours.py:674
+#: apps/tutorials/tours.py:683
 msgid "Training or rest day"
 msgstr ""
 
-#: apps/tutorials/tours.py:675
+#: apps/tutorials/tours.py:684
 msgid "Whether you've completed a workout today. It's shown for context only."
 msgstr ""
 
-#: apps/tutorials/tours.py:679 templates/nutrition/dashboard.html:19
+#: apps/tutorials/tours.py:688 templates/nutrition/dashboard.html:19
 msgid "Today so far"
 msgstr "Today so far"
 
-#: apps/tutorials/tours.py:680
+#: apps/tutorials/tours.py:689
 msgid "What you've eaten today against your targets."
 msgstr ""
 
-#: apps/tutorials/tours.py:684
+#: apps/tutorials/tours.py:693
 msgid "Target check"
 msgstr ""
 
-#: apps/tutorials/tours.py:686
+#: apps/tutorials/tours.py:695
 msgid ""
 "Compares your weight trend with your goal and may suggest a new target. "
 "Nothing changes unless you accept it."
 msgstr ""
 
-#: apps/tutorials/tours.py:693 templates/nutrition/dashboard.html:107
+#: apps/tutorials/tours.py:702 templates/nutrition/dashboard.html:107
 msgid "Observed maintenance"
 msgstr ""
 
-#: apps/tutorials/tours.py:695
+#: apps/tutorials/tours.py:704
 msgid ""
 "An estimate of what you really burn, from your food diary and weight. It's "
 "only information and never changes your target."
 msgstr ""
 
-#: apps/tutorials/tours.py:701 templates/nutrition/dashboard.html:133
+#: apps/tutorials/tours.py:710 templates/nutrition/dashboard.html:133
 msgid "Daily target"
 msgstr "Daily target"
 
-#: apps/tutorials/tours.py:702
+#: apps/tutorials/tours.py:711
 msgid "Calories and macros, worked out from your profile and goal."
 msgstr ""
 
-#: apps/tutorials/tours.py:707
+#: apps/tutorials/tours.py:716
 msgid "Your goal"
 msgstr ""
 
-#: apps/tutorials/tours.py:708
+#: apps/tutorials/tours.py:717
 msgid "Lose, keep or gain - and how fast. Change it at any time."
 msgstr ""
 
-#: apps/tutorials/tours.py:721
+#: apps/tutorials/tours.py:730
 msgid "Pick a day"
 msgstr ""
 
-#: apps/tutorials/tours.py:722
+#: apps/tutorials/tours.py:731
 msgid "Move a day at a time, or pick any date to fill in."
 msgstr ""
 
-#: apps/tutorials/tours.py:726
+#: apps/tutorials/tours.py:735
 msgid "Day total"
 msgstr ""
 
-#: apps/tutorials/tours.py:727
+#: apps/tutorials/tours.py:736
 msgid "Calories and macros eaten on this day."
 msgstr ""
 
-#: apps/tutorials/tours.py:731 apps/tutorials/tours.py:894
+#: apps/tutorials/tours.py:740 apps/tutorials/tours.py:903
 msgid "Meals"
 msgstr ""
 
-#: apps/tutorials/tours.py:733
+#: apps/tutorials/tours.py:742
 msgid ""
 "Each meal lists what you logged. “Save as recipe” turns a meal you eat often "
 "into a recipe you can log in one tap."
 msgstr ""
 
-#: apps/tutorials/tours.py:739 templates/nutrition/diary_add_entry.html:3
+#: apps/tutorials/tours.py:748 templates/nutrition/diary_add_entry.html:3
 #: templates/nutrition/diary_add_entry.html:6
 #: templates/nutrition/diary_day.html:88
 msgid "Add food"
 msgstr "Add food"
 
-#: apps/tutorials/tours.py:740
+#: apps/tutorials/tours.py:749
 msgid "Search, scan a barcode, or enter macros straight in."
 msgstr ""
 
-#: apps/tutorials/tours.py:744
+#: apps/tutorials/tours.py:753
 msgid "Copy a day"
 msgstr ""
 
-#: apps/tutorials/tours.py:745
+#: apps/tutorials/tours.py:754
 msgid "Eating the same as yesterday? Copy the whole day in one go."
 msgstr ""
 
-#: apps/tutorials/tours.py:752
+#: apps/tutorials/tours.py:761
 msgid "Adding food"
 msgstr ""
 
-#: apps/tutorials/tours.py:757
+#: apps/tutorials/tours.py:766
 msgid "Which meal"
 msgstr ""
 
-#: apps/tutorials/tours.py:758
+#: apps/tutorials/tours.py:767
 msgid "Everything you add on this page goes to the meal chosen here."
 msgstr ""
 
-#: apps/tutorials/tours.py:762
+#: apps/tutorials/tours.py:771
 msgid "Search or scan"
 msgstr ""
 
-#: apps/tutorials/tours.py:764
+#: apps/tutorials/tours.py:773
 msgid ""
 "Type a name or scan a barcode. Your own foods show first; Open Food Facts "
 "can be searched too. The amount is prefilled with what you logged last time."
 msgstr ""
 
-#: apps/tutorials/tours.py:771 templates/nutrition/diary_add_entry.html:79
+#: apps/tutorials/tours.py:780 templates/nutrition/diary_add_entry.html:79
 msgid "Enter macros manually"
 msgstr ""
 
-#: apps/tutorials/tours.py:773
+#: apps/tutorials/tours.py:782
 msgid ""
 "Eating out? Type in the meal's calories and macros without creating a food "
 "for it."
 msgstr ""
 
-#: apps/tutorials/tours.py:779 templates/nutrition/_most_used_foods.html:23
+#: apps/tutorials/tours.py:788 templates/nutrition/_most_used_foods.html:23
 msgid "Most used"
 msgstr "Most used"
 
-#: apps/tutorials/tours.py:780
+#: apps/tutorials/tours.py:789
 msgid "The foods you add most often, one tap away."
 msgstr ""
 
-#: apps/tutorials/tours.py:788 templates/nutrition/_subnav.html:48
+#: apps/tutorials/tours.py:797 templates/nutrition/_subnav.html:48
 #: templates/nutrition/food_detail.html:6 templates/nutrition/food_list.html:3
 #: templates/nutrition/food_list.html:6
 msgid "Foods"
 msgstr "Foods"
 
-#: apps/tutorials/tours.py:793
+#: apps/tutorials/tours.py:802
 msgid "Add foods"
 msgstr ""
 
-#: apps/tutorials/tours.py:794
+#: apps/tutorials/tours.py:803
 msgid "Create your own, or browse Open Food Facts by category."
 msgstr ""
 
-#: apps/tutorials/tours.py:798 templates/nutrition/food_list.html:22
+#: apps/tutorials/tours.py:807 templates/nutrition/food_list.html:22
 msgid "Find a new food"
 msgstr "Find a new food"
 
-#: apps/tutorials/tours.py:799
+#: apps/tutorials/tours.py:808
 msgid ""
 "Search Open Food Facts or scan a barcode to bring a product into your "
 "library."
 msgstr ""
 
-#: apps/tutorials/tours.py:803
+#: apps/tutorials/tours.py:812
 msgid "Your library"
 msgstr ""
 
-#: apps/tutorials/tours.py:804
+#: apps/tutorials/tours.py:813
 msgid "Filter and sort every food you can log. Newest first by default."
 msgstr ""
 
-#: apps/tutorials/tours.py:811
+#: apps/tutorials/tours.py:820
 msgid "A food"
 msgstr ""
 
-#: apps/tutorials/tours.py:817
+#: apps/tutorials/tours.py:826
 msgid "Nutrition facts"
 msgstr ""
 
-#: apps/tutorials/tours.py:819
+#: apps/tutorials/tours.py:828
 msgid ""
 "Laid out like a package label: energy, fat, carbohydrate, fibre, protein and "
 "salt - then any vitamins and minerals that are known."
 msgstr ""
 
-#: apps/tutorials/tours.py:828 templates/nutrition/_subnav.html:49
+#: apps/tutorials/tours.py:837 templates/nutrition/_subnav.html:49
 #: templates/nutrition/recipe_detail.html:6
 #: templates/nutrition/recipe_list.html:3
 #: templates/nutrition/recipe_list.html:6
 msgid "Recipes"
 msgstr "Recipes"
 
-#: apps/tutorials/tours.py:833 templates/nutrition/recipe_list.html:24
+#: apps/tutorials/tours.py:842 templates/nutrition/recipe_list.html:24
 msgid "Your recipes"
 msgstr "Your recipes"
 
-#: apps/tutorials/tours.py:834
+#: apps/tutorials/tours.py:843
 msgid "Combine foods into a recipe once, then log a serving in one tap."
 msgstr ""
 
-#: apps/tutorials/tours.py:838 templates/nutrition/recipe_list.html:48
+#: apps/tutorials/tours.py:847 templates/nutrition/recipe_list.html:48
 msgid "Template recipes"
 msgstr "Template recipes"
 
-#: apps/tutorials/tours.py:839
+#: apps/tutorials/tours.py:848
 msgid "Ready-made recipes everyone can use."
 msgstr ""
 
-#: apps/tutorials/tours.py:847
+#: apps/tutorials/tours.py:856
 msgid "A recipe"
 msgstr ""
 
-#: apps/tutorials/tours.py:853 templates/nutrition/food_detail.html:73
+#: apps/tutorials/tours.py:862 templates/nutrition/food_detail.html:73
 #: templates/nutrition/recipe_detail.html:36
 msgid "Ingredients"
 msgstr "Ingredients"
 
-#: apps/tutorials/tours.py:854
+#: apps/tutorials/tours.py:863
 msgid "The foods in it and their amounts. Nutrition is worked out from these."
 msgstr ""
 
-#: apps/tutorials/tours.py:859
+#: apps/tutorials/tours.py:868
 msgid "Add servings of this recipe to your diary."
 msgstr ""
 
-#: apps/tutorials/tours.py:867 templates/coaching/shared_plan_list.html:29
+#: apps/tutorials/tours.py:876 templates/coaching/shared_plan_list.html:29
 #: templates/nutrition/_subnav.html:50
 #: templates/nutrition/diet_plan_detail.html:6
 #: templates/nutrition/diet_plan_list.html:3
@@ -6303,151 +6309,151 @@ msgstr ""
 msgid "Diet plans"
 msgstr "Diet plans"
 
-#: apps/tutorials/tours.py:872
+#: apps/tutorials/tours.py:881
 msgid "Create a plan"
 msgstr ""
 
-#: apps/tutorials/tours.py:874
+#: apps/tutorials/tours.py:883
 msgid ""
 "A plan is built for you from your foods and recipes to hit your targets. You "
 "can adjust every item afterwards."
 msgstr ""
 
-#: apps/tutorials/tours.py:883
+#: apps/tutorials/tours.py:892
 msgid "A diet plan"
 msgstr ""
 
-#: apps/tutorials/tours.py:889
+#: apps/tutorials/tours.py:898
 msgid "Active plan"
 msgstr ""
 
-#: apps/tutorials/tours.py:890
+#: apps/tutorials/tours.py:899
 msgid "The active plan is shown on the nutrition overview each day."
 msgstr ""
 
-#: apps/tutorials/tours.py:895
+#: apps/tutorials/tours.py:904
 msgid "Each meal's items and how close they come to its calorie budget."
 msgstr ""
 
-#: apps/tutorials/tours.py:900
+#: apps/tutorials/tours.py:909
 msgid "Log the plan"
 msgstr ""
 
-#: apps/tutorials/tours.py:901
+#: apps/tutorials/tours.py:910
 msgid "Copy a day of the plan into your diary as if you'd eaten it."
 msgstr ""
 
-#: apps/tutorials/tours.py:915 templates/nutrition/diet_plan_shopping.html:21
+#: apps/tutorials/tours.py:924 templates/nutrition/diet_plan_shopping.html:21
 msgid "Shopping trips"
 msgstr ""
 
-#: apps/tutorials/tours.py:916
+#: apps/tutorials/tours.py:925
 msgid "One list per shopping day, covering the days until the next one."
 msgstr ""
 
-#: apps/tutorials/tours.py:921
+#: apps/tutorials/tours.py:930
 msgid "What to buy"
 msgstr ""
 
-#: apps/tutorials/tours.py:923
+#: apps/tutorials/tours.py:932
 msgid ""
 "Everything the plan's meals need, recipes included. The same food on several "
 "days is added up, with each day's amount under it. Tick items off as you "
 "shop."
 msgstr ""
 
-#: apps/tutorials/tours.py:933
+#: apps/tutorials/tours.py:942
 msgid ""
 "Pick the days you go shopping, and whether a shopping day's own meals go on "
 "that day's list. Set separately for each plan."
 msgstr ""
 
-#: apps/tutorials/tours.py:942 apps/tutorials/tours.py:947
+#: apps/tutorials/tours.py:951 apps/tutorials/tours.py:956
 #: templates/nutrition/_subnav.html:51
 #: templates/nutrition/calculators_home.html:3
 #: templates/nutrition/calculators_home.html:6
 msgid "Calculators"
 msgstr "Calculators"
 
-#: apps/tutorials/tours.py:949
+#: apps/tutorials/tours.py:958
 msgid ""
 "Energy use, macros, body fat, water, BMI and more. They only calculate - "
 "nothing is saved or changed."
 msgstr ""
 
-#: apps/tutorials/tours.py:958 templates/nutrition/stats.html:3
+#: apps/tutorials/tours.py:967 templates/nutrition/stats.html:3
 msgid "Nutrition statistics"
 msgstr "Nutrition statistics"
 
-#: apps/tutorials/tours.py:963 templates/nutrition/stats.html:11
+#: apps/tutorials/tours.py:972 templates/nutrition/stats.html:11
 msgid "Last 30 days"
 msgstr ""
 
-#: apps/tutorials/tours.py:965
+#: apps/tutorials/tours.py:974
 msgid ""
 "Mean calories show your real total intake, the median a typical day. Today "
 "and days with nothing logged don't count."
 msgstr ""
 
-#: apps/tutorials/tours.py:971
+#: apps/tutorials/tours.py:980
 msgid "Longer and shorter periods"
 msgstr ""
 
-#: apps/tutorials/tours.py:972
+#: apps/tutorials/tours.py:981
 msgid "The same figures for a week up to everything you've ever logged."
 msgstr ""
 
-#: apps/tutorials/tours.py:978
+#: apps/tutorials/tours.py:987
 msgid ""
 "Each of the last 30 days, today included, with the exact figures in a table "
 "below. A dashed line marks your current target."
 msgstr ""
 
-#: apps/tutorials/tours.py:994 templates/stretching/_subnav.html:9
+#: apps/tutorials/tours.py:1003 templates/stretching/_subnav.html:9
 msgid "Stretching sections"
 msgstr "Stretching sections"
 
-#: apps/tutorials/tours.py:995
+#: apps/tutorials/tours.py:1004
 msgid "Overview, routines, the stretch library and your history."
 msgstr ""
 
-#: apps/tutorials/tours.py:999
+#: apps/tutorials/tours.py:1008
 msgid "Your streak"
 msgstr ""
 
-#: apps/tutorials/tours.py:1000
+#: apps/tutorials/tours.py:1009
 msgid "Days in a row with stretching, and your totals."
 msgstr ""
 
-#: apps/tutorials/tours.py:1004 templates/stretching/home.html:28
+#: apps/tutorials/tours.py:1013 templates/stretching/home.html:28
 msgid "Start a routine"
 msgstr "Start a routine"
 
-#: apps/tutorials/tours.py:1005
+#: apps/tutorials/tours.py:1014
 msgid "A guided session times every stretch for you."
 msgstr ""
 
-#: apps/tutorials/tours.py:1010
+#: apps/tutorials/tours.py:1019
 msgid "Log it afterwards"
 msgstr ""
 
-#: apps/tutorials/tours.py:1011
+#: apps/tutorials/tours.py:1020
 msgid "Stretched without the timer? Log just how long you stretched."
 msgstr ""
 
-#: apps/tutorials/tours.py:1018
+#: apps/tutorials/tours.py:1027
 msgid "A routine"
 msgstr ""
 
-#: apps/tutorials/tours.py:1024
+#: apps/tutorials/tours.py:1033
 msgid "About the routine"
 msgstr ""
 
-#: apps/tutorials/tours.py:1025
+#: apps/tutorials/tours.py:1034
 msgid "How many stretches it has and roughly how long it takes."
 msgstr ""
 
-#: apps/tutorials/tours.py:1029 apps/tutorials/tours.py:1064
+#: apps/tutorials/tours.py:1038 apps/tutorials/tours.py:1073
 #: templates/stretching/_subnav.html:12
 #: templates/stretching/session_play.html:71
 #: templates/stretching/stretch_detail.html:5
@@ -6456,160 +6462,225 @@ msgstr ""
 msgid "Stretches"
 msgstr "Stretches"
 
-#: apps/tutorials/tours.py:1030
+#: apps/tutorials/tours.py:1039
 msgid "Each stretch with its hold time, sets and sides."
 msgstr ""
 
-#: apps/tutorials/tours.py:1035 templates/stretching/_routine_card.html:12
+#: apps/tutorials/tours.py:1044 templates/stretching/_routine_card.html:12
 #: templates/tutorials/tutorial_list.html:38
 msgid "Start"
 msgstr "Start"
 
-#: apps/tutorials/tours.py:1036
+#: apps/tutorials/tours.py:1045
 msgid "Opens the guided player."
 msgstr ""
 
-#: apps/tutorials/tours.py:1042
+#: apps/tutorials/tours.py:1051
 msgid "Add stretches and reorder them - in your own routines."
 msgstr ""
 
-#: apps/tutorials/tours.py:1050 templates/stretching/session_play.html:25
+#: apps/tutorials/tours.py:1059 templates/stretching/session_play.html:25
 msgid "Guided session"
 msgstr "Guided session"
 
-#: apps/tutorials/tours.py:1056
+#: apps/tutorials/tours.py:1065
 msgid "The timer"
 msgstr ""
 
-#: apps/tutorials/tours.py:1058
+#: apps/tutorials/tours.py:1067
 msgid ""
 "Counts down every hold and rest, with a chime between them. Pause, add or "
 "remove 10 seconds, or skip. Leaving the page keeps your place."
 msgstr ""
 
-#: apps/tutorials/tours.py:1065
+#: apps/tutorials/tours.py:1074
 msgid "Mark a stretch done or skipped yourself if you prefer."
 msgstr ""
 
-#: apps/tutorials/tours.py:1071
+#: apps/tutorials/tours.py:1080
 msgid "Saves the session to your history."
 msgstr ""
 
-#: apps/tutorials/tours.py:1079 templates/social/friend_list.html:3
+#: apps/tutorials/tours.py:1088 templates/social/friend_list.html:3
 #: templates/social/friend_list.html:6 templates/social/message_list.html:27
 msgid "Friends"
 msgstr "Friends"
 
-#: apps/tutorials/tours.py:1084 templates/social/friend_list.html:9
+#: apps/tutorials/tours.py:1093 templates/social/friend_list.html:9
 #: templates/social/friend_list.html:68 templates/social/friend_search.html:3
 #: templates/social/friend_search.html:6
 msgid "Find friends"
 msgstr "Find friends"
 
-#: apps/tutorials/tours.py:1086
+#: apps/tutorials/tours.py:1095
 msgid ""
 "Search for people on this server. Friends can message you and see the "
 "progress you choose to share."
 msgstr ""
 
-#: apps/tutorials/tours.py:1095 templates/social/message_list.html:3
+#: apps/tutorials/tours.py:1104 templates/social/message_list.html:3
 msgid "Messages"
 msgstr "Messages"
 
-#: apps/tutorials/tours.py:1100 templates/social/message_list.html:32
+#: apps/tutorials/tours.py:1109 templates/social/message_list.html:32
 msgid "Direct messages"
 msgstr "Direct messages"
 
-#: apps/tutorials/tours.py:1101
+#: apps/tutorials/tours.py:1110
 msgid "One conversation per friend."
 msgstr ""
 
-#: apps/tutorials/tours.py:1105 templates/social/message_list.html:42
+#: apps/tutorials/tours.py:1114 templates/social/message_list.html:42
 msgid "Group chats"
 msgstr "Group chats"
 
-#: apps/tutorials/tours.py:1106
+#: apps/tutorials/tours.py:1115
 msgid "Every group you're in has its own chat."
 msgstr ""
 
-#: apps/tutorials/tours.py:1113 templates/social/group_list.html:3
+#: apps/tutorials/tours.py:1122 templates/social/group_list.html:3
 #: templates/social/group_list.html:6 templates/social/message_list.html:28
 msgid "Groups"
 msgstr "Groups"
 
-#: apps/tutorials/tours.py:1118
+#: apps/tutorials/tours.py:1127
 msgid "Create a group"
 msgstr ""
 
-#: apps/tutorials/tours.py:1119
+#: apps/tutorials/tours.py:1128
 msgid "Train together: invite friends or share an invite link."
 msgstr ""
 
-#: apps/tutorials/tours.py:1132 templates/accounts/profile.html:25
+#: apps/tutorials/tours.py:1141 templates/accounts/profile.html:25
 msgid "Preferences"
 msgstr "Preferences"
 
-#: apps/tutorials/tours.py:1133 templates/accounts/profile.html:26
+#: apps/tutorials/tours.py:1142 templates/accounts/profile.html:26
 msgid "Units, language, timezone, theme, and which sections you use."
 msgstr ""
 
-#: apps/tutorials/tours.py:1138
+#: apps/tutorials/tours.py:1146 apps/tutorials/tours.py:1204
+#: templates/accounts/profile.html:98 templates/accounts/profile.html:102
+#: templates/wrapped/wrapped_detail.html:5
+#: templates/wrapped/wrapped_list.html:3 templates/wrapped/wrapped_list.html:6
+msgid "Wrapped"
+msgstr ""
+
+#: apps/tutorials/tours.py:1147
+msgid "Your year in training, every year - each one opens on 1 December."
+msgstr ""
+
+#: apps/tutorials/tours.py:1152
 msgid "Messages, friends and groups."
 msgstr ""
 
-#: apps/tutorials/tours.py:1142
+#: apps/tutorials/tours.py:1156
 #: templates/accounts/_data_export_standalone.html:23
 #: templates/accounts/_data_export_standalone.html:68
-#: templates/accounts/profile.html:163
+#: templates/accounts/profile.html:173
 msgid "Your data"
 msgstr "Your data"
 
-#: apps/tutorials/tours.py:1143
+#: apps/tutorials/tours.py:1157
 msgid "Everything you've logged is yours - browse it or download it."
 msgstr ""
 
-#: apps/tutorials/tours.py:1147 templates/accounts/profile.html:185
+#: apps/tutorials/tours.py:1161 templates/accounts/profile.html:195
 #: templates/tutorials/tutorial_list.html:3
 #: templates/tutorials/tutorial_list.html:6
 #: templates/tutorials/tutorial_list.html:9
 msgid "Tutorials"
 msgstr ""
 
-#: apps/tutorials/tours.py:1148
+#: apps/tutorials/tours.py:1162
 msgid "Replay any tour, or turn tutorials on or off."
 msgstr ""
 
-#: apps/tutorials/tours.py:1160 templates/assistant/home.html:9
+#: apps/tutorials/tours.py:1174 templates/assistant/home.html:9
 #: templates/assistant/settings.html:6 templates/core/backup_list.html:60
 #: templates/core/feedback_list.html:9
 msgid "Settings"
 msgstr "Settings"
 
-#: apps/tutorials/tours.py:1162
+#: apps/tutorials/tours.py:1176
 msgid ""
 "Turn the assistant on or off, choose what it may read, tell it what it "
 "should always know about you (allergies, equipment, schedule), and add your "
 "own API key."
 msgstr ""
 
-#: apps/tutorials/tours.py:1169
+#: apps/tutorials/tours.py:1183
 msgid "Ask anything"
 msgstr ""
 
-#: apps/tutorials/tours.py:1171
+#: apps/tutorials/tours.py:1185
 msgid ""
 "Ask for a diet plan or a workout program, or about your progress. It looks "
 "at your own data before it answers."
 msgstr ""
 
-#: apps/tutorials/tours.py:1178
+#: apps/tutorials/tours.py:1192
 msgid "Your conversations"
 msgstr ""
 
-#: apps/tutorials/tours.py:1180
+#: apps/tutorials/tours.py:1194
 msgid ""
 "Pick up where you left off. A plan it suggests is only created if you accept "
 "it."
+msgstr ""
+
+#: apps/tutorials/tours.py:1209
+#, fuzzy
+#| msgid "Your rights"
+msgid "Your years"
+msgstr "Your rights"
+
+#: apps/tutorials/tours.py:1211
+msgid ""
+"Every year you trained gets a Wrapped, ready on 1 December. Open one to "
+"watch it and share it."
+msgstr ""
+
+#: apps/tutorials/tours.py:1220
+msgid "A year's Wrapped"
+msgstr ""
+
+#: apps/tutorials/tours.py:1226
+#, fuzzy
+#| msgid "1 year"
+msgid "Your year"
+msgstr "1 year"
+
+#: apps/tutorials/tours.py:1227
+msgid ""
+"Tap the right side or swipe for the next slide, the left side to go back."
+msgstr ""
+
+#: apps/tutorials/tours.py:1232
+msgid "Pick the look for both the slides and the image."
+msgstr ""
+
+#: apps/tutorials/tours.py:1236 templates/wrapped/wrapped_detail.html:47
+#, fuzzy
+#| msgid "Sharing"
+msgid "Share image"
+msgstr "Sharing"
+
+#: apps/tutorials/tours.py:1237
+msgid "Download a picture of your year, or share it straight from your phone."
+msgstr ""
+
+#: apps/tutorials/tours.py:1241 templates/wrapped/wrapped_detail.html:53
+#: templates/wrapped/wrapped_detail.html:56
+#, fuzzy
+#| msgid "Enable link"
+msgid "Public link"
+msgstr "Enable link"
+
+#: apps/tutorials/tours.py:1243
+msgid ""
+"Only if you want one: anyone with the link sees this Wrapped and nothing "
+"else. You can turn it off at any time."
 msgstr ""
 
 #: apps/tutorials/views.py:72
@@ -6627,6 +6698,7 @@ msgstr ""
 
 #: apps/workouts/forms.py:41
 #: templates/workouts/_performed_exercise_card.html:18
+#: templates/wrapped/_slides.html:50
 msgid "Reps"
 msgstr "Reps"
 
@@ -6667,6 +6739,121 @@ msgstr "This session is no longer in progress."
 #, python-format
 msgid "New PR - %(exercise)s: %(record_type)s %(value)s"
 msgstr "New PR - %(exercise)s: %(record_type)s %(value)s"
+
+#: apps/wrapped/image.py:181 templates/wrapped/_slides.html:40
+msgid "Hours trained"
+msgstr ""
+
+#: apps/wrapped/image.py:182 templates/wrapped/_slides.html:139
+#, fuzzy
+#| msgid "Weight trend"
+msgid "Weight lifted"
+msgstr "Weight trend"
+
+#: apps/wrapped/image.py:187
+#, fuzzy, python-format
+#| msgid "%(counter)s member"
+#| msgid_plural "%(counter)s members"
+msgid "%(counter)s week"
+msgid_plural "%(counter)s weeks"
+msgstr[0] "%(counter)s member"
+msgstr[1] "%(counter)s members"
+
+#: apps/wrapped/image.py:194
+#, fuzzy
+#| msgid "Activity logged."
+msgid "Activity hours"
+msgstr "Activity logged."
+
+#: apps/wrapped/image.py:198 templates/activities/activity_history.html:45
+#: templates/wrapped/_slides.html:118
+msgid "Distance"
+msgstr "Distance"
+
+#: apps/wrapped/image.py:208 templates/wrapped/_slides.html:37
+#, fuzzy
+#| msgid "Workout"
+msgid "workout"
+msgid_plural "workouts"
+msgstr[0] "Workout"
+msgstr[1] "Workout"
+
+#: apps/wrapped/image.py:209 templates/wrapped/_slides.html:115
+#, fuzzy
+#| msgid "Log activity"
+msgid "activity"
+msgid_plural "activities"
+msgstr[0] "Log activity"
+msgstr[1] "Log activity"
+
+#: apps/wrapped/image.py:218
+#, python-format
+msgid "%(change)s%% workouts vs %(year)s"
+msgstr ""
+
+#: apps/wrapped/image.py:243
+#, fuzzy
+#| msgid "Edit exercise"
+msgid "Favorite exercise"
+msgstr "Edit exercise"
+
+#: apps/wrapped/image.py:245
+#, fuzzy
+#| msgid "Edit activity"
+msgid "Favorite activity"
+msgstr "Edit activity"
+
+#: apps/wrapped/themes.py:45
+msgid "Neon"
+msgstr ""
+
+#: apps/wrapped/themes.py:56
+msgid "Sunset"
+msgstr ""
+
+#: apps/wrapped/themes.py:67
+msgid "Ocean"
+msgstr ""
+
+#: apps/wrapped/themes.py:78
+#, fuzzy
+#| msgid "Forearms"
+msgid "Forest"
+msgstr "Forearms"
+
+#: apps/wrapped/themes.py:89
+msgid "Gold"
+msgstr ""
+
+#: apps/wrapped/themes.py:100
+msgid "Mono"
+msgstr ""
+
+#: apps/wrapped/themes.py:111
+msgid "Paper"
+msgstr ""
+
+#: apps/wrapped/views.py:96
+msgid "Choose one of the themes."
+msgstr ""
+
+#: apps/wrapped/views.py:98
+#, fuzzy
+#| msgid "Exercise saved."
+msgid "Theme saved."
+msgstr "Exercise saved."
+
+#: apps/wrapped/views.py:109
+#, fuzzy
+#| msgid "Invite link regenerated - the old link no longer works."
+msgid "Public link turned off. The old link no longer works."
+msgstr "Invite link regenerated - the old link no longer works."
+
+#: apps/wrapped/views.py:112
+#, fuzzy
+#| msgid "API key created"
+msgid "Public link created."
+msgstr "API key created"
 
 #: templates/403.html:3 templates/403.html:5
 msgid "Not allowed"
@@ -6767,7 +6954,7 @@ msgid "Privacy notice"
 msgstr "Privacy notice"
 
 #: templates/accounts/_privacy_notice_modal.html:27
-#: templates/accounts/profile.html:298 templates/api/key_list.html:20
+#: templates/accounts/profile.html:308 templates/api/key_list.html:20
 #: templates/base.html:116 templates/base.html:172
 #: templates/exercises/_exercise_guide_modal.html:25
 #: templates/nutrition/_month_calendar.html:84
@@ -6878,7 +7065,7 @@ msgstr ""
 "no longer work."
 
 #: templates/accounts/account_delete.html:3
-#: templates/accounts/account_delete.html:6 templates/accounts/profile.html:253
+#: templates/accounts/account_delete.html:6 templates/accounts/profile.html:263
 msgid "Delete account"
 msgstr "Delete account"
 
@@ -6948,11 +7135,12 @@ msgstr "Account details"
 #: templates/registration/password_change_done.html:13
 #: templates/registration/password_change_form.html:18
 #: templates/tutorials/tutorial_list.html:53
+#: templates/wrapped/wrapped_list.html:33
 msgid "Back to profile"
 msgstr "Back to profile"
 
 #: templates/accounts/data_export.html:3 templates/accounts/data_export.html:6
-#: templates/accounts/profile.html:175
+#: templates/accounts/profile.html:185
 msgid "Download your data"
 msgstr "Download your data"
 
@@ -6982,7 +7170,7 @@ msgstr "Download as HTML"
 msgid "Features"
 msgstr "Features"
 
-#: templates/accounts/profile.html:36 templates/accounts/profile.html:130
+#: templates/accounts/profile.html:36 templates/accounts/profile.html:140
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -6990,7 +7178,7 @@ msgstr "Notifications"
 msgid "Privacy"
 msgstr "Privacy"
 
-#: templates/accounts/profile.html:38 templates/accounts/profile.html:98
+#: templates/accounts/profile.html:38 templates/accounts/profile.html:108
 msgid "Social"
 msgstr "Social"
 
@@ -7033,135 +7221,139 @@ msgstr "Enabled - protecting your account with a second step at login."
 msgid "Add a second step at login, using an authenticator app."
 msgstr "Add a second step at login, using an authenticator app."
 
-#: templates/accounts/profile.html:102 templates/social/message_list.html:6
+#: templates/accounts/profile.html:103 templates/core/dashboard.html:83
+msgid "Your year in training - watch it and share it."
+msgstr ""
+
+#: templates/accounts/profile.html:112 templates/social/message_list.html:6
 msgid "Friends & groups"
 msgstr "Friends & groups"
 
-#: templates/accounts/profile.html:103
+#: templates/accounts/profile.html:113
 msgid "Friends, groups, and messages."
 msgstr "Friends, groups, and messages."
 
-#: templates/accounts/profile.html:113 templates/coaching/client_list.html:3
+#: templates/accounts/profile.html:123 templates/coaching/client_list.html:3
 #: templates/coaching/client_list.html:6
 msgid "My clients"
 msgstr "My clients"
 
-#: templates/accounts/profile.html:114
+#: templates/accounts/profile.html:124
 msgid "People you coach, and coaching requests waiting for you."
 msgstr "People you coach, and coaching requests waiting for you."
 
-#: templates/accounts/profile.html:122 templates/coaching/my_coaches.html:3
+#: templates/accounts/profile.html:132 templates/coaching/my_coaches.html:3
 #: templates/coaching/my_coaches.html:6
 msgid "My coaches"
 msgstr "My coaches"
 
-#: templates/accounts/profile.html:123
+#: templates/accounts/profile.html:133
 msgid "Personal trainers coaching you, and your own pending requests."
 msgstr "Personal trainers coaching you, and your own pending requests."
 
-#: templates/accounts/profile.html:131
+#: templates/accounts/profile.html:141
 msgid "Get notified on this device when you receive a message."
 msgstr "Get notified on this device when you receive a message."
 
-#: templates/accounts/profile.html:140
+#: templates/accounts/profile.html:150
 msgid "Push notifications aren't supported in this browser."
 msgstr "Push notifications aren't supported in this browser."
 
-#: templates/accounts/profile.html:144
+#: templates/accounts/profile.html:154
 msgid "Enable notifications on this device"
 msgstr "Enable notifications on this device"
 
-#: templates/accounts/profile.html:148
+#: templates/accounts/profile.html:158
 msgid "Disable notifications on this device"
 msgstr "Disable notifications on this device"
 
-#: templates/accounts/profile.html:158
+#: templates/accounts/profile.html:168
 msgid "Get help with diet plans, workout programs and your progress."
 msgstr ""
 
-#: templates/accounts/profile.html:167 templates/api/key_list.html:3
+#: templates/accounts/profile.html:177 templates/api/key_list.html:3
 #: templates/api/key_list.html:6
 msgid "API keys"
 msgstr "API keys"
 
-#: templates/accounts/profile.html:168
+#: templates/accounts/profile.html:178
 msgid "Manage keys other apps can use to access your data."
 msgstr "Manage keys other apps can use to access your data."
 
-#: templates/accounts/profile.html:176
+#: templates/accounts/profile.html:186
 msgid "Browse everything you've logged, or download it as JSON, CSV, or HTML."
 msgstr "Browse everything you've logged, or download it as JSON, CSV, or HTML."
 
-#: templates/accounts/profile.html:181
+#: templates/accounts/profile.html:191
 msgid "Help"
 msgstr ""
 
-#: templates/accounts/profile.html:186
+#: templates/accounts/profile.html:196
 msgid "Replay the guided tour of any page, or turn tutorials on or off."
 msgstr ""
 
-#: templates/accounts/profile.html:192
+#: templates/accounts/profile.html:202
 msgid "Support"
 msgstr "Support"
 
-#: templates/accounts/profile.html:196 templates/accounts/profile.html:226
+#: templates/accounts/profile.html:206 templates/accounts/profile.html:236
 #: templates/core/feedback_form.html:3 templates/core/feedback_form.html:6
 #: templates/core/feedback_list.html:3 templates/core/feedback_list.html:6
 msgid "Feedback"
 msgstr "Feedback"
 
-#: templates/accounts/profile.html:197
+#: templates/accounts/profile.html:207
 msgid "Report a bug, request something, or tell us what's confusing."
 msgstr "Report a bug, request something, or tell us what's confusing."
 
-#: templates/accounts/profile.html:209
+#: templates/accounts/profile.html:219
 msgid "Manage tiers, keys, and reference data across the whole instance."
 msgstr "Manage tiers, keys, and reference data across the whole instance."
 
-#: templates/accounts/profile.html:217 templates/core/backup_list.html:3
+#: templates/accounts/profile.html:227 templates/core/backup_list.html:3
 #: templates/core/backup_list.html:6
 msgid "Backups"
 msgstr "Backups"
 
-#: templates/accounts/profile.html:218
+#: templates/accounts/profile.html:228
 msgid "Create, download, and restore full backups of this instance."
 msgstr "Create, download, and restore full backups of this instance."
 
-#: templates/accounts/profile.html:227
+#: templates/accounts/profile.html:237
 msgid "Read what users have submitted, and turn submissions on or off."
 msgstr "Read what users have submitted, and turn submissions on or off."
 
-#: templates/accounts/profile.html:235
+#: templates/accounts/profile.html:245
 msgid "Choose who may use this instance's AI model, set limits, and see usage."
 msgstr ""
 
-#: templates/accounts/profile.html:242 templates/core/seo_settings.html:3
+#: templates/accounts/profile.html:252 templates/core/seo_settings.html:3
 #: templates/core/seo_settings.html:6
 msgid "Site & SEO"
 msgstr "Site & SEO"
 
-#: templates/accounts/profile.html:243
+#: templates/accounts/profile.html:253
 msgid "Control whether search engines are allowed to index this instance."
 msgstr "Control whether search engines are allowed to index this instance."
 
-#: templates/accounts/profile.html:254
+#: templates/accounts/profile.html:264
 msgid "Permanently delete your account and everything tied to it."
 msgstr "Permanently delete your account and everything tied to it."
 
-#: templates/accounts/profile.html:262
+#: templates/accounts/profile.html:272
 msgid "Log out"
 msgstr "Log out"
 
-#: templates/accounts/profile.html:284
+#: templates/accounts/profile.html:294
 msgid "Source on GitHub"
 msgstr "Source on GitHub"
 
-#: templates/accounts/profile.html:289
+#: templates/accounts/profile.html:299
 #, python-format
 msgid "IronStack version %(version)s"
 msgstr "IronStack version %(version)s"
 
-#: templates/accounts/profile.html:294 templates/accounts/profile.html:297
+#: templates/accounts/profile.html:304 templates/accounts/profile.html:307
 msgid "Changelog"
 msgstr "Changelog"
 
@@ -7333,10 +7525,6 @@ msgstr "Log activity"
 #: templates/stretching/session_detail.html:19
 msgid "Date"
 msgstr "Date"
-
-#: templates/activities/activity_history.html:45
-msgid "Distance"
-msgstr "Distance"
 
 #: templates/activities/activity_history.html:45
 #: templates/measurements/measurement_history.html:54
@@ -7542,7 +7730,7 @@ msgstr "No data in this range."
 
 #: templates/analytics/dashboard.html:78
 #: templates/analytics/member_profile.html:42
-#: templates/coaching/client_detail.html:33 templates/core/dashboard.html:104
+#: templates/coaching/client_detail.html:33 templates/core/dashboard.html:113
 msgid "Recent"
 msgstr "Recent"
 
@@ -7551,7 +7739,7 @@ msgstr "Recent"
 #: templates/analytics/member_profile.html:42
 #: templates/analytics/member_profile.html:46
 #: templates/coaching/client_detail.html:33
-#: templates/coaching/client_detail.html:37 templates/core/dashboard.html:104
+#: templates/coaching/client_detail.html:37 templates/core/dashboard.html:113
 #: templates/exercises/exercise_detail.html:90
 #: templates/records/exercise_records.html:11
 msgid "Personal Records"
@@ -8798,22 +8986,27 @@ msgstr "This week's workouts"
 msgid "This week's volume"
 msgstr "This week's volume"
 
-#: templates/core/dashboard.html:81
+#: templates/core/dashboard.html:82
+#, python-format
+msgid "Your %(year)s Wrapped is here"
+msgstr ""
+
+#: templates/core/dashboard.html:90
 msgid "Log body weight"
 msgstr "Log body weight"
 
-#: templates/core/dashboard.html:92
+#: templates/core/dashboard.html:101
 #, python-format
 msgid "%(counter)s item on your shopping list for %(plan)s."
 msgid_plural "%(counter)s items on your shopping list for %(plan)s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/core/dashboard.html:98
+#: templates/core/dashboard.html:107
 msgid "Time to log your body measurements?"
 msgstr "Time to log your body measurements?"
 
-#: templates/core/dashboard.html:99
+#: templates/core/dashboard.html:108
 msgid ""
 "It's been a while since you tracked your weight or measurements - tap here "
 "to add a new reading."
@@ -8821,49 +9014,49 @@ msgstr ""
 "It's been a while since you tracked your weight or measurements - tap here "
 "to add a new reading."
 
-#: templates/core/dashboard.html:141
+#: templates/core/dashboard.html:150
 #, python-format
 msgid "Show achievement %(position)s"
 msgstr "Show achievement %(position)s"
 
-#: templates/core/dashboard.html:144 templates/stretching/session_play.html:51
+#: templates/core/dashboard.html:153 templates/stretching/session_play.html:51
 msgid "Resume"
 msgstr "Resume"
 
-#: templates/core/dashboard.html:144 templates/stretching/session_play.html:50
+#: templates/core/dashboard.html:153 templates/stretching/session_play.html:50
 msgid "Pause"
 msgstr "Pause"
 
-#: templates/core/dashboard.html:152
+#: templates/core/dashboard.html:161
 msgid "Recently active"
 msgstr "Recently active"
 
-#: templates/core/dashboard.html:159
+#: templates/core/dashboard.html:168
 msgid "Training now"
 msgstr "Training now"
 
-#: templates/core/dashboard.html:159
+#: templates/core/dashboard.html:168
 #, python-format
 msgid "%(time)s ago"
 msgstr "%(time)s ago"
 
-#: templates/core/dashboard.html:168
+#: templates/core/dashboard.html:177
 msgid "Browse exercises"
 msgstr "Browse exercises"
 
-#: templates/core/dashboard.html:169
+#: templates/core/dashboard.html:178
 msgid "Explore the exercise library or add your own."
 msgstr "Explore the exercise library or add your own."
 
-#: templates/core/dashboard.html:174
+#: templates/core/dashboard.html:183
 msgid "Log body weight, measurements, and trends."
 msgstr "Log body weight, measurements, and trends."
 
-#: templates/core/dashboard.html:179
+#: templates/core/dashboard.html:188
 msgid "Log a run, ride, or any other non-gym activity."
 msgstr "Log a run, ride, or any other non-gym activity."
 
-#: templates/core/dashboard.html:185
+#: templates/core/dashboard.html:194
 msgid "Follow a guided stretching routine or log one."
 msgstr "Follow a guided stretching routine or log one."
 
@@ -9832,6 +10025,7 @@ msgstr "Sharing"
 #: templates/nutrition/diet_plan_detail.html:25
 #: templates/nutrition/diet_plan_share_form.html:3
 #: templates/nutrition/diet_plan_share_form.html:6
+#: templates/wrapped/wrapped_detail.html:18
 msgid "Share"
 msgstr "Share"
 
@@ -11497,6 +11691,7 @@ msgid ""
 msgstr ""
 
 #: templates/workouts/_exercise_set_cycle.html:11
+#: templates/wrapped/_slides.html:63
 #, python-format
 msgid "%(counter)s set"
 msgid_plural "%(counter)s sets"
@@ -11681,6 +11876,273 @@ msgstr "Edit set"
 #, python-format
 msgid "Edit set %(number)s"
 msgstr "Edit set %(number)s"
+
+#: templates/wrapped/_slides.html:15
+msgid "slideshow"
+msgstr ""
+
+#: templates/wrapped/_slides.html:16 templates/wrapped/wrapped_detail.html:3
+#: templates/wrapped/wrapped_detail.html:8
+#: templates/wrapped/wrapped_list.html:21
+#, python-format
+msgid "Wrapped %(year)s"
+msgstr ""
+
+#: templates/wrapped/_slides.html:30
+msgid "Your year in training. Tap or swipe to continue."
+msgstr ""
+
+#: templates/wrapped/_slides.html:35
+msgid "You showed up"
+msgstr ""
+
+#: templates/wrapped/_slides.html:39
+#, fuzzy
+#| msgid "Training day"
+msgid "Training days"
+msgstr "Training day"
+
+#: templates/wrapped/_slides.html:45
+msgid "You lifted"
+msgstr ""
+
+#: templates/wrapped/_slides.html:49
+msgid "Sets"
+msgstr ""
+
+#: templates/wrapped/_slides.html:53
+#, python-format
+msgid "That's about as heavy as %(count)s elephants."
+msgstr ""
+
+#: templates/wrapped/_slides.html:59
+#, fuzzy
+#| msgid "Back to exercises"
+msgid "Your top exercises"
+msgstr "Back to exercises"
+
+#: templates/wrapped/_slides.html:68
+#, fuzzy
+#| msgid "Most used"
+msgid "Most trained:"
+msgstr "Most used"
+
+#: templates/wrapped/_slides.html:76
+msgid "Consistency"
+msgstr ""
+
+#: templates/wrapped/_slides.html:78
+msgid "week in a row"
+msgid_plural "weeks in a row"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/wrapped/_slides.html:80
+#, fuzzy
+#| msgid "Longest streak"
+msgid "Longest daily streak"
+msgstr "Longest streak"
+
+#: templates/wrapped/_slides.html:81
+msgid "Favorite day"
+msgstr ""
+
+#: templates/wrapped/_slides.html:82
+#, fuzzy
+#| msgid "Next month"
+msgid "Busiest month"
+msgstr "Next month"
+
+#: templates/wrapped/_slides.html:90
+#, fuzzy, python-format
+#| msgid "%(counter)s member"
+#| msgid_plural "%(counter)s members"
+msgid "in %(counter)s exercise"
+msgid_plural "in %(counter)s exercises"
+msgstr[0] "%(counter)s member"
+msgstr[1] "%(counter)s members"
+
+#: templates/wrapped/_slides.html:93
+msgid "Heaviest lift"
+msgstr ""
+
+#: templates/wrapped/_slides.html:99
+msgid "Biggest strength gains (estimated 1RM):"
+msgstr ""
+
+#: templates/wrapped/_slides.html:113
+msgid "Beyond the gym"
+msgstr ""
+
+#: templates/wrapped/_slides.html:117
+msgid "Hours"
+msgstr ""
+
+#: templates/wrapped/_slides.html:124
+#, fuzzy, python-format
+#| msgid "%(counter)s member"
+#| msgid_plural "%(counter)s members"
+msgid "%(counter)s time"
+msgid_plural "%(counter)s times"
+msgstr[0] "%(counter)s member"
+msgstr[1] "%(counter)s members"
+
+#: templates/wrapped/_slides.html:133
+#, python-format
+msgid "Compared to %(year)s"
+msgstr ""
+
+#: templates/wrapped/_slides.html:135
+#, fuzzy
+#| msgid "Workouts"
+msgid "workouts"
+msgstr "Workouts"
+
+#: templates/wrapped/_slides.html:145
+#, python-format
+msgid "That was %(year)s"
+msgstr ""
+
+#: templates/wrapped/_slides.html:146
+msgid "Thank you"
+msgstr ""
+
+#: templates/wrapped/_slides.html:147
+msgid "Every set counted. See you next year."
+msgstr ""
+
+#: templates/wrapped/_slides.html:153
+#, fuzzy
+#| msgid "Previous day"
+msgid "Previous slide"
+msgstr "Previous day"
+
+#: templates/wrapped/_slides.html:157
+#, fuzzy
+#| msgid "Next step"
+msgid "Next slide"
+msgstr "Next step"
+
+#: templates/wrapped/wrapped_detail.html:12
+msgid "Updates until the year ends"
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:23
+msgid "Changes the slides and the share image."
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:34
+msgid "Save theme"
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:38
+msgid "Sharing didn't work. Download the image and share it yourself."
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:40
+#, fuzzy
+#| msgid "image"
+msgid "Image"
+msgstr "image"
+
+#: templates/wrapped/wrapped_detail.html:41
+msgid "A picture of your year, sized for stories. Post it anywhere."
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:43
+#, python-format
+msgid "Wrapped %(year)s share image"
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:48
+#, fuzzy
+#| msgid "Download"
+msgid "Download image"
+msgstr "Download"
+
+#: templates/wrapped/wrapped_detail.html:55
+msgid ""
+"Anyone with this link can watch this Wrapped - only these figures, nothing "
+"else of yours."
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:58
+msgid "Link copied."
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:60
+#, fuzzy
+#| msgid "Copy"
+msgid "Copy link"
+msgstr "Copy"
+
+#: templates/wrapped/wrapped_detail.html:62
+msgid "Turn off the public link? Anyone who has it can no longer open it."
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:65
+msgid "Turn off link"
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:69
+msgid ""
+"Create a link anyone can open without an account. It shows only this "
+"Wrapped, and you can turn it off at any time."
+msgstr ""
+
+#: templates/wrapped/wrapped_detail.html:73
+#, fuzzy
+#| msgid "Create plan"
+msgid "Create public link"
+msgstr "Create plan"
+
+#: templates/wrapped/wrapped_detail.html:78
+#, fuzzy
+#| msgid "Back to recipe"
+msgid "Back to Wrapped"
+msgstr "Back to recipe"
+
+#: templates/wrapped/wrapped_list.html:9
+msgid ""
+"Your year in training, every year. Each year's Wrapped opens on 1 December."
+msgstr ""
+
+#: templates/wrapped/wrapped_list.html:14
+#, python-format
+msgid "Your %(year)s Wrapped opens on %(date)s."
+msgstr ""
+
+#: templates/wrapped/wrapped_list.html:22
+msgid "Watch it, pick a theme, and share it."
+msgstr ""
+
+#: templates/wrapped/wrapped_list.html:28
+#, fuzzy
+#| msgid "No recipes yet."
+msgid "No Wrapped yet."
+msgstr "No recipes yet."
+
+#: templates/wrapped/wrapped_list.html:28
+msgid "Log workouts or activities - your first Wrapped opens on 1 December."
+msgstr ""
+
+#: templates/wrapped/wrapped_public.html:9
+#: templates/wrapped/wrapped_public.html:10
+#: templates/wrapped/wrapped_public.html:15
+#, fuzzy, python-format
+#| msgid "%(name)s records"
+msgid "%(name)s's Wrapped %(year)s"
+msgstr "%(name)s records"
+
+#: templates/wrapped/wrapped_public.html:11
+#, fuzzy, python-format
+#| msgid "An ordinary training day"
+msgid "A year in training, %(year)s."
+msgstr "An ordinary training day"
+
+#: templates/wrapped/wrapped_public.html:19
+msgid "Made with IronStack, a self-hosted training log."
+msgstr ""
 
 #~ msgid "exercise"
 #~ msgstr "exercise"

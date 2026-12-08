@@ -218,6 +218,24 @@ page's content loads its body on first open (`hx-trigger="click once"`,
 `hx-target="next .modal-body"`) from a fragment view, so the host page stays
 light - see `exercises/_exercise_guide_modal.html`.
 
+## Wrapped slides
+
+`templates/wrapped/_slides.html` (docs/WRAPPED.md): a `.wrapped-stage` holding
+`section.wrapped-slide[data-slide]` slides, driven by
+`static/js/wrapped-slides.js` (`ironstackWrappedSlides`). Inside a slide:
+`.wrapped-eyebrow` (small label), `.wrapped-huge` (the headline number),
+`.wrapped-lead`, `.wrapped-figures` (a `<dl>` of tiles), `.wrapped-list`
+(numbered ranking) and `.wrapped-note`. The stage only uses the Wrapped's own
+`--wrapped-*` colors (set inline from `apps.wrapped.themes`), never the app's
+`--color-*` palette. Slides never advance by themselves. The stage has no
+fixed height: all slides share one grid cell (the hidden ones only
+`visibility: hidden`), so it is as tall as its tallest slide - nothing is
+cut off, and the height doesn't jump between slides. Its `min-height` keeps it
+story-shaped where the window has room; a low window gets tighter type
+(`@media (max-height: 50rem)`). The theme picker is
+a `fieldset.wrapped-theme-picker` of radio `label.wrapped-theme-option`s with
+a `.wrapped-swatch`.
+
 ## Guided tours
 
 Every page's tour is in `apps/tutorials/tours.py` (docs/TUTORIALS.md). Its
@@ -262,7 +280,12 @@ Places that knowingly differ from the rules above:
   compactly without `_field.html`.
 - `500.html` is standalone (no context processors), so it can't use the shared
   partials or `{% url %}`.
-- Signed-out pages have no `.top-bar`.
+- Signed-out pages have no `.top-bar`. The public Wrapped page
+  (`wrapped_public.html`) is one of them: a centered `<h1>` above the slides.
+- Wrapped's `.wrapped-stage` and the theme swatches carry an inline `style`
+  with the chosen theme's colors - data-driven (the user's theme choice from
+  `apps.wrapped.themes`), and the slides deliberately don't follow the app's
+  own theme, since they mirror the share image.
 - The Progress page's body measurements card is a `.stat-row` with one figure
   per measurement type logged in the range, so it can exceed 2-4 figures; the
   items wrap cleanly.

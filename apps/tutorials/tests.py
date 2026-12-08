@@ -32,6 +32,10 @@ User = get_user_model()
 SAME_IN_TRANSLATION = {
     ("Home", "it"),
     ("Stretching", "sv"), ("Stretching", "it"),
+    # apps.wrapped - the feature's name, kept as is in every language
+    # (like the year-in-review features it's modelled on).
+    ("Wrapped", "fi"), ("Wrapped", "sv"), ("Wrapped", "et"), ("Wrapped", "it"),
+    ("Wrapped", "ru"),
 }
 
 
@@ -74,6 +78,16 @@ def make_rich_user(username="tourist"):
     )
     routine = StretchRoutine.objects.filter(owner__isnull=True, active=True).first()
     stretching_services.start_session(user, routine=routine)
+    # Last year's activity: a Wrapped to open (apps.wrapped) whatever the
+    # date the tests run on.
+    from datetime import timedelta
+
+    from apps.activities.models import Activity, ActivityType
+
+    Activity.objects.create(
+        user=user, activity_type=ActivityType.objects.filter(owner=None).first(),
+        date=date(date.today().year - 1, 6, 1), duration=timedelta(minutes=30),
+    )
     return user
 
 

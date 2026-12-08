@@ -74,6 +74,14 @@ disclosure instead - see it further down for why.
   </div>
 {% endif %}
 
+{% if wrapped_year %}
+  {% comment %}December only (apps.wrapped.services.fresh_wrapped_year): the year's Wrapped is out. All years stay under Profile -> Wrapped.{% endcomment %}
+  <a class="card card-link" href="{% url 'wrapped:detail' wrapped_year %}">
+    <strong>{% blocktrans with year=wrapped_year %}Your {{ year }} Wrapped is here{% endblocktrans %}</strong>
+    <p class="text-muted">{% trans "Your year in training - watch it and share it." %}</p>
+  </a>
+{% endif %}
+
 {% if body_weight_type_pk %}
   {% comment %}One tap to the body-weight page (its log form is right there) instead of Body tracking → type list → type.{% endcomment %}
   <p><a class="button-link" href="{% url 'measurements:history' body_weight_type_pk %}">{% trans "Log body weight" %}</a></p>

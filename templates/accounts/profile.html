@@ -95,6 +95,16 @@ visual sign a plain card was pressable.
   {% include "core/_chevron.html" %}
 </a>
 
+<h2>{% trans "Wrapped" %}</h2>
+
+<a data-tour="profile-wrapped" class="card card-link settings-row" href="{% url 'wrapped:list' %}">
+  <div>
+    <strong>{% trans "Wrapped" %}</strong>
+    <p class="text-muted">{% trans "Your year in training - watch it and share it." %}</p>
+  </div>
+  {% include "core/_chevron.html" %}
+</a>
+
 <h2>{% trans "Social" %}</h2>
 
 <a data-tour="profile-social" class="card card-link settings-row" href="{% url 'social:message-list' %}">

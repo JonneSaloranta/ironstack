@@ -43,6 +43,11 @@ your progress in real charts - all on your own infrastructure.
   a plan is created when you press "Create", never by itself. Runs on
   Claude (the instance's key or each user's own) or a self-hosted Ollama
   model. See [`docs/ASSISTANT.md`](docs/ASSISTANT.md).
+- **Wrapped** - every December, your year in training as story slides:
+  workouts, weight lifted, top exercises, streaks, PRs, activities and how
+  it compares to last year. Pick a theme, download it as an image for your
+  stories, or share a public link you can turn off any time. Past years
+  are there too. See [`docs/WRAPPED.md`](docs/WRAPPED.md).
 - **A real API** - per-user API keys with per-resource CRUD
   permissions and admin-tunable rate limits, for anything you want to
   build against your own data. See [`docs/API.md`](docs/API.md).
@@ -147,6 +152,7 @@ given page actually needs.
 | [`docs/ANALYTICS.md`](docs/ANALYTICS.md) | Dashboard, charts, date-range filtering |
 | [`docs/API.md`](docs/API.md) | REST API - auth, permissions, rate limits, endpoints |
 | [`docs/ASSISTANT.md`](docs/ASSISTANT.md) | The optional AI assistant - providers, keys, limits, tools, proposals |
+| [`docs/WRAPPED.md`](docs/WRAPPED.md) | Wrapped - the yearly summary, its snapshot rule, sharing and themes |
 | [`docs/UI.md`](docs/UI.md) | UI principles and per-feature implementation notes |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | TLS, email, rate limiting, CSP, and everything else before going to production |
 | [`docs/BACKUP.md`](docs/BACKUP.md) | Backup/restore, both mechanisms, in full |

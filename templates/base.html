@@ -45,7 +45,7 @@ instead.
   <meta property="og:description" content="{% block og_description %}{% trans "Self-hosted, mobile-first fitness and activity tracker." %}{% endblock %}">
   <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'icons/icon-512.png' %}{% endblock %}">
   <meta property="og:url" content="{{ request.build_absolute_uri }}">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="{% block twitter_card %}summary{% endblock %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="manifest" href="{% url 'web-manifest' %}" crossorigin="use-credentials">
   {% comment %}
