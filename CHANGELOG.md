@@ -18,6 +18,8 @@ narrated summary of the same version.
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-08
+
 ### Added
 - Wrapped: your year in training as story slides, opening on 1 December -
   workouts, hours, weight lifted, top exercises and muscle groups, streaks,
